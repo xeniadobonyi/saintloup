@@ -2334,6 +2334,83 @@ body[data-sfv="c2"] .opt-g1 :is(.sfc-h,.sfc-more,.sfc-row){padding-left:var(--gu
 .product.sold .swap > img:not(.alt),.pc.sold .pc-im > img:not(.pc-alt){opacity:.7}
 .product.sold .price,.pc.sold .pc-p{text-decoration:line-through;color:#8A8276}
 .hs-chip.sold .hs-p{font-style:italic}
+/* ===== Le Sud brut: three options ===== */
+.sb{display:none}
+body:not([data-sb]) .sb-1,body[data-sb="1"] .sb-1,body[data-sb="2"] .sb-2,body[data-sb="3"] .sb-3{display:block}
+.sb-wrap{padding-top:var(--sec)}
+.sb-h{font-family:"Cormorant Garamond",var(--serif);font-weight:400;font-style:italic;font-size:var(--t-h2);line-height:1.1;margin:0 0 32px}
+.sb-t p{font-size:17px;line-height:1.65;color:#2E2A25;margin:0 0 18px;max-width:34em}
+.sb-t .sb-k{font-family:"Cormorant Garamond",var(--serif);font-size:24px;line-height:1.35;color:var(--ink)}
+.sb-more{display:inline-block;margin-top:14px}
+/* 1 · Manifeste: text alone, centred narrow column */
+.sb-1{text-align:center}
+.sb-1 .sb-t{max-width:560px;margin:0 auto}
+.sb-1 .sb-t p{margin-left:auto;margin-right:auto}
+.sb-1 .sb-t .sb-k{font-size:28px;margin:36px auto 36px}
+/* 2 · Image et texte: archive image left, text right */
+.sb-2{display:none}
+body[data-sb="2"] .sb-2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:center}
+.sb-2 .sb-im{margin:0}
+.sb-2 .sb-im img{display:block;width:100%;height:auto}
+/* 3 · Archive: the postcard as an object, text in two columns below */
+.sb-3 .sb-obj{display:flex;flex-direction:column;align-items:center;background:#F1F0EC;padding:96px 24px 72px}
+.sb-3 .sb-obj img{display:block;width:min(340px,70vw);height:auto;box-shadow:0 18px 40px rgba(20,18,15,.18)}
+.sb-3 .sb-cap{margin:28px 0 0;font-size:14px;font-style:italic;color:#6E675D;text-align:center}
+.sb-3 .sb-cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;padding-top:72px}
+.sb-3 .sb-t{columns:2;column-gap:48px}
+.sb-3 .sb-t p{break-inside:avoid}
+.sb-3 .sb-more{break-before:avoid}
+/* switch (temporary) */
+.sbbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:61;display:none;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(252,250,245,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(20,18,15,.08);box-shadow:0 8px 32px rgba(20,18,15,.14);font-size:14px}
+.sbbar span{padding:0 8px 0 10px;color:#7A7368;font-size:12px}
+.sbbar button{font:inherit;border:0;background:transparent;color:#14120F;padding:9px 14px;border-radius:999px;cursor:pointer}
+.sbbar button[aria-pressed="true"]{background:#14120F;color:#FCFAF5}
+body.sb-in .sbbar{display:flex}
+@media (max-width:1023px){body[data-sb="2"] .sb-2{grid-template-columns:1fr;gap:40px}.sb-3 .sb-cols{grid-template-columns:1fr;gap:24px}}
+@media (max-width:699px){
+  .sb-h{font-size:32px;margin-bottom:24px}
+  .sb-t p{font-size:16px}
+  .sb-1{text-align:left}.sb-1 .sb-t p{margin-left:0}.sb-1 .sb-t .sb-k{font-size:23px;margin:28px 0}
+  .sb-3 .sb-obj{padding:64px 20px 48px}
+  .sb-3 .sb-t{columns:1}
+  .sbbar{left:12px;right:12px;transform:none;bottom:12px;justify-content:space-between;font-size:13px}.sbbar span{display:none}.sbbar button{padding:8px 10px}
+}
+.sb-t .sb-k{text-wrap:balance}
+body[data-sb="4"] .sb-4,body[data-sb="5"] .sb-5,body[data-sb="6"] .sb-6{display:block}
+/* 3a · Diptyque: postcard on stone left, text right — like the product diptychs */
+body[data-sb="4"] .sb-4{display:grid;grid-template-columns:1fr 1fr;min-height:min(100svh,940px)}
+.sb4-obj{background:#F1F0EC;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 40px}
+.sb4-obj img{width:min(320px,70%);height:auto;box-shadow:0 18px 40px rgba(20,18,15,.18)}
+.sb4-t{display:flex;flex-direction:column;justify-content:center;padding:80px clamp(40px,6vw,112px)}
+/* 3b · Citation: postcard + pull-quote on stone, then three short columns */
+.sb5-band{background:#F1F0EC;display:flex;flex-direction:column;align-items:center;text-align:center;padding:104px 24px 96px}
+.sb5-band img{width:min(280px,64vw);height:auto;box-shadow:0 18px 40px rgba(20,18,15,.18)}
+.sb5-q{font-family:"Cormorant Garamond",var(--serif);font-style:italic;font-size:clamp(28px,3.2vw,44px);line-height:1.2;max-width:760px;margin:56px auto 0;color:var(--ink);text-wrap:balance}
+.sb5-cols{display:grid;grid-template-columns:minmax(0,3fr) repeat(3,minmax(0,3fr));gap:40px;padding-top:72px}
+.sb5-cols .sb-h{margin:0}
+.sb5-cols p{font-size:16px;line-height:1.65;color:#2E2A25;margin:0}
+/* 3c · Page de livre: whole section on stone, text left, postcard right with caption, like a book spread */
+.sb-6{background:#F1F0EC;padding:120px 0}
+.sb6-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(48px,7vw,120px);align-items:start}
+.sb6-obj{margin:0;justify-self:center;max-width:380px}
+.sb6-obj img{display:block;width:100%;height:auto;box-shadow:0 18px 40px rgba(20,18,15,.18)}
+.sb6-obj .sb-cap{text-align:left;margin-top:20px}
+@media (max-width:1023px){
+  body[data-sb="4"] .sb-4{grid-template-columns:1fr;min-height:0}
+  .sb5-cols{grid-template-columns:1fr 1fr}.sb5-cols .sb-h{grid-column:1/-1}
+  .sb6-in{grid-template-columns:1fr}.sb6-obj{grid-row:1;justify-self:start;max-width:300px}
+}
+@media (max-width:699px){
+  .sb4-obj{padding:56px 20px}.sb4-t{padding:48px 20px 0}
+  .sb5-band{padding:64px 20px}.sb5-q{font-size:26px;margin-top:40px}
+  .sb5-cols{grid-template-columns:1fr;gap:20px;padding-top:48px}
+  .sb-6{padding:72px 0}.sb6-obj{max-width:240px}
+}
+.sb .sb-cap{margin:24px 0 0;font-size:14px!important;line-height:1.5;font-style:italic;color:#6E675D;text-align:center;max-width:360px}
+.sb6-obj .sb-cap{text-align:left!important}
+.sb4-obj .sb-cap{max-width:320px}
+.sb6-t .sb-t p{max-width:30em}
+.sb6-in{align-items:center}
 .ptag{position:absolute;left:20px;bottom:20px;display:inline-flex;align-items:center;gap:12px;padding:5px 16px 5px 5px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:var(--t-small);line-height:1;white-space:nowrap;transition:background .35s ease}
 .ptag img{width:40px;height:40px;object-fit:cover;display:block;background:#F1EEE7}
 .ptag i{width:1px;height:14px;background:currentColor;opacity:.45}
@@ -2683,6 +2760,7 @@ body[data-sfv="c2"] .opt-g1 :is(.sfc-h,.sfc-more,.sfc-row){padding-left:var(--gu
   <section class="gg hp-fb"><img class="gg-bg" src="img/porte-moucadou.jpg" alt="Moucadou original porté en foulard de tête" style="object-position:30% 30%" loading="lazy"><div class="d-points"><div class="hs-cap"><p class="d-t">Le Moucadou</p><div class="hs-chips"><a class="hs-chip" href="#moucadou-original"><span class="hs-tip"><img class="hs-th" src="img/p-mo-th.jpg" alt=""><span class="hs-tx"><span class="hs-n">Moucadou original</span><span class="hs-p">345 €</span></span><span class="hs-go" aria-hidden="true"></span></span></a><a class="hs-chip sold" href="#moucadou-bleu"><span class="hs-tip"><img class="hs-th" src="img/p-mob-th.jpg" alt=""><span class="hs-tx"><span class="hs-n">Moucadou bleu</span><span class="hs-p">Épuisé</span></span><span class="hs-go" aria-hidden="true"></span></span></a></div></div></div></section><div class="gap" aria-hidden="true"></div>
   <section class="gg hp-fb"><img class="gg-bg" src="img/ba-5.jpg" alt="Bandou noué au poignet, main posée sur un cheval blanc" style="object-position:50% 45%" loading="lazy"><div class="d-points"><div class="hs-cap"><p class="d-t">Le Bandou</p><div class="hs-chips"><a class="hs-chip" href="#bandou"><span class="hs-tip"><img class="hs-th" src="img/p-ba-th.jpg" alt=""><span class="hs-tx"><span class="hs-n">Bandou</span><span class="hs-p">195 €</span></span><span class="hs-go" aria-hidden="true"></span></span></a></div></div></div></section>
   </div>
+  <div class="sb-wrap"><section class="sb sb-1 wrap"><h2 class="sb-h">Le Sud brut</h2><div class="sb-t"><p>Le Sud de la France nourrit des fantasmes d’abondance et de nature luxuriante. Les lavandes de Provence, les fruits gorgés de soleil, les plages des côtes Vermeille et d’Azur.</p><p class="sb-k">Il existe un autre Sud. Rude, laborieux, retenu. Le&nbsp;Sud&nbsp;brut.</p><p>Du Pic Saint Loup aux Cévennes, on trouve un pays de garrigue rocailleuse d’où jaillit un thym aux fleurs modestes, à l’ombre des mûriers dont on nourrissait les vers à soie.</p><p>À l’âge d’or de la soie, les paysans y portaient un <em>moucadou del col</em>, le mouchoir de cou occitan.</p><a class="caps sb-more" href="#histoire">Notre histoire</a></div></section><section class="sb sb-2 wrap"><figure class="sb-im"><img src="img/sud_brut.jpg" alt="Carte postale ancienne : paysan cévenol revenant du marché, posée sur la garrigue" loading="lazy"></figure><div class="sb-t"><h2 class="sb-h">Le Sud brut</h2><p>Le Sud de la France nourrit des fantasmes d’abondance et de nature luxuriante. Les lavandes de Provence, les fruits gorgés de soleil, les plages des côtes Vermeille et d’Azur.</p><p class="sb-k">Il existe un autre Sud. Rude, laborieux, retenu. Le&nbsp;Sud&nbsp;brut.</p><p>Du Pic Saint Loup aux Cévennes, on trouve un pays de garrigue rocailleuse d’où jaillit un thym aux fleurs modestes, à l’ombre des mûriers dont on nourrissait les vers à soie.</p><p>À l’âge d’or de la soie, les paysans y portaient un <em>moucadou del col</em>, le mouchoir de cou occitan.</p><a class="caps sb-more" href="#histoire">Notre histoire</a></div></section><section class="sb sb-4"><div class="sb4-obj"><img src="img/sb-postcard.jpg" alt="Carte postale ancienne : Type du paysan cévenol revenant du marché" loading="lazy"><p class="sb-cap">Type du paysan cévenol revenant du marché, carte postale, début du XX<sup>e</sup> siècle</p></div><div class="sb4-t"><h2 class="sb-h">Le Sud brut</h2><div class="sb-t"><p>Le Sud de la France nourrit des fantasmes d’abondance et de nature luxuriante. Les lavandes de Provence, les fruits gorgés de soleil, les plages des côtes Vermeille et d’Azur.</p><p class="sb-k">Il existe un autre Sud. Rude, laborieux, retenu. Le&nbsp;Sud&nbsp;brut.</p><p>Du Pic Saint Loup aux Cévennes, on trouve un pays de garrigue rocailleuse d’où jaillit un thym aux fleurs modestes, à l’ombre des mûriers dont on nourrissait les vers à soie.</p><p>À l’âge d’or de la soie, les paysans y portaient un <em>moucadou del col</em>, le mouchoir de cou occitan.</p><a class="caps sb-more" href="#histoire">Notre histoire</a></div></div></section><section class="sb sb-5"><div class="sb5-band"><img src="img/sb-postcard.jpg" alt="Carte postale ancienne : Type du paysan cévenol revenant du marché" loading="lazy"><p class="sb-cap">Type du paysan cévenol revenant du marché, carte postale, début du XX<sup>e</sup> siècle</p><p class="sb5-q">Il existe un autre Sud. Rude, laborieux, retenu. Le&nbsp;Sud&nbsp;brut.</p></div><div class="wrap sb5-cols"><h2 class="sb-h">Le Sud brut</h2><p>Le Sud de la France nourrit des fantasmes d’abondance et de nature luxuriante. Les lavandes de Provence, les fruits gorgés de soleil, les plages des côtes Vermeille et d’Azur.</p><p>Du Pic Saint Loup aux Cévennes, on trouve un pays de garrigue rocailleuse d’où jaillit un thym aux fleurs modestes, à l’ombre des mûriers dont on nourrissait les vers à soie.</p><p>À l’âge d’or de la soie, les paysans y portaient un <em>moucadou del col</em>, le mouchoir de cou occitan.<br><a class="caps sb-more" href="#histoire">Notre histoire</a></p></div></section><section class="sb sb-6"><div class="wrap sb6-in"><div class="sb6-t"><h2 class="sb-h">Le Sud brut</h2><div class="sb-t"><p>Le Sud de la France nourrit des fantasmes d’abondance et de nature luxuriante. Les lavandes de Provence, les fruits gorgés de soleil, les plages des côtes Vermeille et d’Azur.</p><p class="sb-k">Il existe un autre Sud. Rude, laborieux, retenu. Le&nbsp;Sud&nbsp;brut.</p><p>Du Pic Saint Loup aux Cévennes, on trouve un pays de garrigue rocailleuse d’où jaillit un thym aux fleurs modestes, à l’ombre des mûriers dont on nourrissait les vers à soie.</p><p>À l’âge d’or de la soie, les paysans y portaient un <em>moucadou del col</em>, le mouchoir de cou occitan.</p><a class="caps sb-more" href="#histoire">Notre histoire</a></div></div><figure class="sb6-obj"><img src="img/sb-postcard.jpg" alt="Carte postale ancienne : Type du paysan cévenol revenant du marché" loading="lazy"><figcaption class="sb-cap">Type du paysan cévenol revenant du marché, carte postale, début du XX<sup>e</sup> siècle</figcaption></figure></div></section><section class="sb sb-3"><div class="sb-obj"><img src="img/sb-postcard.jpg" alt="Carte postale ancienne : Type du paysan cévenol revenant du marché" loading="lazy"><p class="sb-cap">Type du paysan cévenol revenant du marché, carte postale, début du XX<sup>e</sup> siècle</p></div><div class="wrap sb-cols"><h2 class="sb-h">Le Sud brut</h2><div class="sb-t"><p>Le Sud de la France nourrit des fantasmes d’abondance et de nature luxuriante. Les lavandes de Provence, les fruits gorgés de soleil, les plages des côtes Vermeille et d’Azur.</p><p class="sb-k">Il existe un autre Sud. Rude, laborieux, retenu. Le&nbsp;Sud&nbsp;brut.</p><p>Du Pic Saint Loup aux Cévennes, on trouve un pays de garrigue rocailleuse d’où jaillit un thym aux fleurs modestes, à l’ombre des mûriers dont on nourrissait les vers à soie.</p><p>À l’âge d’or de la soie, les paysans y portaient un <em>moucadou del col</em>, le mouchoir de cou occitan.</p><a class="caps sb-more" href="#histoire">Notre histoire</a></div></div></section></div>
   <div class="sfv sfv-swap"><section class="gg hp-fb swap-sec sf-sec"><img class="gg-bg sw on" src="img/cocon-1.jpg" alt="Cocons de soie dans les mains, au-dessus du bassin" style="object-position:50% 55%" loading="lazy"><img class="gg-bg sw" src="img/cocon-2.jpg" alt="Brins de soie tirés des cocons dans le bassin de la filature" style="object-position:50% 50%" loading="lazy"><img class="gg-bg sw" src="img/cocon-3.jpg" alt="Écheveau de soie sur le dévidoir" style="object-position:50% 50%" loading="lazy"><div class="d-points"><div class="hs-cap"><p class="d-t">Un savoir-faire unique en France</p><ol class="sf-list"><li data-i="0" tabindex="0" class="on"><span class="sf-n">I</span><span class="sf-t">Les cocons</span><span class="sf-d">Nos cocons proviennent de vers à soie nourris de feuilles de mûriers bio des Cévennes.</span></li><li data-i="1" tabindex="0"><span class="sf-n">II</span><span class="sf-t">La filature</span><span class="sf-d">Notre filature réinvente et réenracine le geste ancestral du dévidage des cocons.</span></li><li data-i="2" tabindex="0"><span class="sf-n">III</span><span class="sf-t">Les écheveaux</span><span class="sf-d">Le fil est reflotté en écheveaux de soie grège, la première soie française depuis le siècle dernier.</span></li></ol><div class="hs-chips"><a class="hs-chip tx" href="#savoir-faire"><span class="hs-tip"><span class="hs-tx"><span class="hs-n">Notre savoir-faire</span></span><span class="hs-go" aria-hidden="true"></span></span></a></div></div></div></section></div><div class="sfv sfv-cols"><section class="sf-cols"><h2 class="sfc-h wrap">Un savoir-faire unique en France</h2><div class="sfc-row"><figure class="sfc"><img src="img/cocon-1.jpg" alt="Cocons de soie dans les mains, au-dessus du bassin" style="object-position:50% 55%" loading="lazy"><figcaption><span class="sf-n">I</span><span class="sf-t">Les cocons</span><span class="sf-d">Nos cocons proviennent de vers à soie nourris de feuilles de mûriers bio des Cévennes.</span></figcaption></figure><figure class="sfc"><img src="img/cocon-2.jpg" alt="Brins de soie tirés des cocons dans le bassin de la filature" style="object-position:50% 50%" loading="lazy"><figcaption><span class="sf-n">II</span><span class="sf-t">La filature</span><span class="sf-d">Notre filature réinvente et réenracine le geste ancestral du dévidage des cocons.</span></figcaption></figure><figure class="sfc"><img src="img/cocon-3.jpg" alt="Écheveau de soie sur le dévidoir" style="object-position:50% 50%" loading="lazy"><figcaption><span class="sf-n">III</span><span class="sf-t">Les écheveaux</span><span class="sf-d">Le fil est reflotté en écheveaux de soie grège, la première soie française depuis le siècle dernier.</span></figcaption></figure></div><div class="sfc-more"><a class="sf-btn" href="#savoir-faire">Découvrir notre savoir-faire<span aria-hidden="true"></span></a></div></section></div>
 </div>
 <div class="opt opt-g2 hp">
@@ -3310,6 +3388,8 @@ document.querySelectorAll('.hp-row-top').forEach(function(sec){var r=sec.querySe
  c.addEventListener('click',function(){var card=r.querySelector('.product');r.scrollBy({left:card?card.getBoundingClientRect().width+12:r.clientWidth*.8,behavior:'smooth'})});
  r.addEventListener('scroll',place,{passive:true});addEventListener('resize',place);setTimeout(place,300);place()})})();</script>
 <script>(function(){var b=document.body,bs=document.querySelectorAll('.sfbar button');function set(v){b.dataset.sfv=v;bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.sf===v)})}bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.sf)})});set('c2')})();</script>
+<script>(function(){var b=document.body,bs=document.querySelectorAll('.sbbar button');function set(v){b.dataset.sb=v;bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.sb===v)})}bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.sb)})});set('6');
+var s=document.querySelector('.opt-g1 .sb-wrap');if(s){new IntersectionObserver(function(e){b.classList.toggle('sb-in',e[0].isIntersecting)},{threshold:.05}).observe(s)}})();</script>
 <script>(function(){
 var b=document.body,bs=document.querySelectorAll('.plpbar button');function set(v){b.dataset.cv=v;bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v)})}
 bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.v);scrollTo(0,0)})});set('plp');
