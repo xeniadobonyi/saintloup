@@ -3300,16 +3300,16 @@ body[data-sfv="c2"] .opt-g1 :is(.sfc-h,.sfc-more,.sfc-row){padding-left:var(--gu
   });
 })();
 </script>
-<div class="hbar" role="group" aria-label="Version de l’accueil"><button type="button" data-o="g1">A<span> · Album</span></button><button type="button" data-o="g2">B<span> · Récit</span></button><button type="button" data-o="g3" class="arch">C<span> · Diptyque (archive)</span></button><button type="button" data-o="l2">Actuel</button></div><div class="rwbar" role="group" aria-label="Rangée des pièces"><span>Les pièces</span><button type="button" data-rw="1" aria-pressed="true">1 · Galerie</button><button type="button" data-rw="2">2 · Bord à bord</button><button type="button" data-rw="3">3 · Éditorial</button></div>
+
 <script>(function(){var b=document.body,bs=document.querySelectorAll('.rwbar button');function set(v){b.dataset.rw=v;bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.rw===v)});var r=document.querySelector('.opt-g1 .hp-row-top .rail');if(r){r.scrollLeft=0;r.dispatchEvent(new Event('scroll'))}}bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.rw)})});set('1');
-var row=document.querySelector('.opt-g1 .hp-row-top');if(row){new IntersectionObserver(function(e){b.classList.toggle('rw-in',e[0].isIntersecting)},{threshold:.15}).observe(row)}})();</script><div class="nlmbar" role="group" aria-label="Newsletter mobile"><button type="button" data-nlm="a" aria-pressed="true">A · À gauche</button><button type="button" data-nlm="b">B · Encadré</button><button type="button" data-nlm="c">C · Resserré</button></div>
+var row=document.querySelector('.opt-g1 .hp-row-top');if(row){new IntersectionObserver(function(e){b.classList.toggle('rw-in',e[0].isIntersecting)},{threshold:.15}).observe(row)}})();</script>
 <script>(function(){var b=document.body,bs=document.querySelectorAll('.nlmbar button');function set(v){b.dataset.nlm=v;bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.nlm===v)})}bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.nlm)})});set('a');
 var nl=document.querySelector('.opt-g1 .hp-nl');if(nl){new IntersectionObserver(function(e){b.classList.toggle('nlm-in',e[0].isIntersecting)},{threshold:.3}).observe(nl)}
 document.querySelectorAll('.hp-row-top').forEach(function(sec){var r=sec.querySelector('.rail'),c=sec.querySelector('.rail-cue');if(!r||!c)return;
  function place(){var im=r.querySelector('.product .swap');if(im){c.style.top=(im.getBoundingClientRect().top-sec.getBoundingClientRect().top+im.offsetHeight/2)+'px'}var end=r.scrollLeft+r.clientWidth>=r.scrollWidth-8;c.classList.toggle('done',end)}
  c.addEventListener('click',function(){var card=r.querySelector('.product');r.scrollBy({left:card?card.getBoundingClientRect().width+12:r.clientWidth*.8,behavior:'smooth'})});
- r.addEventListener('scroll',place,{passive:true});addEventListener('resize',place);setTimeout(place,300);place()})})();</script><div class="sfbar" role="group" aria-label="Section savoir-faire"><span>Savoir-faire</span><button type="button" data-sf="c1">1 · Bord à bord</button><button type="button" data-sf="c2" aria-pressed="true">2 · Légendes</button><button type="button" data-sf="c3">3 · Décalé</button><button type="button" data-sf="swap">Fondu</button></div>
-<script>(function(){var b=document.body,bs=document.querySelectorAll('.sfbar button');function set(v){b.dataset.sfv=v;bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.sf===v)})}bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.sf)})});set('c2')})();</script><div class="plpbar" role="group" aria-label="Version de la page"><span>Page</span><button type="button" data-v="plp" aria-pressed="true">Fusionnée</button><button type="button" data-v="dip">Diptyques</button></div>
+ r.addEventListener('scroll',place,{passive:true});addEventListener('resize',place);setTimeout(place,300);place()})})();</script>
+<script>(function(){var b=document.body,bs=document.querySelectorAll('.sfbar button');function set(v){b.dataset.sfv=v;bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.sf===v)})}bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.sf)})});set('c2')})();</script>
 <script>(function(){
 var b=document.body,bs=document.querySelectorAll('.plpbar button');function set(v){b.dataset.cv=v;bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v)})}
 bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.v);scrollTo(0,0)})});set('plp');
@@ -3329,7 +3329,7 @@ document.querySelectorAll('.swap-sec').forEach(function(sec){
 });})();</script><script>(function(){document.addEventListener('click',function(e){var a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();var t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})})();</script>
 <script>(function(){var b=document.body,bs=document.querySelectorAll('.hbar button');function set(o,sc){b.dataset.opt=o;bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.o===o)});try{localStorage.setItem('sl-home-v',o)}catch(e){}window.slSnow&&slSnow();setTimeout(function(){dispatchEvent(new Event('scroll'))},30);if(sc){if(location.hash&&location.hash!=='#accueil')location.hash='accueil';window.scrollTo(0,0)}}bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.o,true)})});set('g1',false)})();</script>
 <canvas id="snow" aria-hidden="true"></canvas>
-<div class="snowbar" role="group" aria-label="Neige"><span>Neige</span><button type="button" data-sn="a" aria-pressed="true">A · Actuelle</button><button type="button" data-sn="b">B · Réaliste</button><button type="button" data-sn="c">C · Poudreuse</button></div>
+
 <script>
 (function(){
   var cv=document.getElementById('snow'), ctx=cv.getContext('2d'), flakes=[], raf=0, on=false, dpr=1, W=0, H=0, mode='a';
@@ -3387,10 +3387,8 @@ document.querySelectorAll('.swap-sec').forEach(function(sec){
 function step(){var c=r.querySelector('.product');return c?c.getBoundingClientRect().width+24:r.clientWidth*.8}
 function upd(){p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}
 p.addEventListener('click',function(){r.scrollBy({left:-step(),behavior:'smooth'})});n.addEventListener('click',function(){r.scrollBy({left:step(),behavior:'smooth'})});r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300)})})();</script>
-<div class="pvbar" role="group" aria-label="Aperçu des mises en page">
-<div class="row"><span>Mise en page</span><button type="button" data-pv="final">★<i> · Finale</i></button><button type="button" data-pv="orig">1<i> · Originale</i></button><button type="button" data-pv="panel">2<i> · Panneau</i></button><button type="button" data-pv="dots">3<i> · Points</i></button><button type="button" data-pv="legend">4<i> · Légende</i></button><button type="button" data-pv="strip">5<i> · Bande</i></button><button type="button" data-pv="page">6<i> · Page</i></button></div>
-<div class="row tiles"><span>Étiquettes</span><button type="button" data-t="e">Discret</button><button type="button" data-t="">Galerie</button><button type="button" data-t="b">Carte</button><button type="button" data-t="c">Musée</button><button type="button" data-t="d">Cadeau</button></div>
-</div>
+
+
 <script>(function(){var b=document.body,d=b.dataset,pv=document.querySelectorAll('.pvbar [data-pv]'),tl=document.querySelectorAll('.pvbar [data-t]');
 function setT(t){if(t)d.tile=t;else delete d.tile;tl.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t===t)})}
 function set(v){d.pv=v;delete d.dir;delete d.hs;
@@ -3413,7 +3411,7 @@ bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.t)})}
 set('fine');
 })();</script>
 <script>document.body.dataset.rib="ink";</script>
-<div class="ftbar" role="group" aria-label="Version du pied de page"><span>Pied de page</span><button type="button" data-ft="a">1 · Colonnes</button><button type="button" data-ft="b" aria-pressed="true">2 · Centré</button><button type="button" data-ft="c">3 · Verre</button><button type="button" data-ft="0">Actuel</button></div>
+
 <script>(function(){var b=document.body,bs=document.querySelectorAll('.ftbar button');function set(v){b.dataset.ft=v;bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.ft===v)})}
 bs.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.ft)})});set('b');
 var io=new IntersectionObserver(function(es){var on=es.some(function(e){return e.isIntersecting});b.classList.toggle('ft-in',on)});document.querySelectorAll('footer').forEach(function(f){io.observe(f)});
