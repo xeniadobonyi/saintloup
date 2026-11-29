@@ -1,7 +1,4 @@
-/*
- * SAINT LOUP v2 information page.
- */
 {
-  "sections": { "main": { "type": "sl2-info", "settings": { "fallback": "auto" } } },
+  "sections": { "main": { "type": "sl2-page", "settings": {} } },
   "order": ["main"]
 }
