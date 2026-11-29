@@ -15,7 +15,6 @@
             "sold": false,
             "name": "Moucadou 90 La route de la soie",
             "price": "445 €",
-            "cat": "Carrés",
             "product": "grand-moucadou-90-carre-de-soie-90-cm"
           }
         },
@@ -28,7 +27,6 @@
             "sold": false,
             "name": "Moucadou 50 Aube",
             "price": "195 €",
-            "cat": "Petits carrés",
             "product": "moucadou-50-aube-carre-de-soie-50-cm"
           }
         },
@@ -41,7 +39,6 @@
             "sold": false,
             "name": "Moucadou 50 Crépuscule",
             "price": "195 €",
-            "cat": "Petits carrés",
             "product": "moucadou-50-crepuscule-carre-de-soie-50-cm"
           }
         },
@@ -54,7 +51,6 @@
             "sold": false,
             "name": "Moucadou 50 Nuit",
             "price": "195 €",
-            "cat": "Petits carrés",
             "product": "moucadou-50-nuit-carre-de-soie-50-cm"
           }
         },
@@ -67,7 +63,6 @@
             "sold": false,
             "name": "Fichou soie-laine",
             "price": "245 €",
-            "cat": "Écharpe",
             "product": "echarpe-soie-laine"
           }
         },
@@ -80,8 +75,7 @@
             "sold": false,
             "name": "Moucadou original",
             "price": "345 €",
-            "product": "carre",
-            "cat": "Carrés"
+            "product": "carre"
           }
         },
         "p_mob": {
@@ -93,8 +87,7 @@
             "sold": true,
             "name": "Moucadou bleu",
             "price": "345 €",
-            "product": "carre-moucadou-bleu",
-            "cat": "Carrés"
+            "product": "carre-moucadou-bleu"
           }
         },
         "p_ba": {
@@ -106,8 +99,7 @@
             "sold": false,
             "name": "Bandou",
             "price": "195 €",
-            "product": "bandou-bandeau-de-soie",
-            "cat": "Bandou"
+            "product": "bandou-bandeau-de-soie"
           }
         }
       },
