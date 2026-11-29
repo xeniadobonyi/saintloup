@@ -70,7 +70,7 @@
     endunless
   endif
   comment
-    Dimensions: product metafield, then a "Dimensions : …" line in the description, then the size in the handle (50 / 90 cm)
+    Dimensions: only from the product itself (metafield, or a "Dimensions : …" line in the description). No fallback.
   endcomment
   assign p_dim = nil
   assign _dkeys = 'dimensions,dimension,taille,format,size,dimensions_cm,mesures' | split: ','
@@ -102,13 +102,6 @@
       endif
     endfor
   endif
-  if p_dim == blank
-    if product.handle contains '-90-cm' or product.handle contains 'moucadou-90'
-      assign p_dim = 'Environ 90 cm x 90 cm'
-    elsif product.handle contains '-50-cm' or product.handle contains 'moucadou-50'
-      assign p_dim = 'Environ 50 cm x 50 cm'
-    endif
-  endif
   assign p_story_title = mf.recit_titre.value | default: mf.histoire_titre.value | default: mf.story_title.value | default: mf.legende_titre.value
   assign p_story_mf = mf.recit | default: mf.histoire | default: mf.story | default: mf.legende
   comment
@@ -121,7 +114,7 @@
     endif
   endif
   assign f_artist = p_artist | default: info.settings.artist
-  assign f_dim = p_dim | default: info.settings.dimensions
+  assign f_dim = p_dim
   assign f_story_title = p_story_title | default: info.settings.story_title
   if p_story_mf != blank
     if p_story_mf.type == 'rich_text_field'
@@ -190,9 +183,6 @@
             {%- endfor -%}
           </select>
         {%- endif -%}
-        <button class="sl-cta" type="submit"{% unless current_variant.available %} disabled{% endunless %}>
-          {%- if current_variant.available -%}<span>Ajouter au panier</span>{% render 'sl-icon', name: 'arrow' %}{%- else -%}<span>Épuisé</span>{%- endif -%}
-        </button>
         {%- liquid
           assign _ship = false
           for sp in section.settings.ship_products
@@ -203,8 +193,11 @@
           endfor
         -%}
         {%- if _ship and section.settings.ship_note != blank -%}
-          <p class="sl-ship-note">{{ section.settings.ship_note }}</p>
+          <div class="sl-ship-note">{%- if section.settings.ship_label != blank -%}<span class="sl-ship-k">{{ section.settings.ship_label }}</span>{%- endif -%}<span>{{ section.settings.ship_note }}</span></div>
         {%- endif -%}
+        <button class="sl-cta" type="submit"{% unless current_variant.available %} disabled{% endunless %}>
+          {%- if current_variant.available -%}<span>Ajouter au panier</span>{% render 'sl-icon', name: 'arrow' %}{%- else -%}<span>Épuisé</span>{%- endif -%}
+        </button>
         {%- if section.settings.show_express and current_variant.available -%}
           <div class="sl-express">{{ form | payment_button }}</div>
         {%- endif -%}
@@ -270,7 +263,8 @@
 {
   "name": "SL · Fiche produit",
   "settings": [
-    { "type": "text", "id": "ship_note", "label": "Message d’expédition (sous le bouton)", "default": "Expédition courant décembre. Commandez avant le 18 décembre pour Noël." },
+    { "type": "text", "id": "ship_label", "label": "Message d’expédition · étiquette", "default": "Noël" },
+    { "type": "inline_richtext", "id": "ship_note", "label": "Message d’expédition (au-dessus du bouton)", "info": "Mettez la date en gras pour la faire ressortir.", "default": "Expédition courant décembre. Commandez avant le <strong>18 décembre</strong> pour Noël." },
     { "type": "product_list", "id": "ship_products", "label": "Produits concernés", "limit": 20 },
     { "type": "text", "id": "lead", "label": "Accroche (première phrase de la description, mise en avant)", "default": "Le premier carré de soie française depuis le siècle dernier." },
     { "type": "checkbox", "id": "show_express", "label": "Paiement express (Apple Pay, Shop Pay…)", "default": true },

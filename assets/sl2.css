@@ -249,4 +249,6 @@
 .sl2-dps+.sl2-cutoff,.sl2-dps{padding-bottom:0}
 
 /* PDP shipping note (Christmas) */
-.sl-ship-note{margin:14px 0 0;font-size:15px;line-height:1.5;font-style:italic;color:var(--sl2-grey,#6E675D)}
+.sl-ship-note{display:flex;gap:16px;align-items:baseline;background:var(--sl2-stone,#EFEDE6);padding:14px 18px;margin:0 0 14px;font-family:"EB Garamond",Garamond,serif;font-size:16px;line-height:1.45;color:var(--sl2-text,#3a362f)}
+.sl-ship-note strong{font-weight:500;color:var(--sl2-ink,#111)}
+.sl-ship-k{font-family:"Cormorant SC",Garamond,serif;font-weight:600;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:lowercase;color:var(--sl2-ink,#111);white-space:nowrap}
