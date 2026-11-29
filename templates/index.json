@@ -80,18 +80,6 @@
             "product": "carre"
           }
         },
-        "p_mob": {
-          "type": "product",
-          "settings": {
-            "image_fb": "sl2-p-mob.jpg",
-            "alt_fb": "sl-mb-3.jpg",
-            "edition": "50 exemplaires numérotés",
-            "sold": true,
-            "name": "Moucadou bleu",
-            "price": "345 €",
-            "product": "carre-moucadou-bleu"
-          }
-        },
         "p_ba": {
           "type": "product",
           "settings": {
@@ -112,7 +100,6 @@
         "p_pc3",
         "p_ech",
         "p_mo",
-        "p_mob",
         "p_ba"
       ]
     },
@@ -123,7 +110,7 @@
     "gc": {
       "type": "sl2-piece",
       "settings": {
-        "title": "Le Grand carré",
+        "title": "Moucadou 90 La route de la soie",
         "image_fb": "sl2-n06.jpg",
         "alt": "Grand carré ouvert sur les épaules",
         "pos": "50% 40%"
@@ -149,7 +136,7 @@
     "pc": {
       "type": "sl2-piece",
       "settings": {
-        "title": "Les petits carrés",
+        "title": "Moucadou 50",
         "image_fb": "sl2-gift-pc.jpg",
         "alt": "",
         "pos": "50% 45%"
@@ -201,7 +188,7 @@
     "ech": {
       "type": "sl2-piece",
       "settings": {
-        "title": "L’écharpe",
+        "title": "Fichou soie-laine",
         "image_fb": "sl2-n13.jpg",
         "alt": "Écharpe laine et soie portée en capuche",
         "pos": "35% 30%"
@@ -227,7 +214,7 @@
     "mo": {
       "type": "sl2-piece",
       "settings": {
-        "title": "Le Moucadou",
+        "title": "Moucadou original",
         "image_fb": "sl-porte-moucadou.jpg",
         "alt": "Moucadou original porté en foulard de tête",
         "pos": "30% 30%"
@@ -244,29 +231,16 @@
             "bg_alt": "",
             "product": "carre"
           }
-        },
-        "c1": {
-          "type": "chip",
-          "settings": {
-            "thumb_fb": "sl2-p-mob-th.jpg",
-            "sold": true,
-            "name": "Moucadou bleu",
-            "price": "345 €",
-            "bg_fb": "",
-            "bg_alt": "",
-            "product": "carre-moucadou-bleu"
-          }
         }
       },
       "block_order": [
-        "c0",
-        "c1"
+        "c0"
       ]
     },
     "ba": {
       "type": "sl2-piece",
       "settings": {
-        "title": "Le Bandou",
+        "title": "Bandou",
         "image_fb": "sl-ba-5.jpg",
         "alt": "Bandou noué au poignet, main posée sur un cheval blanc",
         "pos": "50% 45%"

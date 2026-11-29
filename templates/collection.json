@@ -126,7 +126,7 @@
         "d1": {
           "type": "pair",
           "settings": {
-            "title": "Le Grand carré",
+            "title": "Moucadou 90 La route de la soie",
             "worn_fb": "sl2-n06.jpg",
             "worn_alt": "Grand carré ouvert sur les épaules",
             "image_fb": "sl2-p-gc.jpg",
@@ -139,7 +139,7 @@
         "d2": {
           "type": "pair",
           "settings": {
-            "title": "Les petits carrés",
+            "title": "Moucadou 50",
             "worn_fb": "sl2-gift-pc.jpg",
             "worn_alt": "Petit carré en soie, gros plan",
             "image_fb": "sl2-p-pc3.jpg",
@@ -152,7 +152,7 @@
         "d3": {
           "type": "pair",
           "settings": {
-            "title": "L’écharpe",
+            "title": "Fichou soie-laine",
             "worn_fb": "sl2-n13.jpg",
             "worn_alt": "Écharpe laine et soie portée en capuche",
             "image_fb": "sl2-p-ech.jpg",
@@ -165,7 +165,7 @@
         "d4": {
           "type": "pair",
           "settings": {
-            "title": "Le Moucadou",
+            "title": "Moucadou original",
             "worn_fb": "sl-porte-moucadou.jpg",
             "worn_alt": "Moucadou original porté en foulard de tête",
             "image_fb": "sl2-p-mo.jpg",
@@ -178,7 +178,7 @@
         "d5": {
           "type": "pair",
           "settings": {
-            "title": "Le Bandou",
+            "title": "Bandou",
             "worn_fb": "sl-ba-5.jpg",
             "worn_alt": "Bandou noué au poignet, main posée sur un cheval blanc",
             "image_fb": "sl2-p-ba.jpg",
