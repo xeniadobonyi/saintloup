@@ -243,14 +243,20 @@
   {%- endif -%}
 
   {%- if section.settings.show_related -%}
-    {%- assign rel_collection = section.settings.related_collection | default: collections.all -%}
-    <section class="sl-wrap sl-related">
+    {%- assign rel_max = section.settings.related_count | default: 4 -%}
+    <section class="sl-wrap sl-related sl-related--v2">
       <h2>{{ section.settings.related_heading }}</h2>
-      <div class="sl-grid">
+      <div class="sl2-rel">
         {%- assign shown = 0 -%}
-        {%- for p in rel_collection.products -%}
-          {%- if p.id != product.id and shown < 2 -%}
-            {%- render 'sl-product-card', product: p, show_cta: false, sizes: '(min-width: 700px) 30vw, 50vw' -%}
+        {%- if section.settings.related_products != blank -%}
+          {%- assign rel_list = section.settings.related_products -%}
+        {%- else -%}
+          {%- assign rel_coll = section.settings.related_collection | default: collections.all -%}
+          {%- assign rel_list = rel_coll.products -%}
+        {%- endif -%}
+        {%- for p in rel_list -%}
+          {%- if p.id != product.id and shown < rel_max -%}
+            {%- render 'sl2-card', product: p, sizes: '(min-width: 1024px) 22vw, 46vw' -%}
             {%- assign shown = shown | plus: 1 -%}
           {%- endif -%}
         {%- endfor -%}
@@ -273,7 +279,9 @@
     { "type": "text", "id": "origin_heading", "label": "Origine · titre", "default": "Origine" },
     { "type": "checkbox", "id": "show_related", "label": "Afficher les autres pièces", "default": true },
     { "type": "text", "id": "related_heading", "label": "Autres pièces · titre", "default": "Explorez d'autres pistes" },
-    { "type": "collection", "id": "related_collection", "label": "Autres pièces · collection (sinon toutes)" }
+    { "type": "product_list", "id": "related_products", "label": "Autres pièces · produits", "info": "La pièce affichée est retirée automatiquement de la liste.", "limit": 12 },
+    { "type": "range", "id": "related_count", "label": "Autres pièces · nombre", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "collection", "id": "related_collection", "label": "Autres pièces · collection (si aucun produit choisi)" }
   ],
   "blocks": [
     {

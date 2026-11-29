@@ -25,7 +25,15 @@
           "moucadou-50-nuit-carre-de-soie-50-cm",
           "grand-moucadou-90-carre-de-soie-90-cm"
         ],
-        "ship_label": "Noël"
+        "ship_label": "Noël",
+        "related_products": [
+          "grand-moucadou-90-carre-de-soie-90-cm",
+          "moucadou-50-aube-carre-de-soie-50-cm",
+          "moucadou-50-crepuscule-carre-de-soie-50-cm",
+          "moucadou-50-nuit-carre-de-soie-50-cm",
+          "echarpe-soie-laine"
+        ],
+        "related_count": 4
       },
       "blocks": {
         "b_1": {
