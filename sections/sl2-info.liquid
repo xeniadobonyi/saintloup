@@ -4,8 +4,16 @@
     <h1>{{ page.title }}</h1>
     {%- if page.content != blank -%}
       {{ page.content }}
-    {%- elsif section.settings.fallback != blank -%}
-      {%- case section.settings.fallback -%}
+    {%- else -%}
+      {%- assign _fb = section.settings.fallback -%}
+      {%- if _fb == 'auto' -%}
+        {%- case page.handle -%}
+          {%- when 'livraison' -%}{%- assign _fb = 'livraison' -%}
+          {%- when 'paiement', 'paiement-securise' -%}{%- assign _fb = 'paiement' -%}
+          {%- when 'informations-legales', 'mentions-legales' -%}{%- assign _fb = 'legal' -%}
+        {%- endcase -%}
+      {%- endif -%}
+      {%- case _fb -%}
         {%- when 'livraison' -%}{%- render 'sl2-page-livraison' -%}
         {%- when 'paiement' -%}{%- render 'sl2-page-paiement' -%}
         {%- when 'legal' -%}{%- render 'sl2-page-legal' -%}
@@ -18,7 +26,8 @@
 {
   "name": "SL2 · Page d’information",
   "settings": [
-    { "type": "select", "id": "fallback", "label": "Texte par défaut si la page est vide", "default": "livraison", "options": [
+    { "type": "select", "id": "fallback", "label": "Texte par défaut si la page est vide", "default": "auto", "options": [
+      { "value": "auto", "label": "Selon l’adresse de la page (livraison, paiement, informations-legales)" },
       { "value": "livraison", "label": "Livraison" },
       { "value": "paiement", "label": "Paiement sécurisé" },
       { "value": "legal", "label": "Informations légales" }
