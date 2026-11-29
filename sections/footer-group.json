@@ -28,9 +28,7 @@
             "label_1": "Livraison",
             "url_1": "/pages/livraison",
             "label_2": "Paiement sécurisé",
-            "url_2": "/pages/paiement",
-            "label_3": "Retours et rétractation",
-            "url_3": "/pages/informations-legales#leg-2"
+            "url_2": "/pages/paiement"
           }
         },
         "c3": {
