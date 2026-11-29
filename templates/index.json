@@ -5,7 +5,9 @@
   "sections": {
     "hero": {
       "type": "sl2-hero",
-      "settings": {}
+      "settings": {
+        "button_link": "/collections/all"
+      }
     },
     "row": {
       "type": "sl2-row",
