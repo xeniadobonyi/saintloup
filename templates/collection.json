@@ -1,116 +1,250 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "intro": {
-      "type": "sl-page-intro",
+    "plp": {
+      "type": "sl2-plp",
       "settings": {
-        "heading": "Boutique",
-        "lede": "Toutes nos pièces sont numérotées et fournies avec un certificat d'authenticité signé. Elles sont produites en quantité limitée, avec notre seule et unique soie française."
-      }
-    },
-    "grid": {
-      "type": "sl-collection",
-      "settings": {
-        "show_newsletter": true,
-        "note": "Nous vous informerons par email lorsque de nouveaux articles seront disponibles :"
+        "heading": "Boutique"
       },
       "blocks": {
-        "o_1": {
-          "type": "override",
+        "p_gc": {
+          "type": "product",
           "settings": {
-            "product": "bandou-bandeau-de-soie",
+            "image_fb": "sl2-p-gc.jpg",
+            "alt_fb": "sl2-n04.jpg",
+            "edition": "100 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou 90 La route de la soie",
+            "price": "445 €",
+            "product": "grand-moucadou-90-carre-de-soie-90-cm"
+          }
+        },
+        "p_pc1": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-pc1.jpg",
+            "alt_fb": "sl2-n08.jpg",
+            "edition": "80 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou 50 Aube",
+            "price": "215 €",
+            "product": "moucadou-50-aube-carre-de-soie-50-cm"
+          }
+        },
+        "p_pc2": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-pc2.jpg",
+            "alt_fb": "sl2-n14.jpg",
+            "edition": "80 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou 50 Crépuscule",
+            "price": "215 €",
+            "product": "moucadou-50-crepuscule-carre-de-soie-50-cm"
+          }
+        },
+        "p_pc3": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-pc3.jpg",
+            "alt_fb": "sl2-pc3-worn.jpg",
+            "edition": "80 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou 50 Nuit",
+            "price": "215 €",
+            "product": "moucadou-50-nuit-carre-de-soie-50-cm"
+          }
+        },
+        "p_ech": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-ech.jpg",
+            "alt_fb": "sl2-n13.jpg",
+            "edition": "100 exemplaires numérotés",
+            "sold": false,
+            "name": "Fichou soie-laine",
+            "price": "245 €",
+            "product": "echarpe-soie-laine"
+          }
+        },
+        "p_mo": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-mo.jpg",
+            "alt_fb": "sl-mo-2.jpg",
+            "edition": "50 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou original",
+            "price": "345 €",
+            "product": "carre"
+          }
+        },
+        "p_mob": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-mob.jpg",
+            "alt_fb": "sl-mb-3.jpg",
+            "edition": "50 exemplaires numérotés",
+            "sold": true,
+            "name": "Moucadou bleu",
+            "price": "345 €",
+            "product": "carre-moucadou-bleu"
+          }
+        },
+        "p_ba": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-ba.jpg",
+            "alt_fb": "sl-ba-6.jpg",
             "edition": "200 exemplaires numérotés",
-            "image_fb": "sl-bandou.jpg",
-            "alt_fb": "sl-ba-5.jpg"
-          }
-        },
-        "o_2": {
-          "type": "override",
-          "settings": {
-            "product": "carre-moucadou-bleu",
-            "edition": "50 exemplaires numérotés",
-            "image_fb": "sl-moucadou-bleu.jpg",
-            "alt_fb": "sl-mb-3.jpg"
-          }
-        },
-        "o_3": {
-          "type": "override",
-          "settings": {
-            "product": "carre",
-            "edition": "50 exemplaires numérotés",
-            "image_fb": "sl-moucadou-original.jpg",
-            "alt_fb": "sl-mo-2.jpg"
+            "sold": false,
+            "name": "Bandou",
+            "price": "195 €",
+            "product": "bandou-bandeau-de-soie"
           }
         }
       },
       "block_order": [
-        "o_1",
-        "o_2",
-        "o_3"
+        "p_gc",
+        "p_pc1",
+        "p_pc2",
+        "p_pc3",
+        "p_ech",
+        "p_mo",
+        "p_mob",
+        "p_ba"
       ]
     },
-    "campaign": {
-      "type": "sl-campaign",
-      "settings": {
-        "image_fb": "sl-ba-6.jpg",
-        "alt": "Bandou porté dans les cheveux, dans un champ du Sud",
-        "link_label": "Découvrir le Bandou",
-        "product": "bandou-bandeau-de-soie"
-      }
-    },
-    "more": {
-      "type": "sl-cards",
-      "settings": {
-        "heading": "Aller plus loin"
-      },
+    "dps": {
+      "type": "sl2-diptych",
       "blocks": {
-        "c_1": {
-          "type": "card",
+        "d1": {
+          "type": "pair",
           "settings": {
-            "image_fb": "sl-cocon-1.jpg",
-            "title": "Explorer notre savoir-faire",
-            "subtitle": "Du mûrier au carré, 100% en France",
-            "url": "shopify://pages/savoir-faire"
+            "title": "Moucadou 90 La route de la soie",
+            "worn_fb": "sl2-n06.jpg",
+            "worn_alt": "Grand carré ouvert sur les épaules",
+            "image_fb": "sl2-p-gc.jpg",
+            "alt_fb": "",
+            "name": "Moucadou 90 La route de la soie",
+            "price": "445 €",
+            "product": "grand-moucadou-90-carre-de-soie-90-cm"
           }
         },
-        "c_2": {
-          "type": "card",
+        "d2": {
+          "type": "pair",
           "settings": {
-            "image_fb": "sl-hi-histoire.jpg",
-            "title": "Découvrir notre histoire",
-            "subtitle": "La soie française, un patrimoine millénaire",
-            "url": "shopify://pages/histoire"
+            "title": "Moucadou 50",
+            "worn_fb": "sl2-gift-pc.jpg",
+            "worn_alt": "Petit carré en soie, gros plan",
+            "image_fb": "sl2-p-pc3.jpg",
+            "alt_fb": "",
+            "name": "Moucadou 50 Nuit",
+            "price": "215 €",
+            "product": "moucadou-50-nuit-carre-de-soie-50-cm"
           }
         },
-        "c_3": {
-          "type": "card",
+        "d3": {
+          "type": "pair",
           "settings": {
-            "image_fb": "sl-in-1.jpg",
-            "title": "Comment porter nos carrés",
-            "subtitle": "Sept façons de nouer nos foulards",
-            "url": "shopify://pages/inspiration"
+            "title": "Fichou soie-laine",
+            "worn_fb": "sl2-n13.jpg",
+            "worn_alt": "Écharpe laine et soie portée en capuche",
+            "image_fb": "sl2-p-ech.jpg",
+            "alt_fb": "",
+            "name": "Fichou soie-laine",
+            "price": "245 €",
+            "product": "echarpe-soie-laine"
+          }
+        },
+        "d4": {
+          "type": "pair",
+          "settings": {
+            "title": "Moucadou original",
+            "worn_fb": "sl-porte-moucadou.jpg",
+            "worn_alt": "Moucadou original porté en foulard de tête",
+            "image_fb": "sl2-p-mo.jpg",
+            "alt_fb": "",
+            "name": "Moucadou original",
+            "price": "345 €",
+            "product": "carre"
+          }
+        },
+        "d5": {
+          "type": "pair",
+          "settings": {
+            "title": "Bandou",
+            "worn_fb": "sl-ba-5.jpg",
+            "worn_alt": "Bandou noué au poignet, main posée sur un cheval blanc",
+            "image_fb": "sl2-p-ba.jpg",
+            "alt_fb": "sl-ba-6.jpg",
+            "name": "Bandou",
+            "price": "195 €",
+            "product": "bandou-bandeau-de-soie"
           }
         }
       },
       "block_order": [
-        "c_1",
-        "c_2",
-        "c_3"
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5"
       ]
+    },
+    "cutoff": {
+      "type": "sl2-cutoff",
+      "settings": {}
+    },
+    "reassure": {
+      "type": "sl2-reassure",
+      "blocks": {
+        "r1": {
+          "type": "item",
+          "settings": {
+            "icon_fb": "sl2-ic-lock.png",
+            "title": "Paiement sécurisé",
+            "text": "Vos transactions sont chiffrées et protégées.",
+            "link": "/pages/paiement"
+          }
+        },
+        "r2": {
+          "type": "item",
+          "settings": {
+            "icon_fb": "sl2-ic-gift.png",
+            "title": "Livraison avant Noël",
+            "text": "Commandez avant le 18 décembre."
+          }
+        },
+        "r3": {
+          "type": "item",
+          "settings": {
+            "icon_fb": "sl2-ic-shipping.png",
+            "title": "Expédition suivie",
+            "text": "Expédiée depuis le Sud de la France, avec suivi.",
+            "link": "/pages/livraison"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "signup": {
+      "type": "sl2-signup",
+      "settings": {
+        "lede": "",
+        "note": "Nous vous informerons par email lorsque de nouveaux articles seront disponibles :",
+        "button": ""
+      }
     }
   },
   "order": [
-    "intro",
-    "grid",
-    "campaign",
-    "more"
+    "plp",
+    "signup",
+    "dps",
+    "cutoff",
+    "reassure"
   ]
 }

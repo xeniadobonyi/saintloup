@@ -1,0 +1,4 @@
+{
+  "sections": { "main": { "type": "sl2-info", "settings": { "fallback": "paiement" } } },
+  "order": ["main"]
+}

@@ -1,0 +1,54 @@
+{%- comment -%} One piece as a pair: worn photo + the object on stone. Sides alternate from one block to the next. {%- endcomment -%}
+<section class="sl sl2-dps">
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign p = block.settings.product
+      assign _n = block.settings.name
+      assign _u = block.settings.url | default: '#'
+      assign _pr = block.settings.price
+      if p != blank
+        assign _n = p.title | split: ' (' | first
+        assign _u = p.url
+        assign _pr = p.price | money_without_trailing_zeros
+      endif
+    -%}
+    <div class="sl2-dp{% cycle '', ' rev' %}" {{ block.shopify_attributes }}>
+      <div class="sl2-dp-w">
+        {%- render 'sl-img', image: block.settings.worn, fb: block.settings.worn_fb, alt: block.settings.worn_alt, sizes: '(min-width: 700px) 50vw, 100vw', style: 'object-position:50% 35%' -%}
+        <h2 class="sl2-cap-t">{{ block.settings.title }}</h2>
+      </div>
+      <a class="sl2-dp-o" href="{{ _u }}">
+        <span class="sl2-dp-im">
+          {%- render 'sl-img', image: block.settings.image, fb: block.settings.image_fb, alt: _n, sizes: '(min-width: 700px) 30vw, 70vw' -%}
+          {%- if block.settings.alt_image != blank or block.settings.alt_fb != blank -%}{%- render 'sl-img', image: block.settings.alt_image, fb: block.settings.alt_fb, alt: '', class: 'sl2-alt', sizes: '(min-width: 700px) 30vw, 70vw' -%}{%- endif -%}
+        </span>
+        <span class="sl2-dp-n">{{ _n }}</span><span class="sl2-dp-p">{{ _pr }}</span>
+      </a>
+    </div>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "SL2 · Diptyques",
+  "blocks": [
+    { "type": "pair", "name": "Pièce", "settings": [
+      { "type": "text", "id": "title", "label": "Titre" },
+      { "type": "image_picker", "id": "worn", "label": "Photo portée" },
+      { "type": "text", "id": "worn_fb", "label": "Photo portée par défaut (fichier du thème)" },
+      { "type": "text", "id": "worn_alt", "label": "Texte alternatif" },
+      { "type": "product", "id": "product", "label": "Produit" },
+      { "type": "image_picker", "id": "image", "label": "Packshot" },
+      { "type": "text", "id": "image_fb", "label": "Packshot par défaut (fichier du thème)" },
+      { "type": "image_picker", "id": "alt_image", "label": "Image au survol" },
+      { "type": "text", "id": "alt_fb", "label": "Image au survol par défaut (fichier du thème)" },
+      { "type": "header", "content": "Aperçu sans produit" },
+      { "type": "text", "id": "name", "label": "Nom" },
+      { "type": "text", "id": "price", "label": "Prix" },
+      { "type": "url", "id": "url", "label": "Lien" }
+    ] }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "SL2 · Diptyques" }]
+}
+{% endschema %}

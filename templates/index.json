@@ -1,183 +1,364 @@
 /*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
+ * SAINT LOUP homepage (v2).
  */
 {
   "sections": {
     "hero": {
-      "type": "sl-hero",
-      "settings": {
-        "image_fb": "sl-hero.jpg",
-        "alt": "Bandou SAINT LOUP noué au poignet, main posée sur un cheval blanc",
-        "mark": "SAINT LOUP",
-        "product": "bandou-bandeau-de-soie"
-      }
+      "type": "sl2-hero",
+      "settings": {}
     },
-    "intro": {
-      "type": "sl-intro",
-      "settings": {
-        "heading": "Le premier fil de soie française depuis le siècle dernier",
-        "lede": "SAINT LOUP ressuscite le savoir-faire de la soie dans le Sud de la France.",
-        "show_newsletter": true,
-        "note": "Soyez les premiers informés de nos nouvelles pièces :"
-      }
-    },
-    "products": {
-      "type": "sl-products",
+    "row": {
+      "type": "sl2-row",
+      "settings": {},
       "blocks": {
-        "p_1": {
+        "p_gc": {
           "type": "product",
           "settings": {
-            "product": "bandou-bandeau-de-soie",
-            "image_fb": "sl-bandou.jpg",
-            "alt_fb": "sl-ba-5.jpg",
-            "edition": "200 exemplaires numérotés"
+            "image_fb": "sl2-p-gc.jpg",
+            "alt_fb": "sl2-n04.jpg",
+            "edition": "100 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou 90 La route de la soie",
+            "price": "445 €",
+            "product": "grand-moucadou-90-carre-de-soie-90-cm"
           }
         },
-        "p_2": {
+        "p_pc1": {
           "type": "product",
           "settings": {
-            "product": "carre",
-            "image_fb": "sl-moucadou-original.jpg",
+            "image_fb": "sl2-p-pc1.jpg",
+            "alt_fb": "sl2-n08.jpg",
+            "edition": "80 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou 50 Aube",
+            "price": "215 €",
+            "product": "moucadou-50-aube-carre-de-soie-50-cm"
+          }
+        },
+        "p_pc2": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-pc2.jpg",
+            "alt_fb": "sl2-n14.jpg",
+            "edition": "80 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou 50 Crépuscule",
+            "price": "215 €",
+            "product": "moucadou-50-crepuscule-carre-de-soie-50-cm"
+          }
+        },
+        "p_pc3": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-pc3.jpg",
+            "alt_fb": "sl2-pc3-worn.jpg",
+            "edition": "80 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou 50 Nuit",
+            "price": "215 €",
+            "product": "moucadou-50-nuit-carre-de-soie-50-cm"
+          }
+        },
+        "p_ech": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-ech.jpg",
+            "alt_fb": "sl2-n13.jpg",
+            "edition": "100 exemplaires numérotés",
+            "sold": false,
+            "name": "Fichou soie-laine",
+            "price": "245 €",
+            "product": "echarpe-soie-laine"
+          }
+        },
+        "p_mo": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-mo.jpg",
             "alt_fb": "sl-mo-2.jpg",
-            "edition": "50 exemplaires numérotés"
+            "edition": "50 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou original",
+            "price": "345 €",
+            "product": "carre"
           }
         },
-        "p_3": {
+        "p_ba": {
           "type": "product",
           "settings": {
-            "product": "carre-moucadou-bleu",
-            "image_fb": "sl-moucadou-bleu.jpg",
-            "alt_fb": "sl-mb-3.jpg",
-            "edition": "50 exemplaires numérotés"
+            "image_fb": "sl2-p-ba.jpg",
+            "alt_fb": "sl-ba-6.jpg",
+            "edition": "200 exemplaires numérotés",
+            "sold": false,
+            "name": "Bandou",
+            "price": "195 €",
+            "product": "bandou-bandeau-de-soie"
           }
         }
       },
       "block_order": [
-        "p_1",
-        "p_2",
-        "p_3"
-      ],
-      "settings": {
-        "label": "Les pièces"
-      }
+        "p_gc",
+        "p_pc1",
+        "p_pc2",
+        "p_pc3",
+        "p_ech",
+        "p_mo",
+        "p_ba"
+      ]
     },
-    "claim": {
-      "type": "sl-claim",
-      "settings": {
-        "image_fb": "sl-motif.png",
-        "text": "100% naturel.\n100% français."
-      }
+    "signup": {
+      "type": "sl2-signup",
+      "settings": {}
     },
-    "story": {
-      "type": "sl-story",
+    "gc": {
+      "type": "sl2-piece",
       "settings": {
-        "image_fb": "sl-sud_brut.jpg",
-        "icon_fb": "sl-sun.png",
-        "heading": "Le Sud brut",
-        "text": "<p>Le Sud de la France nourrit des fantasmes d’abondance et de nature luxuriante. Les lavandes de Provence, les fruits gorgés de soleil, les plages des côtes Vermeille et d’Azur.</p><p>Il existe un autre Sud. Rude, laborieux, retenu. Le Sud brut.</p><p>Du Pic Saint Loup aux Cévennes, on trouve un pays de garrigue rocailleuse d'où jaillit un thym aux fleurs modestes, à l’ombre des mûriers dont on nourrissait les vers à soie.</p><p>A l’âge d’or de la soie, les paysans y portaient un <em>moucadou del col</em>, le mouchoir de cou occitan.</p>",
-        "link_label": "Notre histoire",
-        "link_url": "shopify://pages/histoire"
-      }
-    },
-    "process": {
-      "type": "sl-process",
+        "title": "Moucadou 90 La route de la soie",
+        "image_fb": "sl2-n06.jpg",
+        "alt": "Grand carré ouvert sur les épaules",
+        "pos": "50% 40%"
+      },
       "blocks": {
-        "s_1": {
+        "c0": {
+          "type": "chip",
+          "settings": {
+            "thumb_fb": "sl2-p-gc-th.jpg",
+            "sold": false,
+            "name": "Moucadou 90 La route de la soie",
+            "price": "445 €",
+            "bg_fb": "",
+            "bg_alt": "",
+            "product": "grand-moucadou-90-carre-de-soie-90-cm"
+          }
+        }
+      },
+      "block_order": [
+        "c0"
+      ]
+    },
+    "pc": {
+      "type": "sl2-piece",
+      "settings": {
+        "title": "Moucadou 50",
+        "image_fb": "sl2-gift-pc.jpg",
+        "alt": "",
+        "pos": "50% 45%"
+      },
+      "blocks": {
+        "c0": {
+          "type": "chip",
+          "settings": {
+            "thumb_fb": "sl2-p-pc1-th.jpg",
+            "sold": false,
+            "name": "Moucadou 50 Aube",
+            "price": "215 €",
+            "bg_fb": "sl2-cl-pc1.jpg",
+            "bg_alt": "Petit carré I, gros plan : un chemin dans la prairie au coucher du soleil",
+            "product": "moucadou-50-aube-carre-de-soie-50-cm"
+          }
+        },
+        "c1": {
+          "type": "chip",
+          "settings": {
+            "thumb_fb": "sl2-p-pc2-th.jpg",
+            "sold": false,
+            "name": "Moucadou 50 Crépuscule",
+            "price": "215 €",
+            "bg_fb": "sl2-cl-pc2.jpg",
+            "bg_alt": "Petit carré II, gros plan : un lac violet au crépuscule",
+            "product": "moucadou-50-crepuscule-carre-de-soie-50-cm"
+          }
+        },
+        "c2": {
+          "type": "chip",
+          "settings": {
+            "thumb_fb": "sl2-p-pc3-th.jpg",
+            "sold": false,
+            "name": "Moucadou 50 Nuit",
+            "price": "215 €",
+            "bg_fb": "sl2-gift-pc.jpg",
+            "bg_alt": "Petit carré III, gros plan : une lisière d’arbres à la tombée du jour",
+            "product": "moucadou-50-nuit-carre-de-soie-50-cm"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2"
+      ]
+    },
+    "ech": {
+      "type": "sl2-piece",
+      "settings": {
+        "title": "Fichou soie-laine",
+        "image_fb": "sl2-n13.jpg",
+        "alt": "Écharpe laine et soie portée en capuche",
+        "pos": "35% 30%"
+      },
+      "blocks": {
+        "c0": {
+          "type": "chip",
+          "settings": {
+            "thumb_fb": "sl2-p-ech-th.jpg",
+            "sold": false,
+            "name": "Fichou soie-laine",
+            "price": "245 €",
+            "bg_fb": "",
+            "bg_alt": "",
+            "product": "echarpe-soie-laine"
+          }
+        }
+      },
+      "block_order": [
+        "c0"
+      ]
+    },
+    "mo": {
+      "type": "sl2-piece",
+      "settings": {
+        "title": "Moucadou original",
+        "image_fb": "sl-porte-moucadou.jpg",
+        "alt": "Moucadou original porté en foulard de tête",
+        "pos": "30% 30%"
+      },
+      "blocks": {
+        "c0": {
+          "type": "chip",
+          "settings": {
+            "thumb_fb": "sl2-p-mo-th.jpg",
+            "sold": false,
+            "name": "Moucadou original",
+            "price": "345 €",
+            "bg_fb": "",
+            "bg_alt": "",
+            "product": "carre"
+          }
+        }
+      },
+      "block_order": [
+        "c0"
+      ]
+    },
+    "ba": {
+      "type": "sl2-piece",
+      "settings": {
+        "title": "Bandou",
+        "image_fb": "sl-ba-5.jpg",
+        "alt": "Bandou noué au poignet, main posée sur un cheval blanc",
+        "pos": "50% 45%"
+      },
+      "blocks": {
+        "c0": {
+          "type": "chip",
+          "settings": {
+            "thumb_fb": "sl2-p-ba-th.jpg",
+            "sold": false,
+            "name": "Bandou",
+            "price": "195 €",
+            "bg_fb": "",
+            "bg_alt": "",
+            "product": "bandou-bandeau-de-soie"
+          }
+        }
+      },
+      "block_order": [
+        "c0"
+      ]
+    },
+    "sudbrut": {
+      "type": "sl2-sudbrut",
+      "settings": {}
+    },
+    "savoirfaire": {
+      "type": "sl2-savoirfaire",
+      "settings": {},
+      "blocks": {
+        "s1": {
           "type": "step",
           "settings": {
-            "image_fb": "sl-cocon-1.jpg",
-            "alt": "Cocons de soie dans les mains, au-dessus du bassin",
-            "number": "I",
+            "num": "I",
             "title": "Les cocons",
-            "text": "Nos cocons proviennent de vers à soie nourris de feuilles de mûriers bio des Cévennes."
+            "text": "Nos cocons proviennent de vers à soie nourris de feuilles de mûriers bio des Cévennes.",
+            "image_fb": "sl-cocon-1.jpg",
+            "alt": "Cocons de soie dans les mains, au-dessus du bassin"
           }
         },
-        "s_2": {
+        "s2": {
           "type": "step",
           "settings": {
-            "image_fb": "sl-cocon-2.jpg",
-            "alt": "Brins de soie tirés des cocons dans le bassin de la filature",
-            "number": "II",
+            "num": "II",
             "title": "La filature",
-            "text": "Notre filature réinvente et réenracine le geste ancestral du dévidage des cocons."
+            "text": "Notre filature réinvente et réenracine le geste ancestral du dévidage des cocons.",
+            "image_fb": "sl-cocon-2.jpg",
+            "alt": "Brins de soie tirés des cocons dans le bassin de la filature"
           }
         },
-        "s_3": {
+        "s3": {
           "type": "step",
           "settings": {
-            "image_fb": "sl-cocon-3.jpg",
-            "alt": "Écheveau de soie sur le dévidoir",
-            "number": "III",
+            "num": "III",
             "title": "Les écheveaux",
-            "text": "Le fil est reflotté en écheveaux de soie grège, la première soie française depuis le siècle dernier.&nbsp;"
+            "text": "Le fil est reflotté en écheveaux de soie grège, la première soie française depuis le siècle dernier.",
+            "image_fb": "sl-cocon-3.jpg",
+            "alt": "Écheveau de soie sur le dévidoir"
           }
         }
       },
       "block_order": [
-        "s_1",
-        "s_2",
-        "s_3"
-      ],
-      "settings": {
-        "heading": "Un savoir-faire unique en France",
-        "link_label": "Notre savoir-faire",
-        "link_url": "shopify://pages/savoir-faire"
-      }
+        "s1",
+        "s2",
+        "s3"
+      ]
     },
-    "wear": {
-      "type": "sl-wear",
+    "reassure": {
+      "type": "sl2-reassure",
       "blocks": {
-        "l_1": {
-          "type": "look",
+        "r1": {
+          "type": "item",
           "settings": {
-            "image_fb": "sl-porte-bandou.jpg",
-            "alt": "Bandou noué dans les cheveux, face à la garrigue",
-            "product": "bandou-bandeau-de-soie",
-            "caption": "Noué dans les cheveux"
+            "icon_fb": "sl2-ic-lock.png",
+            "title": "Paiement sécurisé",
+            "text": "Vos transactions sont chiffrées et protégées.",
+            "link": "/pages/paiement"
           }
         },
-        "l_2": {
-          "type": "look",
+        "r2": {
+          "type": "item",
           "settings": {
-            "image_fb": "sl-porte-moucadou.jpg",
-            "alt": "Moucadou original porté en foulard de tête",
-            "product": "carre",
-            "caption": "En foulard de tête"
+            "icon_fb": "sl2-ic-gift.png",
+            "title": "Livraison avant Noël",
+            "text": "Commandez avant le 18 décembre."
           }
         },
-        "l_3": {
-          "type": "look",
+        "r3": {
+          "type": "item",
           "settings": {
-            "image_fb": "sl-porte-bleu.jpg",
-            "alt": "Moucadou bleu porté ouvert autour du cou",
-            "product": "carre-moucadou-bleu",
-            "caption": "Ouvert autour du cou"
+            "icon_fb": "sl2-ic-shipping.png",
+            "title": "Expédition suivie",
+            "text": "Expédiée depuis le Sud de la France, avec suivi.",
+            "link": "/pages/livraison"
           }
         }
       },
       "block_order": [
-        "l_1",
-        "l_2",
-        "l_3"
-      ],
-      "settings": {
-        "heading": "Comment le porter"
-      }
+        "r1",
+        "r2",
+        "r3"
+      ]
     }
   },
   "order": [
     "hero",
-    "intro",
-    "products",
-    "claim",
-    "story",
-    "process",
-    "wear"
+    "row",
+    "signup",
+    "gc",
+    "pc",
+    "ech",
+    "mo",
+    "ba",
+    "sudbrut",
+    "savoirfaire",
+    "reassure"
   ]
 }

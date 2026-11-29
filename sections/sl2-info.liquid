@@ -1,0 +1,51 @@
+{%- comment -%} Information page (Livraison, Paiement sécurisé, Informations légales). Shows the page content from Shopify; if empty, shows the default text from the theme. {%- endcomment -%}
+<section class="sl sl2-info">
+  <article class="sl2-info-a sl2-wrap">
+    <h1>{{ page.title }}</h1>
+    {%- liquid
+      assign _fb = section.settings.fallback
+      if _fb == 'auto'
+        case page.handle
+          when 'livraison'
+            assign _fb = 'livraison'
+          when 'paiement', 'paiement-securise'
+            assign _fb = 'paiement'
+          when 'informations-legales', 'mentions-legales'
+            assign _fb = 'legal'
+        endcase
+      endif
+      assign _txt = page.content | strip_html | replace: '&nbsp;', '' | strip
+      assign _use_page = false
+      if _txt != blank
+        if section.settings.use_page_content or _fb == 'auto' or _fb == blank
+          assign _use_page = true
+        endif
+      endif
+    -%}
+    {%- if _use_page -%}
+      {{ page.content }}
+    {%- else -%}
+      {%- case _fb -%}
+        {%- when 'livraison' -%}{%- render 'sl2-page-livraison' -%}
+        {%- when 'paiement' -%}{%- render 'sl2-page-paiement' -%}
+        {%- when 'legal' -%}{%- render 'sl2-page-legal' -%}
+      {%- endcase -%}
+    {%- endif -%}
+  </article>
+</section>
+
+{% schema %}
+{
+  "name": "SL2 · Page d’information",
+  "settings": [
+    { "type": "select", "id": "fallback", "label": "Texte par défaut si la page est vide", "default": "auto", "options": [
+      { "value": "auto", "label": "Selon l’adresse de la page (livraison, paiement, informations-legales)" },
+      { "value": "livraison", "label": "Livraison" },
+      { "value": "paiement", "label": "Paiement sécurisé" },
+      { "value": "legal", "label": "Informations légales" }
+    ] },
+    { "type": "checkbox", "id": "use_page_content", "label": "Utiliser le texte saisi dans Shopify (Pages)", "info": "Décoché : Livraison, Paiement et Informations légales affichent le texte du thème.", "default": false }
+  ],
+  "presets": [{ "name": "SL2 · Page d’information" }]
+}
+{% endschema %}

@@ -11,8 +11,119 @@
       endif
     endif
   endfor
-  if info == nil
-    assign info = info_default
+  comment
+    Product data first: artist, dimensions and story set on the product (metafields, or vendor for the artist).
+    The section blocks are only a fallback, and the default block is never used for a product that has its own artist.
+  endcomment
+  assign mf = product.metafields.custom
+  assign _nss = 'custom,global,my_fields,product,info,details,descriptors,facts,produit' | split: ','
+  assign _keys = 'artiste,artist,artistes,artists,nom_artiste,artiste_nom,artist_name,designer,designers,illustratrice,illustrateur,illustration,auteur,autrice,createur,creatrice,dessin,signature' | split: ','
+  assign p_artist = nil
+  for _ns in _nss
+    for _k in _keys
+      assign _mfv = product.metafields[_ns][_k]
+      if _mfv != blank
+        assign p_artist = _mfv.value
+        break
+      endif
+    endfor
+    if p_artist != blank
+      break
+    endif
+  endfor
+  comment
+    A metaobject or a list: use its name/title, or join list values
+  endcomment
+  if p_artist != blank
+    if p_artist.name != blank
+      assign p_artist = p_artist.name.value | default: p_artist.name
+    elsif p_artist.title != blank
+      assign p_artist = p_artist.title.value | default: p_artist.title
+    elsif p_artist.first != blank and p_artist.size > 0
+      assign p_artist = p_artist | join: ', '
+    endif
+  endif
+  comment
+    Description line such as "Artiste : Jane Doe"
+  endcomment
+  if p_artist == blank
+    assign _lbls = 'Artiste,Artist,Illustration,Dessin' | split: ','
+    for _lbl in _lbls
+      if product.description contains _lbl
+        assign _after = product.description | split: _lbl | last | split: '</' | first | split: '<br' | first | strip_html | strip
+        assign _c = _after | slice: 0
+        if _c == ':' or _c == '·' or _c == '-' or _c == '–'
+          assign _after = _after | slice: 1, 200 | strip
+          if _after != blank
+            assign p_artist = _after
+            break
+          endif
+        endif
+      endif
+    endfor
+  endif
+  if p_artist == blank and product.vendor != blank
+    assign v = product.vendor | downcase
+    assign sn = shop.name | downcase
+    unless v contains 'saint loup' or v contains 'saint-loup' or v == sn
+      assign p_artist = product.vendor
+    endunless
+  endif
+  comment
+    Dimensions: only from the product itself (metafield, or a "Dimensions : …" line in the description). No fallback.
+  endcomment
+  assign p_dim = nil
+  assign _dkeys = 'dimensions,dimension,taille,format,size,dimensions_cm,mesures' | split: ','
+  for _ns in _nss
+    for _k in _dkeys
+      assign _mfv = product.metafields[_ns][_k]
+      if _mfv != blank
+        assign p_dim = _mfv.value
+        break
+      endif
+    endfor
+    if p_dim != blank
+      break
+    endif
+  endfor
+  if p_dim == blank
+    assign _dl = 'Dimensions,Dimension,Taille,Format' | split: ','
+    for _lbl in _dl
+      if product.description contains _lbl
+        assign _after = product.description | split: _lbl | last | split: '</' | first | split: '<br' | first | strip_html | strip
+        assign _c = _after | slice: 0
+        if _c == ':' or _c == '·' or _c == '-' or _c == '–'
+          assign _after = _after | slice: 1, 200 | strip
+          if _after != blank
+            assign p_dim = _after
+            break
+          endif
+        endif
+      endif
+    endfor
+  endif
+  assign p_story_title = mf.recit_titre.value | default: mf.histoire_titre.value | default: mf.story_title.value | default: mf.legende_titre.value
+  assign p_story_mf = mf.recit | default: mf.histoire | default: mf.story | default: mf.legende
+  comment
+    The unassigned default block (Aline Zalko, Moucadou story) only applies to the original Moucadou family
+  endcomment
+  if info == nil and p_artist == blank
+    assign _h = product.handle | slice: 0, 5
+    if _h == 'carre'
+      assign info = info_default
+    endif
+  endif
+  assign f_artist = p_artist | default: info.settings.artist
+  assign f_dim = p_dim
+  assign f_story_title = p_story_title | default: info.settings.story_title
+  if p_story_mf != blank
+    if p_story_mf.type == 'rich_text_field'
+      assign f_story = p_story_mf | metafield_tag
+    else
+      assign f_story = p_story_mf.value | newline_to_br | prepend: '<p>' | append: '</p>'
+    endif
+  else
+    assign f_story = info.settings.story
   endif
   assign lead = info.settings.lead | default: section.settings.lead
   assign desc = product.description | remove: '<meta charset="utf-8">'
@@ -72,6 +183,18 @@
             {%- endfor -%}
           </select>
         {%- endif -%}
+        {%- liquid
+          assign _ship = false
+          for sp in section.settings.ship_products
+            if sp.id == product.id
+              assign _ship = true
+              break
+            endif
+          endfor
+        -%}
+        {%- if _ship and section.settings.ship_note != blank -%}
+          <div class="sl-ship-note">{%- if section.settings.ship_label != blank -%}<span class="sl-ship-k">{{ section.settings.ship_label }}</span>{%- endif -%}<span>{{ section.settings.ship_note }}</span></div>
+        {%- endif -%}
         <button class="sl-cta" type="submit"{% unless current_variant.available %} disabled{% endunless %}>
           {%- if current_variant.available -%}<span>Ajouter au panier</span>{% render 'sl-icon', name: 'arrow' %}{%- else -%}<span>Épuisé</span>{%- endif -%}
         </button>
@@ -79,10 +202,10 @@
           <div class="sl-express">{{ form | payment_button }}</div>
         {%- endif -%}
       {%- endform -%}
-      {%- if info -%}
+      {%- if f_dim != blank or f_artist != blank -%}
         <dl class="sl-facts">
-          {%- if info.settings.dimensions != blank -%}<div><dt>Dimensions</dt><dd>{{ info.settings.dimensions }}</dd></div>{%- endif -%}
-          {%- if info.settings.artist != blank -%}<div><dt>Artiste</dt><dd>{{ info.settings.artist }}</dd></div>{%- endif -%}
+          {%- if f_dim != blank -%}<div><dt>Dimensions</dt><dd>{{ f_dim }}</dd></div>{%- endif -%}
+          {%- if f_artist != blank -%}<div><dt>Artiste</dt><dd>{{ f_artist }}</dd></div>{%- endif -%}
         </dl>
       {%- endif -%}
     </div>
@@ -100,32 +223,56 @@
     </section>
   {%- endif -%}
 
-  {%- if info and info.settings.story_title != blank -%}
-    {%- assign idx = info.settings.story_image | minus: 1 -%}
+  {%- if f_story_title != blank -%}
+    {%- assign idx = info.settings.story_image | default: 4 | minus: 1 -%}
     <section class="sl-wrap sl-legend">
-      {%- if info.settings.story_image_override != blank -%}
+      {%- liquid
+        comment
+          Story photo: an image picked in the editor, else the product photo whose file name contains "-sud" (e.g. Moucadou-50-Aube-sud.jpg), else the theme file, else product photo n°
+        endcomment
+        assign sud_img = nil
+        for m in images
+          assign _src = m.preview_image.src | downcase
+          if _src contains '-sud.' or _src contains '_sud.' or _src contains '-sud-' or _src contains '-sud_'
+            assign sud_img = m
+            break
+          endif
+        endfor
+      -%}
+      {%- if info and info.settings.story_image_override != blank -%}
         {%- render 'sl-img', image: info.settings.story_image_override, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
+      {%- elsif sud_img -%}
+        {%- assign sud_alt = sud_img.alt | default: product.title -%}
+        {{- sud_img.preview_image | image_url: width: 1600 | image_tag: alt: sud_alt, loading: 'lazy', decoding: 'async', widths: '600, 1000, 1600', sizes: '(min-width: 1024px) 50vw, 100vw' -}}
+      {%- elsif info and info.settings.story_image_fb != blank -%}
+        {%- render 'sl-img', fb: info.settings.story_image_fb, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
       {%- elsif images[idx] -%}
         {%- assign story_img = images[idx] -%}
         {%- assign story_alt = story_img.alt | default: product.title -%}
         {{- story_img.preview_image | image_url: width: 1600 | image_tag: alt: story_alt, loading: 'lazy', decoding: 'async', widths: '600, 1000, 1600', sizes: '(min-width: 1024px) 50vw, 100vw' -}}
       {%- endif -%}
       <div class="sl-copy">
-        <h2>{{ info.settings.story_title }}</h2>
-        {{ info.settings.story }}
+        <h2>{{ f_story_title }}</h2>
+        {{ f_story }}
       </div>
     </section>
   {%- endif -%}
 
   {%- if section.settings.show_related -%}
-    {%- assign rel_collection = section.settings.related_collection | default: collections.all -%}
-    <section class="sl-wrap sl-related">
+    {%- assign rel_max = section.settings.related_count | default: 4 -%}
+    <section class="sl-wrap sl-related sl-related--v2">
       <h2>{{ section.settings.related_heading }}</h2>
-      <div class="sl-grid">
+      <div class="sl2-rel">
         {%- assign shown = 0 -%}
-        {%- for p in rel_collection.products -%}
-          {%- if p.id != product.id and shown < 2 -%}
-            {%- render 'sl-product-card', product: p, show_cta: false, sizes: '(min-width: 700px) 30vw, 50vw' -%}
+        {%- if section.settings.related_products != blank -%}
+          {%- assign rel_list = section.settings.related_products -%}
+        {%- else -%}
+          {%- assign rel_coll = section.settings.related_collection | default: collections.all -%}
+          {%- assign rel_list = rel_coll.products -%}
+        {%- endif -%}
+        {%- for p in rel_list -%}
+          {%- if p.id != product.id and shown < rel_max -%}
+            {%- render 'sl2-card', product: p, sizes: '(min-width: 1024px) 22vw, 46vw' -%}
             {%- assign shown = shown | plus: 1 -%}
           {%- endif -%}
         {%- endfor -%}
@@ -140,12 +287,17 @@
 {
   "name": "SL · Fiche produit",
   "settings": [
+    { "type": "text", "id": "ship_label", "label": "Message d’expédition · étiquette", "default": "Noël" },
+    { "type": "inline_richtext", "id": "ship_note", "label": "Message d’expédition (au-dessus du bouton)", "info": "Mettez la date en gras pour la faire ressortir.", "default": "Expédition courant décembre. Commandez avant le <strong>18 décembre</strong> pour Noël." },
+    { "type": "product_list", "id": "ship_products", "label": "Produits concernés", "limit": 20 },
     { "type": "text", "id": "lead", "label": "Accroche (première phrase de la description, mise en avant)", "default": "Le premier carré de soie française depuis le siècle dernier." },
     { "type": "checkbox", "id": "show_express", "label": "Paiement express (Apple Pay, Shop Pay…)", "default": true },
     { "type": "text", "id": "origin_heading", "label": "Origine · titre", "default": "Origine" },
     { "type": "checkbox", "id": "show_related", "label": "Afficher les autres pièces", "default": true },
     { "type": "text", "id": "related_heading", "label": "Autres pièces · titre", "default": "Explorez d'autres pistes" },
-    { "type": "collection", "id": "related_collection", "label": "Autres pièces · collection (sinon toutes)" }
+    { "type": "product_list", "id": "related_products", "label": "Autres pièces · produits", "info": "La pièce affichée est retirée automatiquement de la liste.", "limit": 12 },
+    { "type": "range", "id": "related_count", "label": "Autres pièces · nombre", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "collection", "id": "related_collection", "label": "Autres pièces · collection (si aucun produit choisi)" }
   ],
   "blocks": [
     {
@@ -160,7 +312,8 @@
         { "type": "text", "id": "story_title", "label": "Récit · titre" },
         { "type": "richtext", "id": "story", "label": "Récit · texte" },
         { "type": "range", "id": "story_image", "label": "Récit · photo du produit n°", "min": 1, "max": 12, "step": 1, "default": 4 },
-        { "type": "image_picker", "id": "story_image_override", "label": "Récit · autre photo" }
+        { "type": "image_picker", "id": "story_image_override", "label": "Récit · autre photo" },
+        { "type": "text", "id": "story_image_fb", "label": "Récit · photo par défaut (fichier du thème)" }
       ]
     },
     {

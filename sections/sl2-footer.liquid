@@ -1,0 +1,53 @@
+<footer class="sl sl2-ft">
+  {%- render 'sl-img', image: section.settings.image, fb: section.settings.image_fb, alt: '', class: 'sl2-ft-img' -%}
+  <div class="sl2-ft-shade"></div>
+  <div class="sl2-ft-in sl2-wrap">
+    <div class="sl2-ft-c">{%- if section.settings.line != blank -%}<p class="sl2-ft-line">{{ section.settings.line }}</p>{%- endif -%}</div>
+    <div class="sl2-ft-bot">
+      <div class="sl2-ft-cols">
+        {%- for block in section.blocks -%}
+          <div class="sl2-ft-col" {{ block.shopify_attributes }}>
+            <h2>{{ block.settings.title }}</h2>
+            <ul>
+              {%- for i in (1..4) -%}
+                {%- capture _l -%}label_{{ i }}{%- endcapture -%}{%- capture _u -%}url_{{ i }}{%- endcapture -%}
+                {%- if block.settings[_l] != blank -%}<li><a href="{{ block.settings[_u] }}">{{ block.settings[_l] }}</a></li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="sl2-ft-nl">
+        <p>{{ section.settings.nl_heading }}</p>
+        {%- render 'sl2-newsletter', id: section.id -%}
+      </div>
+    </div>
+    <div class="sl2-ft-fb"><p>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright }}</p><p class="sl2-ft-r">{%- if section.settings.cookies_url != blank -%}<a href="{{ section.settings.cookies_url }}">Gérer mes cookies</a>{%- endif -%}<span>{{ cart.currency.iso_code }} · {{ localization.country.name }}</span></p></div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "SL2 · Pied de page",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image de fond" },
+    { "type": "text", "id": "image_fb", "label": "Image par défaut (fichier du thème)", "default": "sl-garrigue.jpg" },
+    { "type": "text", "id": "line", "label": "Phrase", "default": "Le Sud brut" },
+    { "type": "text", "id": "nl_heading", "label": "Texte newsletter", "default": "Soyez les premiers informés de nos nouvelles pièces :" },
+    { "type": "text", "id": "copyright", "label": "Copyright", "default": "SAINT LOUP" },
+    { "type": "text", "id": "cookies_url", "label": "Lien « Gérer mes cookies »", "info": "Lien vers la bannière de cookies, si votre application en fournit un." }
+  ],
+  "blocks": [
+    { "type": "column", "name": "Colonne", "settings": [
+      { "type": "text", "id": "title", "label": "Titre" },
+      { "type": "text", "id": "label_1", "label": "Lien 1" }, { "type": "text", "id": "url_1", "label": "Lien 1 vers" },
+      { "type": "text", "id": "label_2", "label": "Lien 2" }, { "type": "text", "id": "url_2", "label": "Lien 2 vers" },
+      { "type": "text", "id": "label_3", "label": "Lien 3" }, { "type": "text", "id": "url_3", "label": "Lien 3 vers" },
+      { "type": "text", "id": "label_4", "label": "Lien 4" }, { "type": "text", "id": "url_4", "label": "Lien 4 vers" }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "SL2 · Pied de page" }]
+}
+{% endschema %}

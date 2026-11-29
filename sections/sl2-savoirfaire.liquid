@@ -1,0 +1,35 @@
+<section class="sl sl2-sf">
+  <h2 class="sl2-sf-h sl2-wrap">{{ section.settings.heading }}</h2>
+  <div class="sl2-sf-row sl2-wrap">
+    {%- for block in section.blocks -%}
+      <figure class="sl2-sf-i" {{ block.shopify_attributes }}>
+        {%- render 'sl-img', image: block.settings.image, fb: block.settings.image_fb, alt: block.settings.alt, sizes: '(min-width: 700px) 32vw, 82vw' -%}
+        <figcaption><span class="sl2-sf-n">{{ block.settings.num }}</span><span class="sl2-sf-t">{{ block.settings.title }}</span><span class="sl2-sf-d">{{ block.settings.text }}</span></figcaption>
+      </figure>
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.link_label != blank -%}<div class="sl2-sf-more sl2-wrap"><a class="sl2-btn" href="{{ section.settings.link }}">{{ section.settings.link_label }}<span aria-hidden="true"></span></a></div>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "SL2 · Savoir-faire",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Un savoir-faire unique en France" },
+    { "type": "text", "id": "link_label", "label": "Bouton", "default": "Découvrir notre savoir-faire" },
+    { "type": "text", "id": "link", "label": "Lien vers", "default": "/pages/savoir-faire" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Étape", "settings": [
+      { "type": "text", "id": "num", "label": "Numéro", "default": "I" },
+      { "type": "text", "id": "title", "label": "Titre", "default": "Les cocons" },
+      { "type": "textarea", "id": "text", "label": "Texte" },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "image_fb", "label": "Image par défaut (fichier du thème)" },
+      { "type": "text", "id": "alt", "label": "Texte alternatif" }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "SL2 · Savoir-faire" }]
+}
+{% endschema %}
