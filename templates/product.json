@@ -116,12 +116,62 @@
             "step": "Roulottage",
             "place": "100% français (Rhône)"
           }
+        },
+        "story_1": {
+          "type": "info",
+          "settings": {
+            "product": "grand-moucadou-90-carre-de-soie-90-cm",
+            "story_title": "Notre route de la soie",
+            "story": "<p>Notre route de la soie est celle du Sud brut. Elle ne fait pas le tour du monde mais des Cévennes. Elle zigzague entre les fougères et les châtaigniers, les brebis et les sangliers, les cyclistes et les paysans en tracteur.</p><p>Au crayon, Clément Thoby raconte le Sud brut tel qu’il est. Ce bout de territoire modeste et magique, plein de retenue et d’esprit, où les mûriers nourrissent les vers à soie. Rien n’y est fantasmé mais tout y est merveilleux.</p>",
+            "story_image_fb": "sl2-n04.jpg"
+          }
+        },
+        "story_2": {
+          "type": "info",
+          "settings": {
+            "product": "moucadou-50-aube-carre-de-soie-50-cm",
+            "story_title": "Les lueurs du Sud brut",
+            "story": "<p>Les lueurs du Sud brut portent la magie de la nature. Ces territoires sauvages qui scintillent quand ils s’endorment ou se réveillent, où les cours d’eau chuchotent encore la nuit pendant que le foin fume.</p><p>Les encres de Magali Cazo s’y répandent dans la clarté et dans la brume. Les paysages les plus naturels y expirent des humeurs surnaturelles.</p>",
+            "story_image_fb": "sl2-n08.jpg"
+          }
+        },
+        "story_3": {
+          "type": "info",
+          "settings": {
+            "product": "moucadou-50-crepuscule-carre-de-soie-50-cm",
+            "story_title": "Les lueurs du Sud brut",
+            "story": "<p>Les lueurs du Sud brut portent la magie de la nature. Ces territoires sauvages qui scintillent quand ils s’endorment ou se réveillent, où les cours d’eau chuchotent encore la nuit pendant que le foin fume.</p><p>Les encres de Magali Cazo s’y répandent dans la clarté et dans la brume. Les paysages les plus naturels y expirent des humeurs surnaturelles.</p>",
+            "story_image_fb": "sl2-n14.jpg"
+          }
+        },
+        "story_4": {
+          "type": "info",
+          "settings": {
+            "product": "moucadou-50-nuit-carre-de-soie-50-cm",
+            "story_title": "Les lueurs du Sud brut",
+            "story": "<p>Les lueurs du Sud brut portent la magie de la nature. Ces territoires sauvages qui scintillent quand ils s’endorment ou se réveillent, où les cours d’eau chuchotent encore la nuit pendant que le foin fume.</p><p>Les encres de Magali Cazo s’y répandent dans la clarté et dans la brume. Les paysages les plus naturels y expirent des humeurs surnaturelles.</p>",
+            "story_image_fb": "sl2-pc3-worn.jpg"
+          }
+        },
+        "story_5": {
+          "type": "info",
+          "settings": {
+            "product": "echarpe-soie-laine",
+            "story_title": "La soie et la laine des Cévennes",
+            "story": "<p>La soie est un patrimoine presque millénaire en Cévennes. Elle s’y est vite mariée avec la laine des moutons cévenols. En résulte un fil en mélange intime à l’image du territoire : d’une délicatesse infinie mais qui assume ses imperfections, aussi doux que rustique.</p><p>Ce fil avait disparu lorsque le savoir-faire de la soie s’est éteint, nous l’avons fait renaître. Le Fichou est une écharpe triangulaire qui peut se nouer de mille façons pour prendre soin de vous.</p>",
+            "story_image_fb": "sl2-n13.jpg"
+          }
         }
       },
       "block_order": [
         "b_1",
         "b_2",
         "b_3",
+        "story_1",
+        "story_2",
+        "story_3",
+        "story_4",
+        "story_5",
         "b_4",
         "b_5",
         "b_6",

@@ -228,6 +228,8 @@
     <section class="sl-wrap sl-legend">
       {%- if info and info.settings.story_image_override != blank -%}
         {%- render 'sl-img', image: info.settings.story_image_override, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
+      {%- elsif info and info.settings.story_image_fb != blank -%}
+        {%- render 'sl-img', fb: info.settings.story_image_fb, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
       {%- elsif images[idx] -%}
         {%- assign story_img = images[idx] -%}
         {%- assign story_alt = story_img.alt | default: product.title -%}
@@ -286,7 +288,8 @@
         { "type": "text", "id": "story_title", "label": "Récit · titre" },
         { "type": "richtext", "id": "story", "label": "Récit · texte" },
         { "type": "range", "id": "story_image", "label": "Récit · photo du produit n°", "min": 1, "max": 12, "step": 1, "default": 4 },
-        { "type": "image_picker", "id": "story_image_override", "label": "Récit · autre photo" }
+        { "type": "image_picker", "id": "story_image_override", "label": "Récit · autre photo" },
+        { "type": "text", "id": "story_image_fb", "label": "Récit · photo par défaut (fichier du thème)" }
       ]
     },
     {
