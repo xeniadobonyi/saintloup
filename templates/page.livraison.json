@@ -1,3 +1,6 @@
+/*
+ * SAINT LOUP v2 information page.
+ */
 {
   "sections": { "main": { "type": "sl2-info", "settings": { "fallback": "livraison" } } },
   "order": ["main"]
