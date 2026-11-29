@@ -5,7 +5,7 @@
     "sl_header": {
       "type": "sl-header",
       "settings": {
-        "menu": "menu-v2",
+        "menu": "main-menu",
         "logo_text": "SAINT LOUP",
         "show_currency": true
       }

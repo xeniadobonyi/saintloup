@@ -4,11 +4,9 @@
 <header class="sl sl-hdr" id="sl-hdr">
   <div>
     <nav class="sl-nav" aria-label="Navigation principale">
-      {%- if menu.links.size > 0 -%}
-        {%- for link in menu.links -%}
-          <a href="{{ link.url }}"{% if link.current or link.child_current %} aria-current="page"{% endif %}>{{ link.title }}</a>
-        {%- endfor -%}
-      {%- else -%}{%- render 'sl2-nav-default' -%}{%- endif -%}
+      {%- for link in menu.links -%}
+        <a href="{{ link.url }}"{% if link.current or link.child_current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
     </nav>
     <button class="sl-ib sl-burger" id="sl-open-menu" type="button" aria-label="Ouvrir le menu" aria-controls="sl-drawer" aria-expanded="false">{% render 'sl-icon', name: 'menu' %}</button>
   </div>
@@ -31,11 +29,9 @@
     <button class="sl-ib" id="sl-close-menu" type="button" aria-label="Fermer le menu">{% render 'sl-icon', name: 'close' %}</button>
   </div>
   <nav aria-label="Navigation principale">
-    {%- if menu.links.size > 0 -%}
-      {%- for link in menu.links -%}
-        <a href="{{ link.url }}"{% if link.current or link.child_current %} aria-current="page"{% endif %}>{{ link.title }}</a>
-      {%- endfor -%}
-    {%- else -%}{%- render 'sl2-nav-default' -%}{%- endif -%}
+    {%- for link in menu.links -%}
+      <a href="{{ link.url }}"{% if link.current or link.child_current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+    {%- endfor -%}
   </nav>
   <p class="sl-drawer-foot">{{ cart.currency.iso_code }} · {{ localization.country.name }}</p>
 </div>
@@ -46,7 +42,7 @@
   "class": "sl-header-section",
   "enabled_on": { "groups": ["header"] },
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Si ce menu est vide ou n’existe pas, le thème affiche Boutique, Savoir-faire, Histoire, Inspiration." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "text", "id": "logo_text", "label": "Logo (texte)", "default": "SAINT LOUP" },
     { "type": "checkbox", "id": "use_wordmark", "label": "Utiliser le logo dessiné (Garamond)", "info": "Décocher pour revenir au logo en texte.", "default": true },
     { "type": "checkbox", "id": "show_currency", "label": "Afficher la devise", "default": true }
