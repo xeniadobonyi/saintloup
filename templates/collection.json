@@ -190,10 +190,52 @@
         "d4",
         "d5"
       ]
+    },
+    "cutoff": {
+      "type": "sl2-cutoff",
+      "settings": {}
+    },
+    "reassure": {
+      "type": "sl2-reassure",
+      "blocks": {
+        "r1": {
+          "type": "item",
+          "settings": {
+            "icon_fb": "sl2-ic-lock.png",
+            "title": "Paiement sécurisé",
+            "text": "Vos transactions sont chiffrées et protégées.",
+            "link": "/pages/paiement"
+          }
+        },
+        "r2": {
+          "type": "item",
+          "settings": {
+            "icon_fb": "sl2-ic-gift.png",
+            "title": "Livraison avant Noël",
+            "text": "Commandez avant le 18 décembre."
+          }
+        },
+        "r3": {
+          "type": "item",
+          "settings": {
+            "icon_fb": "sl2-ic-shipping.png",
+            "title": "Expédition suivie",
+            "text": "Expédiée depuis le Sud de la France, avec suivi.",
+            "link": "/pages/livraison"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
     }
   },
   "order": [
     "plp",
-    "dps"
+    "dps",
+    "cutoff",
+    "reassure"
   ]
 }
