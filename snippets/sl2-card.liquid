@@ -21,15 +21,34 @@
 <a class="sl2-card{% if _sold %} is-sold{% endif %}" href="{{ _url }}"{% if cat != blank %} data-cat="{{ cat }}"{% endif %}>
   <span class="sl2-card-im">
     {%- if _sold -%}<span class="sl2-sold">Épuisé</span>{%- endif -%}
-    {%- if image != blank or fb != blank -%}
-      {%- render 'sl-img', image: image, fb: fb, alt: _name, sizes: _sz -%}
+    {%- comment -%} Packshot: picked image > product's main image > theme file. Hover: picked image > product's worn photo > theme file. {%- endcomment -%}
+    {%- liquid
+      assign _imgs = product.media | where: 'media_type', 'image'
+      assign _worn = nil
+      for m in _imgs offset: 1
+        assign _a = m.alt | downcase
+        if _a contains 'port' or _a contains 'model' or _a contains 'mannequin' or _a contains 'worn'
+          assign _worn = m
+          break
+        endif
+      endfor
+      if _worn == nil and _imgs.size > 1
+        assign _worn = _imgs[1]
+      endif
+    -%}
+    {%- if image != blank -%}
+      {%- render 'sl-img', image: image, alt: _name, sizes: _sz -%}
     {%- elsif product.featured_media -%}
       {{- product.featured_media.preview_image | image_url: width: 1200 | image_tag: alt: _name, loading: 'lazy', widths: '400, 600, 800, 1200', sizes: _sz -}}
+    {%- elsif fb != blank -%}
+      {%- render 'sl-img', fb: fb, alt: _name, sizes: _sz -%}
     {%- endif -%}
-    {%- if alt_image != blank or alt_fb != blank -%}
-      {%- render 'sl-img', image: alt_image, fb: alt_fb, alt: '', class: 'sl2-alt', sizes: _sz -%}
-    {%- elsif product.media[1] -%}
-      {{- product.media[1].preview_image | image_url: width: 1200 | image_tag: alt: '', class: 'sl2-alt', loading: 'lazy', widths: '400, 600, 800, 1200', sizes: _sz -}}
+    {%- if alt_image != blank -%}
+      {%- render 'sl-img', image: alt_image, alt: '', class: 'sl2-alt', sizes: _sz -%}
+    {%- elsif _worn -%}
+      {{- _worn.preview_image | image_url: width: 1200 | image_tag: alt: '', class: 'sl2-alt', loading: 'lazy', widths: '400, 600, 800, 1200', sizes: _sz -}}
+    {%- elsif alt_fb != blank -%}
+      {%- render 'sl-img', fb: alt_fb, alt: '', class: 'sl2-alt', sizes: _sz -%}
     {%- endif -%}
   </span>
   <span class="sl2-card-tx"><span class="sl2-card-n">{{ _name }}</span><span class="sl2-card-p">{{ _price }}</span>{%- if edition != blank -%}<span class="sl2-card-e">{{ edition }}</span>{%- endif -%}</span>
