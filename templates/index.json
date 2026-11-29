@@ -13,7 +13,7 @@
           "settings": {
             "image_fb": "sl2-p-gc.jpg",
             "alt_fb": "sl2-n04.jpg",
-            "edition": "50 exemplaires numérotés",
+            "edition": "100 exemplaires numérotés",
             "sold": false,
             "name": "Grand carré",
             "price": "445 €"
@@ -24,7 +24,7 @@
           "settings": {
             "image_fb": "sl2-p-pc1.jpg",
             "alt_fb": "sl2-n08.jpg",
-            "edition": "50 exemplaires numérotés",
+            "edition": "80 exemplaires numérotés",
             "sold": false,
             "name": "Petit carré I",
             "price": "195 €"
@@ -35,7 +35,7 @@
           "settings": {
             "image_fb": "sl2-p-pc2.jpg",
             "alt_fb": "sl2-n14.jpg",
-            "edition": "50 exemplaires numérotés",
+            "edition": "80 exemplaires numérotés",
             "sold": false,
             "name": "Petit carré II",
             "price": "195 €"
@@ -46,7 +46,7 @@
           "settings": {
             "image_fb": "sl2-p-pc3.jpg",
             "alt_fb": "sl2-pc3-worn.jpg",
-            "edition": "50 exemplaires numérotés",
+            "edition": "80 exemplaires numérotés",
             "sold": false,
             "name": "Petit carré III",
             "price": "195 €"
@@ -57,7 +57,7 @@
           "settings": {
             "image_fb": "sl2-p-ech.jpg",
             "alt_fb": "sl2-n13.jpg",
-            "edition": "50 exemplaires numérotés",
+            "edition": "100 exemplaires numérotés",
             "sold": false,
             "name": "Écharpe laine & soie",
             "price": "245 €"
