@@ -118,6 +118,7 @@
 .sl2-sb-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(48px,7vw,120px);align-items:center}
 .sl2-sb-h{font-family:var(--sl2-title)!important;font-style:italic;font-weight:500;font-size:40px!important;line-height:1.1!important;margin:0 0 32px!important}
 .sl2-sb-t p{font-size:17px;line-height:1.65;color:var(--sl2-text);margin:0 0 18px;max-width:30em}
+.sl2-sb-t p:has(> strong:only-child){max-width:none;margin:28px 0}
 .sl2-sb-t p strong{display:block;font-family:var(--sl2-title);font-weight:400;font-size:24px;line-height:1.35;color:var(--sl2-ink);text-wrap:balance}
 .sl2-sb-t .sl2-caps{display:inline-block;margin-top:14px}
 .sl2-sb-obj{margin:0;justify-self:center;max-width:380px}
