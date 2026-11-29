@@ -16,11 +16,51 @@
     The section blocks are only a fallback, and the default block is never used for a product that has its own artist.
   endcomment
   assign mf = product.metafields.custom
-  assign p_artist = mf.artiste.value | default: mf.artist.value | default: mf.nom_artiste.value | default: mf.artiste_nom.value | default: mf.artist_name.value | default: mf.designer.value | default: mf.illustratrice.value | default: mf.illustrateur.value
-  if p_artist.name != blank
-    assign p_artist = p_artist.name.value | default: p_artist.name
-  elsif p_artist.title != blank
-    assign p_artist = p_artist.title.value | default: p_artist.title
+  assign _nss = 'custom,global,my_fields,product,info,details,descriptors,facts,produit' | split: ','
+  assign _keys = 'artiste,artist,artistes,artists,nom_artiste,artiste_nom,artist_name,designer,designers,illustratrice,illustrateur,illustration,auteur,autrice,createur,creatrice,dessin,signature' | split: ','
+  assign p_artist = nil
+  for _ns in _nss
+    for _k in _keys
+      assign _mfv = product.metafields[_ns][_k]
+      if _mfv != blank
+        assign p_artist = _mfv.value
+        break
+      endif
+    endfor
+    if p_artist != blank
+      break
+    endif
+  endfor
+  comment
+    A metaobject or a list: use its name/title, or join list values
+  endcomment
+  if p_artist != blank
+    if p_artist.name != blank
+      assign p_artist = p_artist.name.value | default: p_artist.name
+    elsif p_artist.title != blank
+      assign p_artist = p_artist.title.value | default: p_artist.title
+    elsif p_artist.first != blank and p_artist.size > 0
+      assign p_artist = p_artist | join: ', '
+    endif
+  endif
+  comment
+    Description line such as "Artiste : Jane Doe"
+  endcomment
+  if p_artist == blank
+    assign _lbls = 'Artiste,Artist,Illustration,Dessin' | split: ','
+    for _lbl in _lbls
+      if product.description contains _lbl
+        assign _after = product.description | split: _lbl | last | split: '</' | first | split: '<br' | first | strip_html | strip
+        assign _c = _after | slice: 0
+        if _c == ':' or _c == '·' or _c == '-' or _c == '–'
+          assign _after = _after | slice: 1, 200 | strip
+          if _after != blank
+            assign p_artist = _after
+            break
+          endif
+        endif
+      endif
+    endfor
   endif
   if p_artist == blank and product.vendor != blank
     assign v = product.vendor | downcase
@@ -29,11 +69,56 @@
       assign p_artist = product.vendor
     endunless
   endif
-  assign p_dim = mf.dimensions.value | default: mf.dimension.value | default: mf.taille.value | default: mf.format.value
+  comment
+    Dimensions: product metafield, then a "Dimensions : …" line in the description, then the size in the handle (50 / 90 cm)
+  endcomment
+  assign p_dim = nil
+  assign _dkeys = 'dimensions,dimension,taille,format,size,dimensions_cm,mesures' | split: ','
+  for _ns in _nss
+    for _k in _dkeys
+      assign _mfv = product.metafields[_ns][_k]
+      if _mfv != blank
+        assign p_dim = _mfv.value
+        break
+      endif
+    endfor
+    if p_dim != blank
+      break
+    endif
+  endfor
+  if p_dim == blank
+    assign _dl = 'Dimensions,Dimension,Taille,Format' | split: ','
+    for _lbl in _dl
+      if product.description contains _lbl
+        assign _after = product.description | split: _lbl | last | split: '</' | first | split: '<br' | first | strip_html | strip
+        assign _c = _after | slice: 0
+        if _c == ':' or _c == '·' or _c == '-' or _c == '–'
+          assign _after = _after | slice: 1, 200 | strip
+          if _after != blank
+            assign p_dim = _after
+            break
+          endif
+        endif
+      endif
+    endfor
+  endif
+  if p_dim == blank
+    if product.handle contains '-90-cm' or product.handle contains 'moucadou-90'
+      assign p_dim = 'Environ 90 cm x 90 cm'
+    elsif product.handle contains '-50-cm' or product.handle contains 'moucadou-50'
+      assign p_dim = 'Environ 50 cm x 50 cm'
+    endif
+  endif
   assign p_story_title = mf.recit_titre.value | default: mf.histoire_titre.value | default: mf.story_title.value | default: mf.legende_titre.value
   assign p_story_mf = mf.recit | default: mf.histoire | default: mf.story | default: mf.legende
+  comment
+    The unassigned default block (Aline Zalko, Moucadou story) only applies to the original Moucadou family
+  endcomment
   if info == nil and p_artist == blank
-    assign info = info_default
+    assign _h = product.handle | slice: 0, 5
+    if _h == 'carre'
+      assign info = info_default
+    endif
   endif
   assign f_artist = p_artist | default: info.settings.artist
   assign f_dim = p_dim | default: info.settings.dimensions
