@@ -108,6 +108,18 @@
         <button class="sl-cta" type="submit"{% unless current_variant.available %} disabled{% endunless %}>
           {%- if current_variant.available -%}<span>Ajouter au panier</span>{% render 'sl-icon', name: 'arrow' %}{%- else -%}<span>Épuisé</span>{%- endif -%}
         </button>
+        {%- liquid
+          assign _ship = false
+          for sp in section.settings.ship_products
+            if sp.id == product.id
+              assign _ship = true
+              break
+            endif
+          endfor
+        -%}
+        {%- if _ship and section.settings.ship_note != blank -%}
+          <p class="sl-ship-note">{{ section.settings.ship_note }}</p>
+        {%- endif -%}
         {%- if section.settings.show_express and current_variant.available -%}
           <div class="sl-express">{{ form | payment_button }}</div>
         {%- endif -%}
@@ -173,6 +185,8 @@
 {
   "name": "SL · Fiche produit",
   "settings": [
+    { "type": "text", "id": "ship_note", "label": "Message d’expédition (sous le bouton)", "default": "Expédition courant décembre. Commandez avant le 18 décembre pour Noël." },
+    { "type": "product_list", "id": "ship_products", "label": "Produits concernés", "limit": 20 },
     { "type": "text", "id": "lead", "label": "Accroche (première phrase de la description, mise en avant)", "default": "Le premier carré de soie française depuis le siècle dernier." },
     { "type": "checkbox", "id": "show_express", "label": "Paiement express (Apple Pay, Shop Pay…)", "default": true },
     { "type": "text", "id": "origin_heading", "label": "Origine · titre", "default": "Origine" },
