@@ -1,0 +1,17 @@
+<section class="sl sl2-signup sl2-wrap">
+  {%- if section.settings.lede != blank -%}<p class="sl2-signup-lede">{{ section.settings.lede }}</p>{%- endif -%}
+  {%- if section.settings.note != blank -%}<p class="sl2-signup-note">{{ section.settings.note }}</p>{%- endif -%}
+  {%- render 'sl2-newsletter', id: section.id, button: section.settings.button -%}
+</section>
+
+{% schema %}
+{
+  "name": "SL2 · Newsletter",
+  "settings": [
+    { "type": "text", "id": "lede", "label": "Phrase", "default": "SAINT LOUP ressuscite le savoir‑faire de la soie dans le Sud de la France." },
+    { "type": "text", "id": "note", "label": "Invitation", "default": "Soyez les premiers informés de nos nouvelles pièces :" },
+    { "type": "text", "id": "button", "label": "Bouton", "default": "S’inscrire" }
+  ],
+  "presets": [{ "name": "SL2 · Newsletter" }]
+}
+{% endschema %}

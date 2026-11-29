@@ -2,18 +2,60 @@
   "type": "footer",
   "name": "Footer",
   "sections": {
-    "sl_footer": {
-      "type": "sl-footer",
+    "sl2_footer": {
+      "type": "sl2-footer",
       "settings": {
         "image_fb": "sl-garrigue.jpg",
         "line": "Le Sud brut",
-        "menu": "footer-1",
-        "nl_heading": "S'inscrire à la newsletter",
+        "nl_heading": "Soyez les premiers informés de nos nouvelles pièces :",
         "copyright": "SAINT LOUP"
-      }
+      },
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Presse et contact",
+            "label_1": "Presse",
+            "url_1": "/pages/presse",
+            "label_2": "Nous écrire",
+            "url_2": "mailto:saintloupofficiel@gmail.com"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Service client",
+            "label_1": "Livraison",
+            "url_1": "/pages/livraison",
+            "label_2": "Paiement sécurisé",
+            "url_2": "/pages/paiement",
+            "label_3": "Retours et rétractation",
+            "url_3": "/pages/informations-legales#leg-2"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Informations",
+            "label_1": "Mentions légales",
+            "url_1": "/pages/informations-legales#leg-1",
+            "label_2": "Conditions générales de vente",
+            "url_2": "/pages/informations-legales#leg-2",
+            "label_3": "Données personnelles",
+            "url_3": "/pages/informations-legales#leg-3",
+            "label_4": "Cookies",
+            "url_4": "/pages/informations-legales#leg-4"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ]
     }
   },
   "order": [
-    "sl_footer"
+    "sl2_footer"
   ]
 }

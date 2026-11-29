@@ -1,0 +1,29 @@
+{%- comment -%} Information page (Livraison, Paiement sécurisé, Informations légales). Shows the page content from Shopify; if empty, shows the default text from the theme. {%- endcomment -%}
+<section class="sl sl2-info">
+  <article class="sl2-info-a sl2-wrap">
+    <h1>{{ page.title }}</h1>
+    {%- if page.content != blank -%}
+      {{ page.content }}
+    {%- elsif section.settings.fallback != blank -%}
+      {%- case section.settings.fallback -%}
+        {%- when 'livraison' -%}{%- render 'sl2-page-livraison' -%}
+        {%- when 'paiement' -%}{%- render 'sl2-page-paiement' -%}
+        {%- when 'legal' -%}{%- render 'sl2-page-legal' -%}
+      {%- endcase -%}
+    {%- endif -%}
+  </article>
+</section>
+
+{% schema %}
+{
+  "name": "SL2 · Page d’information",
+  "settings": [
+    { "type": "select", "id": "fallback", "label": "Texte par défaut si la page est vide", "default": "livraison", "options": [
+      { "value": "livraison", "label": "Livraison" },
+      { "value": "paiement", "label": "Paiement sécurisé" },
+      { "value": "legal", "label": "Informations légales" }
+    ] }
+  ],
+  "presets": [{ "name": "SL2 · Page d’information" }]
+}
+{% endschema %}

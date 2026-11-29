@@ -1,0 +1,31 @@
+{%- comment -%}
+  Glass chip on a photo: thumbnail, name, price, arrow. Params: product, name, price, url, thumb (image), thumb_fb, sold, index (for hover swap)
+{%- endcomment -%}
+{%- liquid
+  assign _name = name
+  assign _url = url | default: '#'
+  assign _price = price
+  assign _sold = sold
+  if product != blank
+    assign _name = product.title
+    assign _url = product.url
+    assign _price = product.price | money_without_trailing_zeros
+    unless product.available
+      assign _sold = true
+    endunless
+  endif
+  if _sold
+    assign _price = 'Épuisé'
+  endif
+-%}
+<a class="sl2-chip{% if _sold %} is-sold{% endif %}" href="{{ _url }}"{% if index != blank %} data-i="{{ index }}"{% endif %}>
+  {%- if thumb != blank -%}
+    {{- thumb | image_url: width: 120 | image_tag: alt: '', class: 'sl2-chip-th', loading: 'lazy' -}}
+  {%- elsif thumb_fb != blank -%}
+    <img class="sl2-chip-th" src="{{ thumb_fb | asset_img_url: '120x' }}" alt="" width="40" height="50" loading="lazy">
+  {%- elsif product.featured_media -%}
+    {{- product.featured_media.preview_image | image_url: width: 120 | image_tag: alt: '', class: 'sl2-chip-th', loading: 'lazy' -}}
+  {%- endif -%}
+  <span class="sl2-chip-tx"><span class="sl2-chip-n">{{ _name }}</span><span class="sl2-chip-p">{{ _price }}</span></span>
+  <span class="sl2-chip-go" aria-hidden="true"></span>
+</a>

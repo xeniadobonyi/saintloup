@@ -1,0 +1,69 @@
+{%- comment -%}
+  Full-width photo of one piece, title in the bottom-left corner, glass product chips under it.
+  If a chip block has its own background image, hovering that chip fades the background to it (Les petits carrés).
+{%- endcomment -%}
+{%- liquid
+  assign swap = false
+  for block in section.blocks
+    if block.settings.bg != blank or block.settings.bg_fb != blank
+      assign swap = true
+    endif
+  endfor
+-%}
+<section class="sl sl2-piece{% if swap %} sl2-swap{% endif %}" style="--pos:{{ section.settings.pos | default: '50% 50%' }}">
+  {%- if swap -%}
+    {%- for block in section.blocks -%}
+      {%- capture _c -%}sl2-bg{% if forloop.first %} on{% endif %}{%- endcapture -%}
+      {%- assign _im = block.settings.bg -%}{%- assign _fb = block.settings.bg_fb -%}
+      {%- if _im == blank and _fb == blank -%}{%- assign _im = section.settings.image -%}{%- assign _fb = section.settings.image_fb -%}{%- endif -%}
+      {%- render 'sl-img', image: _im, fb: _fb, alt: block.settings.bg_alt, class: _c, style: 'object-position:var(--pos)' -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- render 'sl-img', image: section.settings.image, fb: section.settings.image_fb, alt: section.settings.alt, class: 'sl2-bg on', style: 'object-position:var(--pos)' -%}
+  {%- endif -%}
+  <div class="sl2-cap">
+    <h2 class="sl2-cap-t">{{ section.settings.title }}</h2>
+    <div class="sl2-chips">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }} style="display:contents">
+          {%- render 'sl2-chip', product: block.settings.product, name: block.settings.name, price: block.settings.price, url: block.settings.url, thumb: block.settings.thumb, thumb_fb: block.settings.thumb_fb, sold: block.settings.sold, index: forloop.index0 -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SL2 · Pièce pleine page",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Le Grand carré" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "image_fb", "label": "Photo par défaut (fichier du thème)" },
+    { "type": "text", "id": "alt", "label": "Texte alternatif" },
+    { "type": "text", "id": "pos", "label": "Cadrage (object-position)", "default": "50% 50%", "info": "Exemple : 50% 30% pour remonter le cadrage." }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "Produit",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Produit" },
+        { "type": "image_picker", "id": "thumb", "label": "Vignette (sinon image du produit)" },
+        { "type": "text", "id": "thumb_fb", "label": "Vignette par défaut (fichier du thème)" },
+        { "type": "checkbox", "id": "sold", "label": "Forcer « Épuisé »", "default": false },
+        { "type": "header", "content": "Fond au survol (facultatif)" },
+        { "type": "image_picker", "id": "bg", "label": "Photo de fond pour ce produit" },
+        { "type": "text", "id": "bg_fb", "label": "Photo de fond par défaut (fichier du thème)" },
+        { "type": "text", "id": "bg_alt", "label": "Texte alternatif du fond" },
+        { "type": "header", "content": "Aperçu sans produit" },
+        { "type": "text", "id": "name", "label": "Nom" },
+        { "type": "text", "id": "price", "label": "Prix" },
+        { "type": "url", "id": "url", "label": "Lien" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "SL2 · Pièce pleine page" }]
+}
+{% endschema %}

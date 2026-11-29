@@ -1,0 +1,5 @@
+{%- comment -%} Default main menu when no Shopify menu is set: the four links of the new design. {%- endcomment -%}
+<a href="{{ routes.all_products_collection_url }}"{% if template.name == 'collection' %} aria-current="page"{% endif %}>Collections</a>
+<a href="/pages/savoir-faire"{% if page.handle == 'savoir-faire' %} aria-current="page"{% endif %}>Savoir-faire</a>
+<a href="/pages/histoire"{% if page.handle == 'histoire' %} aria-current="page"{% endif %}>Histoire</a>
+<a href="/pages/inspiration"{% if page.handle == 'inspiration' %} aria-current="page"{% endif %}>Inspiration</a>

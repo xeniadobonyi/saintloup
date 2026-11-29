@@ -1,116 +1,197 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "intro": {
-      "type": "sl-page-intro",
-      "settings": {
-        "heading": "Boutique",
-        "lede": "Toutes nos pièces sont numérotées et fournies avec un certificat d'authenticité signé. Elles sont produites en quantité limitée, avec notre seule et unique soie française."
-      }
-    },
-    "grid": {
-      "type": "sl-collection",
-      "settings": {
-        "show_newsletter": true,
-        "note": "Nous vous informerons par email lorsque de nouveaux articles seront disponibles :"
-      },
+    "plp": {
+      "type": "sl2-plp",
+      "settings": {},
       "blocks": {
-        "o_1": {
-          "type": "override",
+        "p_gc": {
+          "type": "product",
           "settings": {
-            "product": "bandou-bandeau-de-soie",
-            "edition": "200 exemplaires numérotés",
-            "image_fb": "sl-bandou.jpg",
-            "alt_fb": "sl-ba-5.jpg"
-          }
-        },
-        "o_2": {
-          "type": "override",
-          "settings": {
-            "product": "carre-moucadou-bleu",
+            "image_fb": "sl2-p-gc.jpg",
+            "alt_fb": "sl2-n04.jpg",
             "edition": "50 exemplaires numérotés",
-            "image_fb": "sl-moucadou-bleu.jpg",
-            "alt_fb": "sl-mb-3.jpg"
+            "sold": false,
+            "name": "Grand carré",
+            "price": "445 €",
+            "cat": "Carrés"
           }
         },
-        "o_3": {
-          "type": "override",
+        "p_pc1": {
+          "type": "product",
           "settings": {
+            "image_fb": "sl2-p-pc1.jpg",
+            "alt_fb": "sl2-n08.jpg",
+            "edition": "50 exemplaires numérotés",
+            "sold": false,
+            "name": "Petit carré I",
+            "price": "195 €",
+            "cat": "Petits carrés"
+          }
+        },
+        "p_pc2": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-pc2.jpg",
+            "alt_fb": "sl2-n14.jpg",
+            "edition": "50 exemplaires numérotés",
+            "sold": false,
+            "name": "Petit carré II",
+            "price": "195 €",
+            "cat": "Petits carrés"
+          }
+        },
+        "p_pc3": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-pc3.jpg",
+            "alt_fb": "sl2-pc3-worn.jpg",
+            "edition": "50 exemplaires numérotés",
+            "sold": false,
+            "name": "Petit carré III",
+            "price": "195 €",
+            "cat": "Petits carrés"
+          }
+        },
+        "p_ech": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-ech.jpg",
+            "alt_fb": "sl2-n13.jpg",
+            "edition": "50 exemplaires numérotés",
+            "sold": false,
+            "name": "Écharpe laine & soie",
+            "price": "245 €",
+            "cat": "Écharpe"
+          }
+        },
+        "p_mo": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-mo.jpg",
+            "alt_fb": "sl-mo-2.jpg",
+            "edition": "50 exemplaires numérotés",
+            "sold": false,
+            "name": "Moucadou original",
+            "price": "345 €",
             "product": "carre",
+            "cat": "Carrés"
+          }
+        },
+        "p_mob": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-mob.jpg",
+            "alt_fb": "sl-mb-3.jpg",
             "edition": "50 exemplaires numérotés",
-            "image_fb": "sl-moucadou-original.jpg",
-            "alt_fb": "sl-mo-2.jpg"
+            "sold": true,
+            "name": "Moucadou bleu",
+            "price": "345 €",
+            "product": "carre-moucadou-bleu",
+            "cat": "Carrés"
+          }
+        },
+        "p_ba": {
+          "type": "product",
+          "settings": {
+            "image_fb": "sl2-p-ba.jpg",
+            "alt_fb": "sl-ba-6.jpg",
+            "edition": "200 exemplaires numérotés",
+            "sold": false,
+            "name": "Bandou",
+            "price": "195 €",
+            "product": "bandou-bandeau-de-soie",
+            "cat": "Bandou"
           }
         }
       },
       "block_order": [
-        "o_1",
-        "o_2",
-        "o_3"
+        "p_gc",
+        "p_pc1",
+        "p_pc2",
+        "p_pc3",
+        "p_ech",
+        "p_mo",
+        "p_mob",
+        "p_ba"
       ]
     },
-    "campaign": {
-      "type": "sl-campaign",
-      "settings": {
-        "image_fb": "sl-ba-6.jpg",
-        "alt": "Bandou porté dans les cheveux, dans un champ du Sud",
-        "link_label": "Découvrir le Bandou",
-        "product": "bandou-bandeau-de-soie"
-      }
-    },
-    "more": {
-      "type": "sl-cards",
-      "settings": {
-        "heading": "Aller plus loin"
-      },
+    "dps": {
+      "type": "sl2-diptych",
       "blocks": {
-        "c_1": {
-          "type": "card",
+        "d1": {
+          "type": "pair",
           "settings": {
-            "image_fb": "sl-cocon-1.jpg",
-            "title": "Explorer notre savoir-faire",
-            "subtitle": "Du mûrier au carré, 100% en France",
-            "url": "shopify://pages/savoir-faire"
+            "title": "Le Grand carré",
+            "worn_fb": "sl2-n06.jpg",
+            "worn_alt": "Grand carré ouvert sur les épaules",
+            "image_fb": "sl2-p-gc.jpg",
+            "alt_fb": "",
+            "name": "Grand carré",
+            "price": "445 €"
           }
         },
-        "c_2": {
-          "type": "card",
+        "d2": {
+          "type": "pair",
           "settings": {
-            "image_fb": "sl-hi-histoire.jpg",
-            "title": "Découvrir notre histoire",
-            "subtitle": "La soie française, un patrimoine millénaire",
-            "url": "shopify://pages/histoire"
+            "title": "Les petits carrés",
+            "worn_fb": "sl2-gift-pc.jpg",
+            "worn_alt": "Petit carré en soie, gros plan",
+            "image_fb": "sl2-p-pc3.jpg",
+            "alt_fb": "",
+            "name": "Petit carré III",
+            "price": "195 €"
           }
         },
-        "c_3": {
-          "type": "card",
+        "d3": {
+          "type": "pair",
           "settings": {
-            "image_fb": "sl-in-1.jpg",
-            "title": "Comment porter nos carrés",
-            "subtitle": "Sept façons de nouer nos foulards",
-            "url": "shopify://pages/inspiration"
+            "title": "L’écharpe",
+            "worn_fb": "sl2-n13.jpg",
+            "worn_alt": "Écharpe laine et soie portée en capuche",
+            "image_fb": "sl2-p-ech.jpg",
+            "alt_fb": "",
+            "name": "Écharpe laine & soie",
+            "price": "245 €"
+          }
+        },
+        "d4": {
+          "type": "pair",
+          "settings": {
+            "title": "Le Moucadou",
+            "worn_fb": "sl-porte-moucadou.jpg",
+            "worn_alt": "Moucadou original porté en foulard de tête",
+            "image_fb": "sl2-p-mo.jpg",
+            "alt_fb": "",
+            "name": "Moucadou original",
+            "price": "345 €",
+            "product": "carre"
+          }
+        },
+        "d5": {
+          "type": "pair",
+          "settings": {
+            "title": "Le Bandou",
+            "worn_fb": "sl-ba-5.jpg",
+            "worn_alt": "Bandou noué au poignet, main posée sur un cheval blanc",
+            "image_fb": "sl2-p-ba.jpg",
+            "alt_fb": "sl-ba-6.jpg",
+            "name": "Bandou",
+            "price": "195 €",
+            "product": "bandou-bandeau-de-soie"
           }
         }
       },
       "block_order": [
-        "c_1",
-        "c_2",
-        "c_3"
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5"
       ]
     }
   },
   "order": [
-    "intro",
-    "grid",
-    "campaign",
-    "more"
+    "plp",
+    "dps"
   ]
 }
