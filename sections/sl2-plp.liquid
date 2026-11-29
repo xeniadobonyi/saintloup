@@ -1,18 +1,9 @@
-{%- comment -%} Collections page: intro, filters, the grid of pieces. Filters come from each product's "Famille". {%- endcomment -%}
+{%- comment -%} Boutique page: intro and the grid of pieces. {%- endcomment -%}
 <section class="sl sl2-plp">
   <div class="sl2-plp-h sl2-wrap">
     <h1>{{ section.settings.heading | default: collection.title }}</h1>
     {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
   </div>
-  {%- assign cats = '' -%}
-  {%- for block in section.blocks -%}{%- if block.settings.cat != blank -%}{%- unless cats contains block.settings.cat -%}{%- assign cats = cats | append: block.settings.cat | append: '|' -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
-  {%- assign cats = cats | split: '|' -%}
-  {%- if cats.size > 1 -%}
-    <nav class="sl2-plp-f sl2-wrap" aria-label="Filtrer les pièces">
-      <button type="button" data-f="" aria-pressed="true">Tout</button>
-      {%- for c in cats -%}<button type="button" data-f="{{ c | handleize }}" aria-pressed="false">{{ c }}</button>{%- endfor -%}
-    </nav>
-  {%- endif -%}
   <div class="sl2-plp-g sl2-wrap">
     {%- for block in section.blocks -%}
       <div {{ block.shopify_attributes }} class="sl2-plp-i" data-cat="{{ block.settings.cat | handleize }}">
@@ -33,7 +24,6 @@
   "blocks": [
     { "type": "product", "name": "Produit", "settings": [
       { "type": "product", "id": "product", "label": "Produit" },
-      { "type": "text", "id": "cat", "label": "Famille (filtre)", "info": "Ex. Carrés, Petits carrés, Écharpe, Bandou" },
       { "type": "image_picker", "id": "image", "label": "Packshot (sinon image du produit)" },
       { "type": "text", "id": "image_fb", "label": "Packshot par défaut (fichier du thème)" },
       { "type": "image_picker", "id": "alt_image", "label": "Image au survol (sinon 2e photo du produit)" },
