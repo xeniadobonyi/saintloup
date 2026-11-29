@@ -73,7 +73,7 @@
     Dimensions: only from the product itself (metafield, or a "Dimensions : …" line in the description). No fallback.
   endcomment
   assign p_dim = nil
-  assign _dkeys = 'dimensions,dimension,taille,format,size,dimensions_cm,mesures' | split: ','
+  assign _dkeys = 'scarf_size,dimensions,dimension,taille,format,size,dimensions_cm,mesures' | split: ','
   for _ns in _nss
     for _k in _dkeys
       assign _mfv = product.metafields[_ns][_k]
