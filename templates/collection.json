@@ -11,9 +11,10 @@
             "alt_fb": "sl2-n04.jpg",
             "edition": "100 exemplaires numérotés",
             "sold": false,
-            "name": "Grand carré",
+            "name": "Moucadou 90 La route de la soie",
             "price": "445 €",
-            "cat": "Carrés"
+            "cat": "Carrés",
+            "product": "grand-moucadou-90-carre-de-soie-90-cm"
           }
         },
         "p_pc1": {
@@ -23,9 +24,10 @@
             "alt_fb": "sl2-n08.jpg",
             "edition": "80 exemplaires numérotés",
             "sold": false,
-            "name": "Petit carré I",
+            "name": "Moucadou 50 Aube",
             "price": "195 €",
-            "cat": "Petits carrés"
+            "cat": "Petits carrés",
+            "product": "moucadou-50-aube-carre-de-soie-50-cm"
           }
         },
         "p_pc2": {
@@ -35,9 +37,10 @@
             "alt_fb": "sl2-n14.jpg",
             "edition": "80 exemplaires numérotés",
             "sold": false,
-            "name": "Petit carré II",
+            "name": "Moucadou 50 Crépuscule",
             "price": "195 €",
-            "cat": "Petits carrés"
+            "cat": "Petits carrés",
+            "product": "moucadou-50-crepuscule-carre-de-soie-50-cm"
           }
         },
         "p_pc3": {
@@ -47,9 +50,10 @@
             "alt_fb": "sl2-pc3-worn.jpg",
             "edition": "80 exemplaires numérotés",
             "sold": false,
-            "name": "Petit carré III",
+            "name": "Moucadou 50 Nuit",
             "price": "195 €",
-            "cat": "Petits carrés"
+            "cat": "Petits carrés",
+            "product": "moucadou-50-nuit-carre-de-soie-50-cm"
           }
         },
         "p_ech": {
@@ -59,9 +63,10 @@
             "alt_fb": "sl2-n13.jpg",
             "edition": "100 exemplaires numérotés",
             "sold": false,
-            "name": "Écharpe laine & soie",
+            "name": "Fichou soie-laine",
             "price": "245 €",
-            "cat": "Écharpe"
+            "cat": "Écharpe",
+            "product": "echarpe-soie-laine"
           }
         },
         "p_mo": {
@@ -126,8 +131,9 @@
             "worn_alt": "Grand carré ouvert sur les épaules",
             "image_fb": "sl2-p-gc.jpg",
             "alt_fb": "",
-            "name": "Grand carré",
-            "price": "445 €"
+            "name": "Moucadou 90 La route de la soie",
+            "price": "445 €",
+            "product": "grand-moucadou-90-carre-de-soie-90-cm"
           }
         },
         "d2": {
@@ -138,8 +144,9 @@
             "worn_alt": "Petit carré en soie, gros plan",
             "image_fb": "sl2-p-pc3.jpg",
             "alt_fb": "",
-            "name": "Petit carré III",
-            "price": "195 €"
+            "name": "Moucadou 50 Nuit",
+            "price": "195 €",
+            "product": "moucadou-50-nuit-carre-de-soie-50-cm"
           }
         },
         "d3": {
@@ -150,8 +157,9 @@
             "worn_alt": "Écharpe laine et soie portée en capuche",
             "image_fb": "sl2-p-ech.jpg",
             "alt_fb": "",
-            "name": "Écharpe laine & soie",
-            "price": "245 €"
+            "name": "Fichou soie-laine",
+            "price": "245 €",
+            "product": "echarpe-soie-laine"
           }
         },
         "d4": {

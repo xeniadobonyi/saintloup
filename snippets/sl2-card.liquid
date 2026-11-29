@@ -10,7 +10,7 @@
   assign _price = price
   assign _sold = sold
   if product != blank
-    assign _name = product.title
+    assign _name = product.title | split: ' (' | first
     assign _url = product.url
     assign _price = product.price | money_without_trailing_zeros
     unless product.available

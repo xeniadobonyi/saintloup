@@ -7,7 +7,7 @@
       assign _u = block.settings.url | default: '#'
       assign _pr = block.settings.price
       if p != blank
-        assign _n = p.title
+        assign _n = p.title | split: ' (' | first
         assign _u = p.url
         assign _pr = p.price | money_without_trailing_zeros
       endif

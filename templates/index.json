@@ -15,8 +15,9 @@
             "alt_fb": "sl2-n04.jpg",
             "edition": "100 exemplaires numérotés",
             "sold": false,
-            "name": "Grand carré",
-            "price": "445 €"
+            "name": "Moucadou 90 La route de la soie",
+            "price": "445 €",
+            "product": "grand-moucadou-90-carre-de-soie-90-cm"
           }
         },
         "p_pc1": {
@@ -26,8 +27,9 @@
             "alt_fb": "sl2-n08.jpg",
             "edition": "80 exemplaires numérotés",
             "sold": false,
-            "name": "Petit carré I",
-            "price": "195 €"
+            "name": "Moucadou 50 Aube",
+            "price": "195 €",
+            "product": "moucadou-50-aube-carre-de-soie-50-cm"
           }
         },
         "p_pc2": {
@@ -37,8 +39,9 @@
             "alt_fb": "sl2-n14.jpg",
             "edition": "80 exemplaires numérotés",
             "sold": false,
-            "name": "Petit carré II",
-            "price": "195 €"
+            "name": "Moucadou 50 Crépuscule",
+            "price": "195 €",
+            "product": "moucadou-50-crepuscule-carre-de-soie-50-cm"
           }
         },
         "p_pc3": {
@@ -48,8 +51,9 @@
             "alt_fb": "sl2-pc3-worn.jpg",
             "edition": "80 exemplaires numérotés",
             "sold": false,
-            "name": "Petit carré III",
-            "price": "195 €"
+            "name": "Moucadou 50 Nuit",
+            "price": "195 €",
+            "product": "moucadou-50-nuit-carre-de-soie-50-cm"
           }
         },
         "p_ech": {
@@ -59,8 +63,9 @@
             "alt_fb": "sl2-n13.jpg",
             "edition": "100 exemplaires numérotés",
             "sold": false,
-            "name": "Écharpe laine & soie",
-            "price": "245 €"
+            "name": "Fichou soie-laine",
+            "price": "245 €",
+            "product": "echarpe-soie-laine"
           }
         },
         "p_mo": {
@@ -129,10 +134,11 @@
           "settings": {
             "thumb_fb": "sl2-p-gc-th.jpg",
             "sold": false,
-            "name": "Grand carré",
+            "name": "Moucadou 90 La route de la soie",
             "price": "445 €",
             "bg_fb": "",
-            "bg_alt": ""
+            "bg_alt": "",
+            "product": "grand-moucadou-90-carre-de-soie-90-cm"
           }
         }
       },
@@ -154,10 +160,11 @@
           "settings": {
             "thumb_fb": "sl2-p-pc1-th.jpg",
             "sold": false,
-            "name": "Petit carré I",
+            "name": "Moucadou 50 Aube",
             "price": "195 €",
             "bg_fb": "sl2-cl-pc1.jpg",
-            "bg_alt": "Petit carré I, gros plan : un chemin dans la prairie au coucher du soleil"
+            "bg_alt": "Petit carré I, gros plan : un chemin dans la prairie au coucher du soleil",
+            "product": "moucadou-50-aube-carre-de-soie-50-cm"
           }
         },
         "c1": {
@@ -165,10 +172,11 @@
           "settings": {
             "thumb_fb": "sl2-p-pc2-th.jpg",
             "sold": false,
-            "name": "Petit carré II",
+            "name": "Moucadou 50 Crépuscule",
             "price": "195 €",
             "bg_fb": "sl2-cl-pc2.jpg",
-            "bg_alt": "Petit carré II, gros plan : un lac violet au crépuscule"
+            "bg_alt": "Petit carré II, gros plan : un lac violet au crépuscule",
+            "product": "moucadou-50-crepuscule-carre-de-soie-50-cm"
           }
         },
         "c2": {
@@ -176,10 +184,11 @@
           "settings": {
             "thumb_fb": "sl2-p-pc3-th.jpg",
             "sold": false,
-            "name": "Petit carré III",
+            "name": "Moucadou 50 Nuit",
             "price": "195 €",
             "bg_fb": "sl2-gift-pc.jpg",
-            "bg_alt": "Petit carré III, gros plan : une lisière d’arbres à la tombée du jour"
+            "bg_alt": "Petit carré III, gros plan : une lisière d’arbres à la tombée du jour",
+            "product": "moucadou-50-nuit-carre-de-soie-50-cm"
           }
         }
       },
@@ -203,10 +212,11 @@
           "settings": {
             "thumb_fb": "sl2-p-ech-th.jpg",
             "sold": false,
-            "name": "Écharpe laine & soie",
+            "name": "Fichou soie-laine",
             "price": "245 €",
             "bg_fb": "",
-            "bg_alt": ""
+            "bg_alt": "",
+            "product": "echarpe-soie-laine"
           }
         }
       },
@@ -341,7 +351,7 @@
           "settings": {
             "icon_fb": "sl2-ic-gift.png",
             "title": "Livraison avant Noël",
-            "text": "Commandez avant le 20 décembre."
+            "text": "Commandez avant le 18 décembre."
           }
         },
         "r3": {
