@@ -2,7 +2,9 @@
   "sections": {
     "plp": {
       "type": "sl2-plp",
-      "settings": {},
+      "settings": {
+        "heading": "Boutique"
+      },
       "blocks": {
         "p_gc": {
           "type": "product",
