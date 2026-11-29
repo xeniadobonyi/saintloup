@@ -11,8 +11,41 @@
       endif
     endif
   endfor
-  if info == nil
+  comment
+    Product data first: artist, dimensions and story set on the product (metafields, or vendor for the artist).
+    The section blocks are only a fallback, and the default block is never used for a product that has its own artist.
+  endcomment
+  assign mf = product.metafields.custom
+  assign p_artist = mf.artiste.value | default: mf.artist.value | default: mf.nom_artiste.value | default: mf.artiste_nom.value | default: mf.artist_name.value | default: mf.designer.value | default: mf.illustratrice.value | default: mf.illustrateur.value
+  if p_artist.name != blank
+    assign p_artist = p_artist.name.value | default: p_artist.name
+  elsif p_artist.title != blank
+    assign p_artist = p_artist.title.value | default: p_artist.title
+  endif
+  if p_artist == blank and product.vendor != blank
+    assign v = product.vendor | downcase
+    assign sn = shop.name | downcase
+    unless v contains 'saint loup' or v contains 'saint-loup' or v == sn
+      assign p_artist = product.vendor
+    endunless
+  endif
+  assign p_dim = mf.dimensions.value | default: mf.dimension.value | default: mf.taille.value | default: mf.format.value
+  assign p_story_title = mf.recit_titre.value | default: mf.histoire_titre.value | default: mf.story_title.value | default: mf.legende_titre.value
+  assign p_story_mf = mf.recit | default: mf.histoire | default: mf.story | default: mf.legende
+  if info == nil and p_artist == blank
     assign info = info_default
+  endif
+  assign f_artist = p_artist | default: info.settings.artist
+  assign f_dim = p_dim | default: info.settings.dimensions
+  assign f_story_title = p_story_title | default: info.settings.story_title
+  if p_story_mf != blank
+    if p_story_mf.type == 'rich_text_field'
+      assign f_story = p_story_mf | metafield_tag
+    else
+      assign f_story = p_story_mf.value | newline_to_br | prepend: '<p>' | append: '</p>'
+    endif
+  else
+    assign f_story = info.settings.story
   endif
   assign lead = info.settings.lead | default: section.settings.lead
   assign desc = product.description | remove: '<meta charset="utf-8">'
@@ -79,10 +112,10 @@
           <div class="sl-express">{{ form | payment_button }}</div>
         {%- endif -%}
       {%- endform -%}
-      {%- if info -%}
+      {%- if f_dim != blank or f_artist != blank -%}
         <dl class="sl-facts">
-          {%- if info.settings.dimensions != blank -%}<div><dt>Dimensions</dt><dd>{{ info.settings.dimensions }}</dd></div>{%- endif -%}
-          {%- if info.settings.artist != blank -%}<div><dt>Artiste</dt><dd>{{ info.settings.artist }}</dd></div>{%- endif -%}
+          {%- if f_dim != blank -%}<div><dt>Dimensions</dt><dd>{{ f_dim }}</dd></div>{%- endif -%}
+          {%- if f_artist != blank -%}<div><dt>Artiste</dt><dd>{{ f_artist }}</dd></div>{%- endif -%}
         </dl>
       {%- endif -%}
     </div>
@@ -100,10 +133,10 @@
     </section>
   {%- endif -%}
 
-  {%- if info and info.settings.story_title != blank -%}
-    {%- assign idx = info.settings.story_image | minus: 1 -%}
+  {%- if f_story_title != blank -%}
+    {%- assign idx = info.settings.story_image | default: 4 | minus: 1 -%}
     <section class="sl-wrap sl-legend">
-      {%- if info.settings.story_image_override != blank -%}
+      {%- if info and info.settings.story_image_override != blank -%}
         {%- render 'sl-img', image: info.settings.story_image_override, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
       {%- elsif images[idx] -%}
         {%- assign story_img = images[idx] -%}
@@ -111,8 +144,8 @@
         {{- story_img.preview_image | image_url: width: 1600 | image_tag: alt: story_alt, loading: 'lazy', decoding: 'async', widths: '600, 1000, 1600', sizes: '(min-width: 1024px) 50vw, 100vw' -}}
       {%- endif -%}
       <div class="sl-copy">
-        <h2>{{ info.settings.story_title }}</h2>
-        {{ info.settings.story }}
+        <h2>{{ f_story_title }}</h2>
+        {{ f_story }}
       </div>
     </section>
   {%- endif -%}
