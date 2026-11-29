@@ -249,10 +249,11 @@
 .sl2-dps+.sl2-cutoff,.sl2-dps{padding-bottom:0}
 
 /* PDP shipping note (Christmas) */
-.sl-ship-note{display:flex;gap:16px;align-items:baseline;background:var(--sl2-stone,#EFEDE6);padding:14px 18px;margin:24px 0 10px;font-family:"EB Garamond",Garamond,serif;font-size:16px;line-height:1.45;color:var(--sl2-text,#3a362f)}
+.sl-ship-note{display:flex;gap:16px;align-items:baseline;background:var(--sl2-stone,#EFEDE6);padding:14px 18px;margin:36px 0 12px;font-family:"EB Garamond",Garamond,serif;font-size:16px;line-height:1.45;color:var(--sl2-text,#3a362f)}
 .sl-ship-note strong{font-weight:500;color:var(--sl2-ink,#111)}
 .sl-ship-k{font-family:"Cormorant SC",Garamond,serif;font-weight:600;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:lowercase;color:var(--sl2-ink,#111);white-space:nowrap}
 
 /* PDP · other pieces (4 cards, same card as homepage/Boutique) */
 .sl-related--v2 .sl2-rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
 @media (max-width:1023px){.sl-related--v2 .sl2-rel{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
+.sl-ship-note + .sl-cta{margin-top:0}
