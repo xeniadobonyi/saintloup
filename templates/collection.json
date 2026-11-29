@@ -230,10 +230,19 @@
         "r2",
         "r3"
       ]
+    },
+    "signup": {
+      "type": "sl2-signup",
+      "settings": {
+        "lede": "",
+        "note": "Nous vous informerons par email lorsque de nouveaux articles seront disponibles :",
+        "button": ""
+      }
     }
   },
   "order": [
     "plp",
+    "signup",
     "dps",
     "cutoff",
     "reassure"
