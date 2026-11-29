@@ -1,0 +1,14 @@
+{%- comment -%} SAINT LOUP · Page: title + the page's own content from Shopify (Livraison, Paiement, Informations légales…). {%- endcomment -%}
+<section class="sl sl2-info">
+  <article class="sl2-info-a sl2-wrap">
+    <h1>{{ page.title }}</h1>
+    {{ page.content }}
+  </article>
+</section>
+
+{% schema %}
+{
+  "name": "SL2 · Page",
+  "settings": []
+}
+{% endschema %}
