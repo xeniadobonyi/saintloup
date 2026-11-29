@@ -211,12 +211,21 @@
     </div>
   </section>
 
-  {%- assign steps = section.blocks | where: 'type', 'origin' -%}
+  {%- comment -%} Origin chain: steps assigned to this product replace the general chain (blocks with no product). {%- endcomment -%}
+  {%- assign all_steps = section.blocks | where: 'type', 'origin' -%}
+  {%- assign own_count = 0 -%}
+  {%- for block in all_steps -%}{%- if block.settings.product != blank and block.settings.product.id == product.id -%}{%- assign own_count = own_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- assign steps = all_steps -%}
   {%- if steps.size > 0 -%}
     <section class="sl-wrap sl-origine">
       <h2>{{ section.settings.origin_heading }}</h2>
       <ol class="sl-chain">
         {%- for block in steps -%}
+          {%- if own_count > 0 -%}
+            {%- if block.settings.product == blank or block.settings.product.id != product.id -%}{%- continue -%}{%- endif -%}
+          {%- else -%}
+            {%- if block.settings.product != blank -%}{%- continue -%}{%- endif -%}
+          {%- endif -%}
           <li {{ block.shopify_attributes }}><div class="sl-k">{{ block.settings.step }}</div><div class="sl-v">{{ block.settings.place }}</div></li>
         {%- endfor -%}
       </ol>
@@ -320,7 +329,8 @@
       "name": "Étape d'origine",
       "settings": [
         { "type": "text", "id": "step", "label": "Étape", "default": "Mûriers" },
-        { "type": "text", "id": "place", "label": "Origine", "default": "100% français (Gard)" }
+        { "type": "text", "id": "place", "label": "Origine", "default": "100% français (Gard)" },
+        { "type": "product", "id": "product", "label": "Produit (facultatif)", "info": "Vide : étape de la chaîne générale. Choisi : chaîne propre à ce produit, qui remplace la chaîne générale." }
       ]
     }
   ]

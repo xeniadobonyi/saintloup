@@ -168,6 +168,54 @@
             "story": "<p>La soie est un patrimoine presque millénaire en Cévennes. Elle s’y est vite mariée avec la laine des moutons cévenols. En résulte un fil en mélange intime à l’image du territoire : d’une délicatesse infinie mais qui assume ses imperfections, aussi doux que rustique.</p><p>Ce fil avait disparu lorsque le savoir-faire de la soie s’est éteint, nous l’avons fait renaître. Le Fichou est une écharpe triangulaire qui peut se nouer de mille façons pour prendre soin de vous.</p>",
             "story_image_fb": "sl2-n13.jpg"
           }
+        },
+        "origin_fichou_1": {
+          "type": "origin",
+          "settings": {
+            "step": "Mûriers",
+            "place": "100% français (Gard)",
+            "product": "echarpe-soie-laine"
+          }
+        },
+        "origin_fichou_2": {
+          "type": "origin",
+          "settings": {
+            "step": "Vers à soie",
+            "place": "100% français (Gard)",
+            "product": "echarpe-soie-laine"
+          }
+        },
+        "origin_fichou_3": {
+          "type": "origin",
+          "settings": {
+            "step": "Moutons",
+            "place": "100% français (ils se baladent en Cévennes)",
+            "product": "echarpe-soie-laine"
+          }
+        },
+        "origin_fichou_4": {
+          "type": "origin",
+          "settings": {
+            "step": "Filature",
+            "place": "100% française (Gard)",
+            "product": "echarpe-soie-laine"
+          }
+        },
+        "origin_fichou_5": {
+          "type": "origin",
+          "settings": {
+            "step": "Tricotage",
+            "place": "100% français (Tarn)",
+            "product": "echarpe-soie-laine"
+          }
+        },
+        "origin_fichou_6": {
+          "type": "origin",
+          "settings": {
+            "step": "Broderie",
+            "place": "100% français (Tarn)",
+            "product": "echarpe-soie-laine"
+          }
         }
       },
       "block_order": [
@@ -186,7 +234,13 @@
         "b_8",
         "b_9",
         "b_10",
-        "b_11"
+        "b_11",
+        "origin_fichou_1",
+        "origin_fichou_2",
+        "origin_fichou_3",
+        "origin_fichou_4",
+        "origin_fichou_5",
+        "origin_fichou_6"
       ]
     }
   },
