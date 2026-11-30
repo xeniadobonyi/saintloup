@@ -1,6 +1,6 @@
 {%- comment -%}
   Full-width photo of one piece, title in the bottom-left corner, glass product chips under it.
-  If a chip block has its own background image, hovering that chip fades the background to it (Les petits carrés).
+  If a chip block has its own background image, hovering that chip fades the background to it, and leaving the chips brings back the default photo (Moucadou 50).
 {%- endcomment -%}
 {%- liquid
   assign swap = false
@@ -12,8 +12,10 @@
 -%}
 <section class="sl sl2-piece{% if swap %} sl2-swap{% endif %}" style="--pos:{{ section.settings.pos | default: '50% 50%' }}">
   {%- if swap -%}
+    {%- comment -%} Default photo first; each chip's own photo fades in while that chip is hovered. {%- endcomment -%}
+    {%- render 'sl-img', image: section.settings.image, fb: section.settings.image_fb, alt: section.settings.alt, class: 'sl2-bg on', style: 'object-position:var(--pos)' -%}
     {%- for block in section.blocks -%}
-      {%- capture _c -%}sl2-bg{% if forloop.first %} on{% endif %}{%- endcapture -%}
+      {%- assign _c = 'sl2-bg' -%}
       {%- assign _im = block.settings.bg -%}{%- assign _fb = block.settings.bg_fb -%}
       {%- if _im == blank and _fb == blank -%}{%- assign _im = section.settings.image -%}{%- assign _fb = section.settings.image_fb -%}{%- endif -%}
       {%- render 'sl-img', image: _im, fb: _fb, alt: block.settings.bg_alt, class: _c, style: 'object-position:var(--pos)' -%}

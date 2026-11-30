@@ -142,9 +142,9 @@
       "type": "sl2-piece",
       "settings": {
         "title": "Moucadou 50",
-        "image_fb": "sl2-gift-pc.jpg",
-        "alt": "",
-        "pos": "50% 45%"
+        "image_fb": "sl2-pc-worn-hood.jpg",
+        "alt": "Moucadou 50 Crépuscule noué en capuche, sous les arcades",
+        "pos": "48% 40%"
       },
       "blocks": {
         "c0": {
