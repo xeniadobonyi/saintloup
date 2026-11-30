@@ -13,10 +13,10 @@
       endif
     -%}
     <div class="sl2-dp{% cycle '', ' rev' %}" {{ block.shopify_attributes }}>
-      <div class="sl2-dp-w">
+      <a class="sl2-dp-w" href="{{ _u }}" tabindex="-1" aria-hidden="true">
         {%- render 'sl-img', image: block.settings.worn, fb: block.settings.worn_fb, alt: block.settings.worn_alt, sizes: '(min-width: 700px) 50vw, 100vw', style: 'object-position:50% 35%' -%}
-        <h2 class="sl2-cap-t">{{ block.settings.title }}</h2>
-      </div>
+        <span class="sl2-cap-t">{{ block.settings.title }}</span>
+      </a>
       <a class="sl2-dp-o" href="{{ _u }}">
         <span class="sl2-dp-im">
           {%- render 'sl-img', image: block.settings.image, fb: block.settings.image_fb, alt: _n, sizes: '(min-width: 700px) 30vw, 70vw' -%}

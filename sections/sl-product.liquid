@@ -195,11 +195,11 @@
             endif
           endfor
         -%}
-        {%- if _ship and section.settings.ship_note != blank -%}
-          <p class="sl-ship-note">{{ section.settings.ship_note }}</p>
-        {%- endif -%}
         {%- if section.settings.show_express and current_variant.available -%}
           <div class="sl-express">{{ form | payment_button }}</div>
+        {%- endif -%}
+        {%- if _ship and section.settings.ship_note != blank -%}
+          <p class="sl-ship-note">{{ section.settings.ship_note }}</p>
         {%- endif -%}
       {%- endform -%}
       {%- if f_dim != blank or f_artist != blank -%}
@@ -296,7 +296,7 @@
 {
   "name": "SL · Fiche produit",
   "settings": [
-    { "type": "inline_richtext", "id": "ship_note", "label": "Message d’expédition (sous le bouton)", "info": "Mettez la date en gras pour la faire ressortir.", "default": "Expédition courant décembre. Commandez avant le <strong>18 décembre</strong> pour Noël." },
+    { "type": "inline_richtext", "id": "ship_note", "label": "Message d’expédition (sous les boutons)", "info": "Mettez la date en gras pour la faire ressortir.", "default": "Expédition courant décembre. Commandez avant le <strong>18 décembre</strong> pour Noël." },
     { "type": "product_list", "id": "ship_products", "label": "Produits concernés", "limit": 20 },
     { "type": "text", "id": "lead", "label": "Accroche (première phrase de la description, mise en avant)", "default": "Le premier carré de soie française depuis le siècle dernier." },
     { "type": "checkbox", "id": "show_express", "label": "Paiement express (Apple Pay, Shop Pay…)", "default": true },

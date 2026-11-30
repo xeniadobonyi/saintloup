@@ -255,3 +255,9 @@
 /* PDP · other pieces (4 cards, same card as homepage/Boutique) */
 .sl-related--v2 .sl2-rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
 @media (max-width:1023px){.sl-related--v2 .sl2-rel{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
+
+/* Boutique diptychs: whole pair links to the product; images ease in slightly on hover */
+.sl2-dp-w{display:block;color:#fff;text-decoration:none}
+.sl2-dp-w img,.sl2-dp-im img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.sl2-dp-w:hover img,.sl2-dp-o:hover .sl2-dp-im img,.sl2-dp:has(.sl2-dp-w:hover) .sl2-dp-im img,.sl2-dp:has(.sl2-dp-o:hover) .sl2-dp-w img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.sl2-dp-w img,.sl2-dp-im img{transition:opacity .8s}.sl2-dp img{transform:none!important}}
