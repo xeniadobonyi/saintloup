@@ -261,3 +261,9 @@
 .sl2-dp-im img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .8s}
 .sl2-dp-o:hover .sl2-dp-im img{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.sl2-dp-im img{transition:opacity .8s;transform:none!important}}
+
+/* PDP origin chain: as many columns as steps (6 for the Fichou, 8 for silk), so the line ends with the last step */
+.sl-chain{grid-template-columns:repeat(var(--chain-n,8),minmax(0,1fr))}
+@media (max-width:1200px){.sl-chain{grid-template-columns:repeat(4,minmax(0,1fr))}.sl-chain[style*="--chain-n: 6"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1023px){.sl-chain,.sl-chain[style*="--chain-n: 6"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:699px){.sl-chain,.sl-chain[style*="--chain-n: 6"]{grid-template-columns:1fr}}
