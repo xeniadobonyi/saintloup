@@ -52,23 +52,26 @@
   content="{{ og_description | escape }}"
 >
 
-{%- if page_image -%}
-  <meta
-    property="og:image"
-    content="http:{{ page_image | image_url }}"
-  >
-  <meta
-    property="og:image:secure_url"
-    content="https:{{ page_image | image_url }}"
-  >
-  <meta
-    property="og:image:width"
-    content="{{ page_image.width }}"
-  >
-  <meta
-    property="og:image:height"
-    content="{{ page_image.height }}"
-  >
+{%- comment -%} Share image: product, article and collection pages keep their own image; every other page (homepage, Boutique, info pages) uses the SAINT LOUP share photo. {%- endcomment -%}
+{%- liquid
+  assign use_own = false
+  if page_image
+    if request.page_type == 'product' or request.page_type == 'article'
+      assign use_own = true
+    endif
+  endif
+-%}
+{%- if use_own -%}
+  <meta property="og:image" content="http:{{ page_image | image_url }}">
+  <meta property="og:image:secure_url" content="https:{{ page_image | image_url }}">
+  <meta property="og:image:width" content="{{ page_image.width }}">
+  <meta property="og:image:height" content="{{ page_image.height }}">
+{%- else -%}
+  <meta property="og:image" content="https:{{ 'sl2-share.jpg' | asset_url }}">
+  <meta property="og:image:secure_url" content="https:{{ 'sl2-share.jpg' | asset_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1600">
+  <meta property="og:image:alt" content="Carré de soie SAINT LOUP noué à une branche, dans la garrigue">
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
