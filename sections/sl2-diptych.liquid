@@ -18,7 +18,7 @@
         <span class="sl2-cap-t">{{ block.settings.title }}</span>
       </a>
       <a class="sl2-dp-o" href="{{ _u }}">
-        <span class="sl2-dp-im">
+        <span class="sl2-dp-im"{% if block.settings.scale != blank and block.settings.scale != 100 %} style="--dp-s:{{ block.settings.scale | divided_by: 100.0 }}"{% endif %}>
           {%- render 'sl-img', image: block.settings.image, fb: block.settings.image_fb, alt: _n, sizes: '(min-width: 700px) 30vw, 70vw' -%}
           {%- if block.settings.alt_image != blank or block.settings.alt_fb != blank -%}{%- render 'sl-img', image: block.settings.alt_image, fb: block.settings.alt_fb, alt: '', class: 'sl2-alt', sizes: '(min-width: 700px) 30vw, 70vw' -%}{%- endif -%}
         </span>
@@ -42,6 +42,7 @@
       { "type": "text", "id": "image_fb", "label": "Packshot par défaut (fichier du thème)" },
       { "type": "image_picker", "id": "alt_image", "label": "Image au survol" },
       { "type": "text", "id": "alt_fb", "label": "Image au survol par défaut (fichier du thème)" },
+      { "type": "range", "id": "scale", "label": "Taille du packshot", "min": 80, "max": 140, "step": 5, "unit": "%", "default": 100 },
       { "type": "header", "content": "Aperçu sans produit" },
       { "type": "text", "id": "name", "label": "Nom" },
       { "type": "text", "id": "price", "label": "Prix" },
