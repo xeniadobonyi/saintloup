@@ -214,12 +214,14 @@
   {%- comment -%} Origin chain: steps assigned to this product replace the general chain (blocks with no product). {%- endcomment -%}
   {%- assign all_steps = section.blocks | where: 'type', 'origin' -%}
   {%- assign own_count = 0 -%}
-  {%- for block in all_steps -%}{%- if block.settings.product != blank and block.settings.product.id == product.id -%}{%- assign own_count = own_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- assign gen_count = 0 -%}
+  {%- for block in all_steps -%}{%- if block.settings.product != blank and block.settings.product.id == product.id -%}{%- assign own_count = own_count | plus: 1 -%}{%- elsif block.settings.product == blank -%}{%- assign gen_count = gen_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if own_count > 0 -%}{%- assign chain_n = own_count -%}{%- else -%}{%- assign chain_n = gen_count -%}{%- endif -%}
   {%- assign steps = all_steps -%}
   {%- if steps.size > 0 -%}
     <section class="sl-wrap sl-origine">
       <h2>{{ section.settings.origin_heading }}</h2>
-      <ol class="sl-chain">
+      <ol class="sl-chain" style="--chain-n: {{ chain_n }}">
         {%- for block in steps -%}
           {%- if own_count > 0 -%}
             {%- if block.settings.product == blank or block.settings.product.id != product.id -%}{%- continue -%}{%- endif -%}
