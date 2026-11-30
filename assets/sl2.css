@@ -249,7 +249,7 @@
 .sl2-dps+.sl2-cutoff,.sl2-dps{padding-bottom:0}
 
 /* PDP shipping note (Christmas) */
-.sl-ship-note{margin:14px 0 0;font-family:"EB Garamond",Garamond,serif;font-size:15px;line-height:1.5;font-style:italic;color:var(--sl2-grey,#6E675D)}
+.sl-ship-note{margin:14px 0 0;font-family:"EB Garamond",Garamond,serif;font-size:14px;line-height:1.5;font-style:italic;color:var(--sl2-grey,#6E675D)}
 .sl-ship-note strong{font-weight:inherit;color:inherit}
 
 /* PDP · other pieces (4 cards, same card as homepage/Boutique) */
