@@ -267,3 +267,7 @@
 @media (max-width:1200px){.sl-chain{grid-template-columns:repeat(4,minmax(0,1fr))}.sl-chain[style*="--chain-n: 6"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1023px){.sl-chain,.sl-chain[style*="--chain-n: 6"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:699px){.sl-chain,.sl-chain[style*="--chain-n: 6"]{grid-template-columns:1fr}}
+
+/* Diptych packshot size per piece (e.g. Moucadou original at 115%) */
+.sl2-dp-im{width:calc(min(64%,420px) * var(--dp-s,1))}
+@media (max-width:699px){.sl2-dp-im{width:calc(min(70%,300px) * var(--dp-s,1))}}

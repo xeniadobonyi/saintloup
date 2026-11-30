@@ -166,7 +166,8 @@
             "alt_fb": "",
             "name": "Moucadou original",
             "price": "345 €",
-            "product": "carre"
+            "product": "carre",
+            "scale": 115
           }
         },
         "d5": {
