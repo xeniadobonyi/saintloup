@@ -271,3 +271,6 @@
 /* Diptych packshot size per piece (e.g. Moucadou original at 115%) */
 .sl2-dp-im{width:calc(min(64%,420px) * var(--dp-s,1))}
 @media (max-width:699px){.sl2-dp-im{width:calc(min(70%,300px) * var(--dp-s,1))}}
+
+/* Christmas line between Ajouter au panier and the express button */
+.sl-ship-note + .sl-express{margin-top:20px}
