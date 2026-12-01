@@ -28,3 +28,17 @@
   });
   document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
+
+/* Touch: pressing a full-width photo lights up its glass button (same look as hover) */
+(function(){
+  document.querySelectorAll('.sl2-piece-a').forEach(function(a){
+    var sec=a.closest('.sl2-piece');var t;
+    function chip(){return sec.querySelector('.sl2-chip.on')||sec.querySelector('.sl2-chip')}
+    function on(){clearTimeout(t);var c=chip();if(c)c.classList.add('is-touch')}
+    function off(d){clearTimeout(t);t=setTimeout(function(){sec.querySelectorAll('.sl2-chip.is-touch').forEach(function(c){c.classList.remove('is-touch')})},d||0)}
+    a.addEventListener('touchstart',on,{passive:true});
+    a.addEventListener('touchend',function(){off(700)},{passive:true});
+    a.addEventListener('touchcancel',function(){off(0)},{passive:true});
+    a.addEventListener('mouseenter',on);a.addEventListener('mouseleave',function(){off(0)});
+  });
+})();

@@ -28,7 +28,7 @@
 
 /* ---------- glass chip ---------- */
 .sl2-chip{display:inline-flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;color:#fff!important;text-decoration:none;background:var(--sl2-glass-bg);border:1px solid var(--sl2-glass-bd);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 16px 40px -18px rgba(20,18,15,.45);transition:background .4s,border-color .4s;flex:none}
-.sl2-chip:hover,.sl2-chip.on{background:rgba(255,255,255,.32);border-color:rgba(255,255,255,.7)}
+.sl2-chip:hover,.sl2-chip.on,.sl2-chip.is-touch{background:rgba(255,255,255,.32);border-color:rgba(255,255,255,.7)}
 .sl2-chip-th{width:40px;height:50px;object-fit:cover;background:#F1EEE7;display:block}
 .sl2-chip-tx{display:flex;flex-direction:column;gap:2px}
 .sl2-chip-n{font-family:var(--sl2-title);font-size:17px;line-height:1.1}
