@@ -14,7 +14,8 @@
     var bg=sec.querySelectorAll('.sl2-bg'),ch=sec.querySelectorAll('.sl2-chip[data-i]'),user=false;
     function go(i){Array.prototype.forEach.call(bg,function(b,k){b.classList.toggle('on',k===i)});Array.prototype.forEach.call(ch,function(x){x.classList.toggle('on',+x.dataset.i===i)})}
     var off=bg.length>ch.length?1:0;
-    function go2(i){Array.prototype.forEach.call(bg,function(b,k){b.classList.toggle('on',k===i)});Array.prototype.forEach.call(ch,function(x){x.classList.toggle('on',+x.dataset.i+off===i)})}
+    var pa=sec.querySelector('.sl2-piece-a');
+    function go2(i){Array.prototype.forEach.call(bg,function(b,k){b.classList.toggle('on',k===i)});Array.prototype.forEach.call(ch,function(x){var on=+x.dataset.i+off===i;x.classList.toggle('on',on);if(on&&pa)pa.href=x.getAttribute('href')});if(pa&&off&&i===0)pa.href=pa.dataset.default}
     go=go2;
     Array.prototype.forEach.call(ch,function(x){var i=+x.dataset.i+off;x.addEventListener('mouseenter',function(){user=true;go(i)});x.addEventListener('focus',function(){user=true;go(i)})});
     var row=sec.querySelector('.sl2-chips');if(row&&off){row.addEventListener('mouseleave',function(){go(0)});row.addEventListener('focusout',function(e){if(!row.contains(e.relatedTarget))go(0)})}

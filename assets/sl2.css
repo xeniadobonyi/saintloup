@@ -274,3 +274,8 @@
 
 /* Christmas line between Ajouter au panier and the express button */
 .sl-ship-note + .sl-express{margin-top:20px}
+
+/* Homepage full-width photos link to their scarf (chips stay on top) */
+.sl2-piece-a{position:absolute;inset:0;z-index:1}
+.sl2-piece .sl2-cap{z-index:2;pointer-events:none}
+.sl2-piece .sl2-cap .sl2-chip,.sl2-piece .sl2-cap a{pointer-events:auto}
