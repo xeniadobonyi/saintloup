@@ -35,10 +35,10 @@
     var sec=a.closest('.sl2-piece');var t;
     function chip(){return sec.querySelector('.sl2-chip.on')||sec.querySelector('.sl2-chip')}
     function on(){clearTimeout(t);var c=chip();if(c)c.classList.add('is-touch')}
-    function off(d){clearTimeout(t);t=setTimeout(function(){sec.querySelectorAll('.sl2-chip.is-touch').forEach(function(c){c.classList.remove('is-touch')})},d||0)}
+    function off(){clearTimeout(t);sec.querySelectorAll('.sl2-chip.is-touch').forEach(function(c){c.style.transition='none';c.classList.remove('is-touch');void c.offsetWidth;requestAnimationFrame(function(){c.style.transition=''})})}
     a.addEventListener('touchstart',on,{passive:true});
-    a.addEventListener('touchend',function(){off(700)},{passive:true});
-    a.addEventListener('touchcancel',function(){off(0)},{passive:true});
-    a.addEventListener('mouseenter',on);a.addEventListener('mouseleave',function(){off(0)});
+    a.addEventListener('touchend',off,{passive:true});
+    a.addEventListener('touchcancel',off,{passive:true});
+    a.addEventListener('mouseenter',on);a.addEventListener('mouseleave',off);
   });
 })();
