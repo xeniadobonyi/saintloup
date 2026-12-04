@@ -296,3 +296,29 @@
 
 /* Mobile: the glass buttons row must stay swipeable above the photo link */
 .sl2-piece .sl2-cap .sl2-chips{pointer-events:auto;touch-action:pan-x pan-y}
+
+/* Cookie banner (Shopify privacy banner): small glass card in the SAINT LOUP style */
+html body #shopify-pc__banner.shopify-pc__banner__dialog{left:auto!important;right:24px!important;top:auto!important;bottom:24px!important;transform:none!important;width:min(420px,calc(100vw - 32px))!important;min-width:0!important;max-height:70vh!important;border-radius:0!important;
+  background:rgba(250,248,243,.72)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 22px 60px -24px rgba(20,18,15,.5)!important;color:#141210!important;font-family:"EB Garamond",Garamond,serif!important}
+html body #shopify-pc__banner .shopify-pc__banner__wrapper{display:block!important;padding:22px 22px 20px!important;margin:0!important;max-width:none!important}
+html body #shopify-pc__banner .shopify-pc__banner__body{width:auto!important;padding:0!important;margin:0 0 16px!important;float:none!important}
+html body #shopify-pc__banner #shopify-pc__banner__body-title{font-family:"Cormorant Garamond",Garamond,serif!important;font-weight:400!important;font-size:22px!important;line-height:1.15!important;letter-spacing:0!important;color:#141210!important;margin:0 0 8px!important;padding:0!important;text-align:left!important}
+html body #shopify-pc__banner .shopify-pc__banner__body p{font-family:"EB Garamond",Garamond,serif!important;font-size:14px!important;line-height:1.5!important;color:#3d3933!important;margin:0!important;padding:0!important}
+html body #shopify-pc__banner #shopify-pc__banner__body-policy-link{color:#141210!important;text-decoration:underline!important;text-underline-offset:3px}
+html body #shopify-pc__banner .shopify-pc__banner__btns{display:flex!important;flex-wrap:wrap!important;flex-direction:row!important;align-items:center!important;gap:10px!important;min-width:0!important;width:auto!important;margin:0!important;padding:0!important;float:none!important}
+html body #shopify-pc__banner .shopify-pc__banner__btns button{width:auto!important;min-width:0!important;margin:0!important;height:40px!important;padding:0 18px!important;border-radius:0!important;box-shadow:none!important;font-family:"Cormorant SC",Garamond,serif!important;font-weight:600!important;font-size:13px!important;letter-spacing:.12em!important;text-transform:lowercase!important;line-height:1!important;cursor:pointer}
+html body #shopify-pc__banner #shopify-pc__banner__btn-accept{order:1!important;background:#141210!important;color:#FAF8F3!important;border:1px solid #141210!important}
+html body #shopify-pc__banner #shopify-pc__banner__btn-decline{order:2!important;background:rgba(255,255,255,.35)!important;color:#141210!important;border:1px solid rgba(20,18,16,.35)!important}
+html body #shopify-pc__banner #shopify-pc__banner__btn-manage-prefs{order:3!important;background:none!important;border:0!important;padding:0 4px!important;color:#141210!important;text-decoration:underline!important;text-underline-offset:4px}
+html body #shopify-pc__banner .shopify-pc__banner__btns button:focus-visible{outline:2px solid #141210!important;outline-offset:2px}
+@media (max-width:600px){
+  html body #shopify-pc__banner.shopify-pc__banner__dialog{right:12px!important;left:12px!important;bottom:12px!important;width:auto!important}
+  html body #shopify-pc__banner .shopify-pc__banner__wrapper{padding:18px 18px 16px!important}
+  html body #shopify-pc__banner #shopify-pc__banner__btn-accept,html body #shopify-pc__banner #shopify-pc__banner__btn-decline{flex:1 1 0!important}
+  html body #shopify-pc__banner #shopify-pc__banner__btn-manage-prefs{flex-basis:100%!important;text-align:left!important;height:32px!important}
+}
+/* Preferences window: same glass and type */
+html body #shopify-pc__prefs .shopify-pc__prefs__dialog{border-radius:0!important;background:rgba(250,248,243,.92)!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 30px 80px -30px rgba(20,18,15,.55)!important;font-family:"EB Garamond",Garamond,serif!important;color:#141210!important}
+html body #shopify-pc__prefs .shopify-pc__prefs__dialog h2,html body #shopify-pc__prefs .shopify-pc__prefs__dialog h3{font-family:"Cormorant Garamond",Garamond,serif!important;font-weight:500!important}
+html body #shopify-pc__prefs .shopify-pc__prefs__dialog button{border-radius:0!important;font-family:"Cormorant SC",Garamond,serif!important;font-weight:600!important;letter-spacing:.1em!important;text-transform:lowercase!important}
+html body #shopify-pc__prefs .shopify-pc__prefs__overlay{background:rgba(20,18,15,.35)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
