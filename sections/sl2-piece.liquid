@@ -20,6 +20,9 @@
       {%- if _im == blank and _fb == blank -%}{%- assign _im = section.settings.image -%}{%- assign _fb = section.settings.image_fb -%}{%- endif -%}
       {%- render 'sl-img', image: _im, fb: _fb, alt: block.settings.bg_alt, class: _c, style: 'object-position:var(--pos)' -%}
     {%- endfor -%}
+  {%- elsif section.settings.video != blank or section.settings.video_fb != blank -%}
+    {%- comment -%} Video instead of the photo: muted loop, loaded only when it scrolls into view. {%- endcomment -%}
+    {%- render 'sl-video', video: section.settings.video, fb: section.settings.video_fb, poster_fb: section.settings.poster_fb, label: section.settings.alt, class: 'sl2-bg on' -%}
   {%- else -%}
     {%- render 'sl-img', image: section.settings.image, fb: section.settings.image_fb, alt: section.settings.alt, class: 'sl2-bg on', style: 'object-position:var(--pos)' -%}
   {%- endif -%}
@@ -56,6 +59,9 @@
     { "type": "text", "id": "title", "label": "Titre", "default": "Le Grand carré" },
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "text", "id": "image_fb", "label": "Photo par défaut (fichier du thème)" },
+    { "type": "video", "id": "video", "label": "Vidéo (remplace la photo)", "info": "Muette, en boucle. Ignorée si un produit a une photo de fond au survol." },
+    { "type": "text", "id": "video_fb", "label": "Vidéo par défaut (fichier du thème)" },
+    { "type": "text", "id": "poster_fb", "label": "Image d’attente de la vidéo (fichier du thème)" },
     { "type": "text", "id": "alt", "label": "Texte alternatif" },
     { "type": "text", "id": "pos", "label": "Cadrage (object-position)", "default": "50% 50%", "info": "Exemple : 50% 30% pour remonter le cadrage." },
     { "type": "product", "id": "link_product", "label": "La photo mène à", "info": "Vide : le premier produit de la section." }

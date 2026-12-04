@@ -32,8 +32,8 @@
 /* Touch: pressing a full-width photo lights up its glass button (same look as hover) */
 (function(){
   document.querySelectorAll('.sl2-piece-a').forEach(function(a){
-    var sec=a.closest('.sl2-piece');var t;
-    function chip(){return sec.querySelector('.sl2-chip.on')||sec.querySelector('.sl2-chip')}
+    var sec=a.closest('.sl2-piece, .sl2-hero');var t;
+    function chip(){return sec.querySelector('.sl2-chip.on')||sec.querySelector('.sl2-chip:not(.sl2-chip--btn)')||sec.querySelector('.sl2-chip')}
     function on(){clearTimeout(t);var c=chip();if(c)c.classList.add('is-touch')}
     function off(){clearTimeout(t);sec.querySelectorAll('.sl2-chip.is-touch').forEach(function(c){c.style.transition='none';c.classList.remove('is-touch');void c.offsetWidth;requestAnimationFrame(function(){c.style.transition=''})})}
     a.addEventListener('touchstart',on,{passive:true});

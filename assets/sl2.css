@@ -105,6 +105,7 @@
 /* ---------- full-width piece ---------- */
 .sl2-piece{position:relative;height:100vh;height:100svh;min-height:680px;max-height:1000px;margin-bottom:24px;color:#fff;overflow:hidden}
 .sl2-piece .sl2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.sl2-piece video.sl2-bg{object-position:var(--pos);background:#2A1A14}
 .sl2-swap .sl2-bg{opacity:0;transition:opacity 1s ease}.sl2-swap .sl2-bg.on{opacity:1}
 .sl2-piece::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,15,.45),rgba(20,18,15,0) 45%);pointer-events:none}
 .sl2-cap{position:absolute;z-index:1;left:var(--sl2-gut);right:var(--sl2-gut);bottom:40px}
@@ -279,3 +280,16 @@
 .sl2-piece-a{position:absolute;inset:0;z-index:1}
 .sl2-piece .sl2-cap{z-index:2;pointer-events:none}
 .sl2-piece .sl2-cap .sl2-chip,.sl2-piece .sl2-cap a{pointer-events:auto}
+
+/* Hero with a product: photo links to it; button left, product glass button right; on mobile one glass button + text link */
+.sl2-hero .sl2-piece-a{z-index:1}
+.sl2-hero .sl2-hero-tx{z-index:2;pointer-events:none}
+.sl2-hero .sl2-hero-tx a{pointer-events:auto}
+.sl2-hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px}
+.sl2-hero-row.has-product{justify-content:space-between}
+.sl2-hero-tl{display:none;color:#fff!important;text-decoration:none;font-family:var(--sl2-caps,"Cormorant SC",serif);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:lowercase;border-bottom:1px solid rgba(255,255,255,.8);padding-bottom:4px}
+@media (max-width:699px){
+  .sl2-hero-row.has-product{flex-direction:column;align-items:flex-start;gap:14px}
+  .sl2-hero-row.has-product .sl2-chip--btn{display:none}
+  .sl2-hero-row.has-product .sl2-hero-tl{display:inline-block;order:2}
+}

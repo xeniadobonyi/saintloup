@@ -6,7 +6,12 @@
     "hero": {
       "type": "sl2-hero",
       "settings": {
-        "button_link": "/collections/all"
+        "button_link": "/collections/all",
+        "image_fb": "sl2-n06.jpg",
+        "alt": "Moucadou 90 La route de la soie, ouvert sur les épaules",
+        "pos": "52% 36%",
+        "product": "grand-moucadou-90-carre-de-soie-90-cm",
+        "thumb_fb": "sl2-p-gc-th.jpg"
       }
     },
     "row": {
@@ -116,9 +121,11 @@
       "type": "sl2-piece",
       "settings": {
         "title": "Moucadou 90 La route de la soie",
-        "image_fb": "sl2-n06.jpg",
-        "alt": "Grand carré ouvert sur les épaules",
-        "pos": "50% 40%"
+        "image_fb": "sl2-gc-statue.jpg",
+        "video_fb": "sl2-gc-making-of.mp4",
+        "poster_fb": "sl2-gc-making-of-poster.jpg",
+        "alt": "L’artiste dessine aux crayons de couleur le motif du Moucadou 90 La route de la soie",
+        "pos": "50% 50%"
       },
       "blocks": {
         "c0": {
