@@ -122,8 +122,10 @@
       "settings": {
         "title": "Moucadou 90 La route de la soie",
         "image_fb": "sl2-gc-statue.jpg",
-        "alt": "Moucadou 90 noué sur une statue du jardin des Tuileries",
-        "pos": "50% 28%"
+        "video_fb": "sl2-gc-making-of.mp4",
+        "poster_fb": "sl2-gc-making-of-poster.jpg",
+        "alt": "L’artiste dessine aux crayons de couleur le motif du Moucadou 90 La route de la soie",
+        "pos": "50% 50%"
       },
       "blocks": {
         "c0": {
