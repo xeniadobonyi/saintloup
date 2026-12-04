@@ -293,3 +293,6 @@
   .sl2-hero-row.has-product .sl2-chip--btn{display:none}
   .sl2-hero-row.has-product .sl2-hero-tl{display:inline-block;order:2}
 }
+
+/* Mobile: the glass buttons row must stay swipeable above the photo link */
+.sl2-piece .sl2-cap .sl2-chips{pointer-events:auto;touch-action:pan-x pan-y}
