@@ -493,3 +493,9 @@ html body :is(.sl,.sl *,[class*="sl2-"],[class*="sl2-"] *,#shopify-pc__banner,#s
 .sl-express .shopify-payment-button__button--unbranded{background:none!important;color:var(--sl2-ink)!important;border:1px solid var(--sl2-ink)!important;border-radius:0!important;font-family:var(--sl2-body)!important;font-size:var(--fs-2)!important;letter-spacing:0!important;text-transform:none!important;min-height:48px}
 .sl-express .shopify-payment-button__button--unbranded:hover{background:var(--sl2-stone)!important}
 .sl2-pdp-form .sl-ship-note{color:#4A453E}
+/* hero headline: the one display size (two steps up the 1.25 scale), used only here */
+:root{--fs-display:57.98px}
+@media (max-width:699px){:root{--fs-display:41.5px}}
+.sl2-hero h1{font-size:var(--fs-display)!important;line-height:1.05}
+/* "Les pièces" labels a row of products: one step below the chapter titles */
+.sl2-row-h h2{font-size:var(--fs-3)!important}
