@@ -445,3 +445,6 @@ html body #shopify-pc__banner .shopify-pc__banner__btns button,html body #shopif
 @media (max-width:699px){:root{--sl-t-display:var(--fs-5);--sl-t-h1:var(--fs-5);--sl-t-h2:var(--fs-4);--sl-t-h3:var(--fs-3);--sl-t-lead:var(--fs-3);--sl-t-body:var(--fs-2);--sl-t-small:var(--fs-1);--sl-t-caps:var(--fs-1)}}
 .sl2-pdp-desc{margin-bottom:40px}
 @media (min-width:1024px) and (max-height:800px){.sl2-pdp-desc{margin-bottom:32px}}
+/* header: no shadows on the bar, the links or the icons */
+html .sl-hdr,html.sl-solid .sl-hdr{box-shadow:none!important}
+.sl-hdr svg,.sl-hdr a,.sl-hdr button,.sl-hdr .sl-logo{filter:none!important;text-shadow:none!important}
