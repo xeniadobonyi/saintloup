@@ -14,14 +14,14 @@ body {
 }
 :where(.sl) {
   font-family: var(--sl-serif);
-  font-size: 18px;
+  font-size: var(--fs-2);
   line-height: 1.6;
   color: var(--sl-ink);
   -webkit-text-size-adjust: 100%;
 }
 @media (max-width: 699px) {
   :where(.sl) {
-    font-size: 17px;
+    font-size: var(--fs-2);
   }
 }
 :where(.sl) *,
@@ -125,7 +125,7 @@ html.sl-solid body::before {
   padding-right: var(--sl-gut-r);
 }
 .sl-caps {
-  font-size: 12px;
+  font-size: var(--fs-1);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   text-decoration: none;
@@ -158,7 +158,7 @@ a:hover > .sl-caps {
   padding-left: calc(var(--sl-gut-l) - 10px);
   padding-right: calc(var(--sl-gut-r) - 10px);
   color: #fff;
-  font-size: 13px;
+  font-size: var(--fs-1);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   background: 0 0;
@@ -210,7 +210,7 @@ html.sl-solid .sl-hdr svg {
 }
 .sl-logo {
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: var(--fs-2);
   letter-spacing: normal;
   text-transform: none;
   text-decoration: none;
@@ -285,13 +285,13 @@ html.sl-solid .sl-logo {
   margin-top: 48px;
 }
 .sl-drawer nav a {
-  font-size: 34px;
+  font-size: var(--fs-5);
   line-height: 1.3;
   padding: 6px 0;
 }
 .sl-drawer-foot {
   margin-top: auto;
-  font-size: 14px;
+  font-size: var(--fs-1);
   color: var(--sl-soft);
 }
 .sl-hero {
@@ -325,7 +325,7 @@ html.sl-solid .sl-logo {
   justify-content: center;
   color: #fff;
   font-weight: 700;
-  font-size: clamp(56px, 9.5vw, 148px);
+  font-size: var(--fs-5);
   line-height: 0.9;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -352,7 +352,7 @@ html.sl-solid .sl-logo {
   border: 1px solid rgba(255, 255, 255, 0.5);
   -webkit-backdrop-filter: saturate(160%) blur(18px);
   backdrop-filter: saturate(160%) blur(18px);
-  font-size: 15px;
+  font-size: var(--fs-1);
   letter-spacing: 0.04em;
   transition: background-color 0.4s ease;
 }
@@ -395,7 +395,7 @@ html.sl-solid .sl-logo {
   display: none;
 }
 .sl-intro h1 {
-  font-size: 60px;
+  font-size: var(--fs-5);
   line-height: 1.05;
   max-width: 640px;
 }
@@ -405,12 +405,12 @@ html.sl-solid .sl-logo {
 }
 .sl-intro .sl-lede {
   margin: 0;
-  font-size: 20px;
+  font-size: var(--fs-2);
   color: var(--sl-text);
 }
 .sl-intro .sl-note {
   margin: 40px 0 12px;
-  font-size: 15px;
+  font-size: var(--fs-1);
   color: var(--sl-soft);
 }
 .sl-intro .sl-field,
@@ -419,7 +419,7 @@ html.sl-solid .sl-logo {
 }
 @media (max-width: 1023px) {
   .sl-intro h1 {
-    font-size: 48px;
+    font-size: var(--fs-5);
   }
 }
 @media (max-width: 699px) {
@@ -428,10 +428,10 @@ html.sl-solid .sl-logo {
     gap: 28px;
   }
   .sl-intro h1 {
-    font-size: 34px;
+    font-size: var(--fs-5);
   }
   .sl-intro .sl-lede {
-    font-size: 17px;
+    font-size: var(--fs-2);
   }
   .sl-intro .sl-note {
     margin-top: 32px;
@@ -464,7 +464,7 @@ html.sl-solid .sl-logo {
   outline: 0;
   background: 0 0;
   font: inherit;
-  font-size: 16px;
+  font-size: var(--fs-1);
   color: var(--sl-ink);
   padding: 0 0 0 16px;
 }
@@ -485,7 +485,7 @@ html.sl-solid .sl-logo {
 }
 .sl-thanks {
   margin: 12px 0 0;
-  font-size: 15px;
+  font-size: var(--fs-1);
   font-style: italic;
 }
 .sl-products {
@@ -517,15 +517,15 @@ html.sl-solid .sl-logo {
 }
 .sl-claim p,
 .sl-product .sl-name {
-  font-size: 24px;
+  font-size: var(--fs-3);
   line-height: 1.2;
 }
 .sl-product .sl-price {
-  font-size: 17px;
+  font-size: var(--fs-2);
 }
 .sl-product .sl-ed {
   margin-top: 4px;
-  font-size: 14px;
+  font-size: var(--fs-1);
   letter-spacing: 0.06em;
   color: var(--sl-text);
 }
@@ -534,7 +534,7 @@ html.sl-solid .sl-logo {
     gap: 64px 20px;
   }
   .sl-product .sl-name {
-    font-size: 21px;
+    font-size: var(--fs-2);
   }
 }
 @media (max-width: 699px) {
@@ -547,7 +547,7 @@ html.sl-solid .sl-logo {
     gap: 18px;
   }
   .sl-product .sl-name {
-    font-size: 22px;
+    font-size: var(--fs-3);
   }
 }
 .sl-claim {
@@ -560,7 +560,7 @@ html.sl-solid .sl-logo {
 }
 .sl-claim p {
   margin: 0;
-  font-size: 34px;
+  font-size: var(--fs-5);
 }
 @media (max-width: 699px) {
   .sl-claim {
@@ -571,7 +571,7 @@ html.sl-solid .sl-logo {
     margin-bottom: 20px;
   }
   .sl-claim p {
-    font-size: 26px;
+    font-size: var(--fs-3);
   }
 }
 .sl-story {
@@ -593,7 +593,7 @@ html.sl-solid .sl-logo {
   margin-bottom: 48px;
 }
 .sl-story h2 {
-  font-size: 40px;
+  font-size: var(--fs-5);
   line-height: 1.15;
   margin-bottom: 40px;
 }
@@ -621,7 +621,7 @@ html.sl-solid .sl-logo {
     max-width: 600px;
   }
   .sl-story h2 {
-    font-size: 32px;
+    font-size: var(--fs-4);
     margin-bottom: 28px;
   }
   .sl-story.sl-tight {
@@ -636,7 +636,7 @@ html.sl-solid .sl-logo {
     padding-bottom: 88px;
   }
   .sl-story h2 {
-    font-size: 30px;
+    font-size: var(--fs-4);
   }
   .sl-story .sl-copy p:last-of-type {
     margin-bottom: 36px;
@@ -646,7 +646,7 @@ html.sl-solid .sl-logo {
   margin-top: 56px;
 }
 .sl-process h2 {
-  font-size: 40px;
+  font-size: var(--fs-5);
   line-height: 1.15;
   margin-bottom: 56px;
 }
@@ -668,15 +668,15 @@ html.sl-solid .sl-logo {
   gap: 14px;
 }
 .sl-steps .sl-n {
-  font-size: 15px;
+  font-size: var(--fs-1);
   color: var(--sl-soft);
 }
 .sl-steps .sl-h {
-  font-size: 22px;
+  font-size: var(--fs-3);
 }
 .sl-steps p {
   margin: 10px 0 0;
-  font-size: 16px;
+  font-size: var(--fs-1);
   line-height: 1.55;
   color: var(--sl-text);
 }
@@ -700,21 +700,21 @@ html.sl-solid .sl-logo {
     margin-top: 40px;
   }
   .sl-process h2 {
-    font-size: 30px;
+    font-size: var(--fs-4);
     margin-bottom: 36px;
   }
   .sl-steps figcaption {
     margin-top: 18px;
   }
   .sl-steps .sl-h {
-    font-size: 20px;
+    font-size: var(--fs-2);
   }
   .sl-steps p {
-    font-size: 16px;
+    font-size: var(--fs-1);
   }
 }
 .sl-wear h2 {
-  font-size: 64px;
+  font-size: var(--fs-5);
   line-height: 1;
   margin-bottom: 48px;
 }
@@ -751,7 +751,7 @@ html.sl-solid .sl-logo {
 }
 .sl-look figcaption {
   margin-top: 16px;
-  font-size: 16px;
+  font-size: var(--fs-1);
   font-style: italic;
   color: var(--sl-text);
 }
@@ -769,7 +769,7 @@ html.sl-solid .sl-logo {
   background: rgba(252, 250, 245, 0.62);
   -webkit-backdrop-filter: saturate(160%) blur(18px);
   backdrop-filter: saturate(160%) blur(18px);
-  font-size: 15px;
+  font-size: var(--fs-1);
   letter-spacing: 0.04em;
   transition: background-color 0.4s ease;
 }
@@ -784,7 +784,7 @@ html.sl-solid .sl-logo {
 }
 @media (max-width: 1023px) {
   .sl-wear h2 {
-    font-size: 52px;
+    font-size: var(--fs-5);
   }
 }
 @media (max-width: 699px) {
@@ -792,7 +792,7 @@ html.sl-solid .sl-logo {
     padding-bottom: 120px;
   }
   .sl-wear h2 {
-    font-size: 40px;
+    font-size: var(--fs-5);
     margin-bottom: 32px;
   }
   .sl-look.sl-wide img {
@@ -813,7 +813,7 @@ html.sl-solid .sl-logo {
     bottom: 16px;
     min-height: 44px;
     padding: 0 16px;
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
 }
 .sl-foot,
@@ -846,7 +846,7 @@ html.sl-solid .sl-logo {
 .sl-foot .sl-line {
   margin: 0 0 160px;
   text-align: center;
-  font-size: 46px;
+  font-size: var(--fs-5);
   font-style: italic;
   line-height: 1.15;
 }
@@ -861,7 +861,7 @@ html.sl-solid .sl-logo {
 }
 .sl-foot nav {
   gap: 2px;
-  font-size: 15px;
+  font-size: var(--fs-1);
 }
 .sl-foot nav a {
   color: #fff;
@@ -876,7 +876,7 @@ html.sl-solid .sl-logo {
 }
 .sl-foot .sl-nl p {
   margin: 0 0 10px;
-  font-size: 15px;
+  font-size: var(--fs-1);
 }
 .sl-foot .sl-field {
   max-width: none;
@@ -886,7 +886,7 @@ html.sl-solid .sl-logo {
 }
 .sl-foot .sl-copy {
   margin: 64px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-1);
   color: rgba(255, 255, 255, 0.85);
 }
 @media (max-width: 699px) {
@@ -897,7 +897,7 @@ html.sl-solid .sl-logo {
     padding-top: 120px;
   }
   .sl-foot .sl-line {
-    font-size: 30px;
+    font-size: var(--fs-4);
     line-height: 1.2;
     margin-bottom: 96px;
   }
@@ -993,7 +993,7 @@ html.sl-solid .sl-logo {
 .sl-stage .sl-count {
   min-width: 56px;
   text-align: center;
-  font-size: 14px;
+  font-size: var(--fs-1);
   padding: 11px 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -1015,21 +1015,21 @@ html.sl-solid .sl-logo {
   min-width: 0;
 }
 .sl-buy h1 {
-  font-size: 48px;
+  font-size: var(--fs-5);
   line-height: 1.05;
 }
 .sl-buy .sl-price {
   margin: 14px 0 0;
-  font-size: 20px;
+  font-size: var(--fs-2);
 }
 .sl-buy .sl-first {
   margin: 36px 0 0;
-  font-size: 21px;
+  font-size: var(--fs-2);
   line-height: 1.4;
 }
 .sl-buy .sl-body {
   margin: 16px 0 0;
-  font-size: 17px;
+  font-size: var(--fs-2);
   color: var(--sl-text);
 }
 .sl-cta {
@@ -1050,7 +1050,7 @@ html.sl-solid .sl-logo {
 .sl-facts {
   margin: 32px 0 0;
   border-top: 1px solid #d9d4c9;
-  font-size: 16px;
+  font-size: var(--fs-1);
 }
 .sl-facts div {
   display: flex;
@@ -1075,7 +1075,7 @@ html.sl-solid .sl-logo {
 .sl-origine h2,
 .sl-related h2 {
   text-align: center;
-  font-size: 40px;
+  font-size: var(--fs-5);
   line-height: 1.15;
   margin-bottom: 72px;
 }
@@ -1105,12 +1105,12 @@ html.sl-solid .sl-logo {
   background: var(--sl-ink);
 }
 .sl-chain .sl-k {
-  font-size: 22px;
+  font-size: var(--fs-3);
   line-height: 1.2;
 }
 .sl-chain .sl-v {
   margin-top: 8px;
-  font-size: 15px;
+  font-size: var(--fs-1);
   line-height: 1.4;
   color: var(--sl-text);
 }
@@ -1134,7 +1134,7 @@ html.sl-solid .sl-logo {
   min-width: 0;
 }
 .sl-legend h2 {
-  font-size: 40px;
+  font-size: var(--fs-5);
   line-height: 1.15;
   margin-bottom: 36px;
 }
@@ -1229,14 +1229,14 @@ html.sl-solid .sl-logo {
     width: 52px;
   }
   .sl-buy h1 {
-    font-size: 36px;
+    font-size: var(--fs-5);
   }
   .sl-buy .sl-first {
-    font-size: 19px;
+    font-size: var(--fs-2);
     margin-top: 28px;
   }
   .sl-buy .sl-body {
-    font-size: 16px;
+    font-size: var(--fs-1);
   }
   .sl-cta {
     margin-top: 28px;
@@ -1248,7 +1248,7 @@ html.sl-solid .sl-logo {
   .sl-legend h2,
   .sl-origine h2,
   .sl-related h2 {
-    font-size: 30px;
+    font-size: var(--fs-4);
     margin-bottom: 40px;
   }
   .sl-chain {
@@ -1260,10 +1260,10 @@ html.sl-solid .sl-logo {
     border-top: 1px solid #d9d4c9;
   }
   .sl-chain .sl-k {
-    font-size: 19px;
+    font-size: var(--fs-2);
   }
   .sl-chain .sl-v {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .sl-legend {
     padding-block: 96px 0;
@@ -1282,10 +1282,10 @@ html.sl-solid .sl-logo {
     gap: 14px;
   }
   .sl-related .sl-product .sl-name {
-    font-size: 18px;
+    font-size: var(--fs-2);
   }
   .sl-related .sl-product .sl-price {
-    font-size: 15px;
+    font-size: var(--fs-1);
   }
 }
 .sl-nav a[aria-current="page"] {
@@ -1298,7 +1298,7 @@ html.sl-solid .sl-logo {
 }
 .sl-eyebrow {
   margin: 0 0 20px;
-  font-size: 13px;
+  font-size: var(--fs-1);
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
@@ -1318,13 +1318,13 @@ html.sl-solid .sl-logo {
   padding-block: 120px 0;
 }
 .sl-sf-intro h1 {
-  font-size: 60px;
+  font-size: var(--fs-5);
   line-height: 1.05;
 }
 .sl-sf-intro p {
   margin: 36px 0 0;
   max-width: 520px;
-  font-size: 20px;
+  font-size: var(--fs-2);
 }
 .sl-sf-intro video {
   max-width: 440px;
@@ -1369,11 +1369,11 @@ html.sl-solid .sl-logo {
   gap: 20px;
 }
 .sl-sf-steps .sl-num {
-  font-size: 72px;
+  font-size: var(--fs-5);
   line-height: 1;
 }
 .sl-sf-steps h2 {
-  font-size: 34px;
+  font-size: var(--fs-5);
   line-height: 1.15;
 }
 .sl-sf-steps p {
@@ -1383,7 +1383,7 @@ html.sl-solid .sl-logo {
 .sl-sf-steps .sl-loc {
   padding-top: 14px;
   border-top: 1px solid #d9d4c9;
-  font-size: 13px;
+  font-size: var(--fs-1);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--sl-ink);
@@ -1394,7 +1394,7 @@ html.sl-solid .sl-logo {
     padding-block: 80px 0;
   }
   .sl-sf-intro h1 {
-    font-size: 46px;
+    font-size: var(--fs-5);
   }
   .sl-sf-steps {
     gap: 96px;
@@ -1404,10 +1404,10 @@ html.sl-solid .sl-logo {
     gap: 48px;
   }
   .sl-sf-steps .sl-num {
-    font-size: 56px;
+    font-size: var(--fs-5);
   }
   .sl-sf-steps h2 {
-    font-size: 28px;
+    font-size: var(--fs-4);
   }
 }
 @media (max-width: 699px) {
@@ -1417,10 +1417,10 @@ html.sl-solid .sl-logo {
     padding-block: 56px 0;
   }
   .sl-sf-intro h1 {
-    font-size: 36px;
+    font-size: var(--fs-5);
   }
   .sl-sf-intro p {
-    font-size: 17px;
+    font-size: var(--fs-2);
     margin-top: 24px;
   }
   .sl-sf-intro video {
@@ -1441,13 +1441,13 @@ html.sl-solid .sl-logo {
     justify-content: flex-start;
   }
   .sl-sf-steps .sl-num {
-    font-size: 44px;
+    font-size: var(--fs-5);
   }
   .sl-sf-steps .sl-hd {
     gap: 14px;
   }
   .sl-sf-steps h2 {
-    font-size: 24px;
+    font-size: var(--fs-3);
   }
   .sl-sf-steps p {
     margin-top: 18px;
@@ -1480,7 +1480,7 @@ html.sl-solid .sl-logo {
   transform: translateY(-50%);
   text-align: center;
   color: #fff;
-  font-size: 96px;
+  font-size: var(--fs-5);
   line-height: 1;
   text-shadow: 0 2px 40px rgba(20, 30, 50, 0.25);
   padding-inline: 16px;
@@ -1493,12 +1493,12 @@ html.sl-solid .sl-logo {
 }
 .sl-hi-intro .sl-big {
   margin: 0;
-  font-size: 30px;
+  font-size: var(--fs-4);
   line-height: 1.35;
 }
 .sl-hi-intro p {
   margin: 24px 0 0;
-  font-size: 20px;
+  font-size: var(--fs-2);
   color: var(--sl-text);
 }
 .sl-chapters {
@@ -1513,7 +1513,7 @@ html.sl-solid .sl-logo {
   padding-block: 48px 160px;
 }
 .sl-chapter .sl-yr {
-  font-size: 140px;
+  font-size: var(--fs-5);
   line-height: 0.9;
 }
 .sl-chapter .sl-body {
@@ -1523,7 +1523,7 @@ html.sl-solid .sl-logo {
   max-width: 640px;
 }
 .sl-chapter h2 {
-  font-size: 40px;
+  font-size: var(--fs-5);
   line-height: 1.15;
   margin-bottom: 32px;
 }
@@ -1543,7 +1543,7 @@ html.sl-solid .sl-logo {
 }
 .sl-hi-close p {
   margin: 0;
-  font-size: 64px;
+  font-size: var(--fs-5);
   font-style: italic;
   line-height: 1.1;
 }
@@ -1561,7 +1561,7 @@ html.sl-solid .sl-logo {
   padding-top: 24px;
   padding-right: 64px;
   border-top: 1px solid var(--sl-ink);
-  font-size: 32px;
+  font-size: var(--fs-4);
 }
 .sl-hi-more .sl-c {
   padding-top: 24px;
@@ -1582,7 +1582,7 @@ html.sl-solid .sl-logo {
 }
 .sl-hi-more .sl-c .sl-note {
   margin: 48px 0 12px;
-  font-size: 18px;
+  font-size: var(--fs-2);
   color: var(--sl-text);
 }
 .sl-hi-more .sl-field {
@@ -1595,24 +1595,24 @@ html.sl-solid .sl-logo {
 }
 .sl-logos p {
   margin: 16px 0 0;
-  font-size: 15px;
+  font-size: var(--fs-1);
 }
 @media (max-width: 1023px) {
   .sl-hi-hero {
     height: 620px;
   }
   .sl-hi-hero h1 {
-    font-size: 72px;
+    font-size: var(--fs-5);
   }
   .sl-chapter {
     gap: 40px;
     padding-block: 40px 120px;
   }
   .sl-chapter .sl-yr {
-    font-size: 96px;
+    font-size: var(--fs-5);
   }
   .sl-hi-close p {
-    font-size: 52px;
+    font-size: var(--fs-5);
   }
 }
 @media (max-width: 699px) {
@@ -1621,17 +1621,17 @@ html.sl-solid .sl-logo {
     min-height: 440px;
   }
   .sl-hi-hero h1 {
-    font-size: 48px;
+    font-size: var(--fs-5);
   }
   .sl-hi-intro {
     padding-block: 88px 96px;
     text-align: left;
   }
   .sl-hi-intro .sl-big {
-    font-size: 24px;
+    font-size: var(--fs-3);
   }
   .sl-hi-intro p {
-    font-size: 17px;
+    font-size: var(--fs-2);
   }
   .sl-chapter {
     grid-template-columns: 1fr;
@@ -1639,10 +1639,10 @@ html.sl-solid .sl-logo {
     padding-block: 28px 88px;
   }
   .sl-chapter .sl-yr {
-    font-size: 64px;
+    font-size: var(--fs-5);
   }
   .sl-chapter h2 {
-    font-size: 28px;
+    font-size: var(--fs-4);
     margin-bottom: 20px;
   }
   .sl-chapter img {
@@ -1652,7 +1652,7 @@ html.sl-solid .sl-logo {
     padding-block: 16px 120px;
   }
   .sl-hi-close p {
-    font-size: 36px;
+    font-size: var(--fs-5);
   }
   .sl-hi-more {
     grid-template-columns: 1fr;
@@ -1701,7 +1701,7 @@ html.sl-solid .sl-logo {
   min-width: 0;
 }
 .sl-in-orig h2 {
-  font-size: 52px;
+  font-size: var(--fs-5);
   line-height: 1.05;
   font-style: italic;
   margin-bottom: 32px;
@@ -1730,19 +1730,19 @@ html.sl-solid .sl-logo {
 }
 .sl-in-looks h2 {
   margin: 28px 0 16px;
-  font-size: 30px;
+  font-size: var(--fs-4);
   line-height: 1.15;
 }
 .sl-in-looks p {
   margin: 0 0 12px;
-  font-size: 17px;
+  font-size: var(--fs-2);
 }
 @media (max-width: 1023px) {
   .sl-in-orig {
     gap: 56px;
   }
   .sl-in-orig h2 {
-    font-size: 42px;
+    font-size: var(--fs-5);
   }
   .sl-in-looks {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1758,7 +1758,7 @@ html.sl-solid .sl-logo {
     padding-block: 72px 0;
   }
   .sl-in-orig h2 {
-    font-size: 36px;
+    font-size: var(--fs-5);
     margin-bottom: 20px;
   }
   .sl-in-looks {
@@ -1766,7 +1766,7 @@ html.sl-solid .sl-logo {
     padding-block: 88px 120px;
   }
   .sl-in-looks h2 {
-    font-size: 26px;
+    font-size: var(--fs-3);
     margin: 20px 0 12px;
   }
 }
@@ -1777,13 +1777,13 @@ html.sl-solid .sl-logo {
   padding-block: 140px 0;
 }
 .sl-page-intro h1 {
-  font-size: 72px;
+  font-size: var(--fs-5);
   line-height: 1.05;
 }
 .sl-page-intro .sl-lede {
   margin: 32px auto 0;
   max-width: 600px;
-  font-size: 20px;
+  font-size: var(--fs-2);
   color: var(--sl-text);
 }
 .sl-press {
@@ -1814,7 +1814,7 @@ html.sl-solid .sl-logo {
   padding-top: 36px;
 }
 .sl-col-year h2 {
-  font-size: 96px;
+  font-size: var(--fs-5);
   line-height: 0.9;
   position: sticky;
   top: calc(var(--sl-hh) + 32px);
@@ -1856,11 +1856,11 @@ html.sl-solid .sl-logo {
   min-width: 0;
 }
 .sl-col-year .sl-ct {
-  font-size: 22px;
+  font-size: var(--fs-3);
   line-height: 1.35;
 }
 .sl-col-year .sl-cd {
-  font-size: 12px;
+  font-size: var(--fs-1);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--sl-soft);
@@ -1882,7 +1882,7 @@ html.sl-solid .sl-logo {
     gap: 24px;
   }
   .sl-col-year h2 {
-    font-size: 64px;
+    font-size: var(--fs-5);
     position: static;
   }
   .sl-col-year a {
@@ -1908,7 +1908,7 @@ html.sl-solid .sl-logo {
     max-width: 88px;
   }
   .sl-col-year .sl-ct {
-    font-size: 18px;
+    font-size: var(--fs-2);
   }
   .sl-col-year .sl-ca {
     display: none;
@@ -1989,7 +1989,7 @@ html.sl-solid .sl-logo {
 }
 .sl-bo-cards .sl-t {
   margin-top: 22px;
-  font-size: 24px;
+  font-size: var(--fs-3);
   line-height: 1.25;
   align-self: start;
   background: linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat;
@@ -1997,7 +1997,7 @@ html.sl-solid .sl-logo {
 }
 .sl-bo-cards .sl-s {
   margin-top: 6px;
-  font-size: 15px;
+  font-size: var(--fs-1);
   color: var(--sl-soft);
 }
 .sl-bo-cards a:hover .sl-t {
@@ -2015,7 +2015,7 @@ html.sl-solid .sl-logo {
     gap: 24px;
   }
   .sl-bo-cards .sl-t {
-    font-size: 20px;
+    font-size: var(--fs-2);
   }
 }
 @media (max-width: 699px) {
@@ -2106,7 +2106,7 @@ html.sl-solid .sl-logo {
 }
 .sl-shop-nl .sl-note {
   margin: 0 0 12px;
-  font-size: 15px;
+  font-size: var(--fs-1);
   color: var(--sl-soft);
 }
 @media (max-width: 1023px) {
@@ -2114,7 +2114,7 @@ html.sl-solid .sl-logo {
     padding-block: 96px 0;
   }
   .sl-page-intro h1 {
-    font-size: 56px;
+    font-size: var(--fs-5);
   }
 }
 @media (max-width: 699px) {
@@ -2123,10 +2123,10 @@ html.sl-solid .sl-logo {
     text-align: left;
   }
   .sl-page-intro h1 {
-    font-size: 40px;
+    font-size: var(--fs-5);
   }
   .sl-page-intro .sl-lede {
-    font-size: 17px;
+    font-size: var(--fs-2);
     margin-top: 20px;
   }
   .sl-shop {
@@ -2179,7 +2179,7 @@ html.sl-solid .sl-cart .sl-count span {
 }
 .sl-buy .sl-desc p {
   margin: 16px 0 0;
-  font-size: 17px;
+  font-size: var(--fs-2);
   color: var(--sl-text);
 }
 .sl-buy .sl-cta[disabled] {
@@ -2206,13 +2206,13 @@ html.sl-solid .sl-cart .sl-count span {
   color: var(--sl-ink);
   border: 1px solid var(--sl-ink);
   font-family: var(--sl-serif);
-  font-size: 13px;
+  font-size: var(--fs-1);
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 .sl-express .shopify-payment-button__more-options {
   margin-top: 10px;
-  font-size: 13px;
+  font-size: var(--fs-1);
   color: var(--sl-soft);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -2230,7 +2230,7 @@ html.sl-solid .sl-cart .sl-count span {
   border-radius: 2px;
   background: #fff;
   font: inherit;
-  font-size: 16px;
+  font-size: var(--fs-1);
   color: var(--sl-ink);
 }
 .sl-products:not(.sl-shop) {
@@ -2291,7 +2291,7 @@ aaa .sl-pdp-top {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  font-size: 19px;
+  font-size: var(--fs-2);
   letter-spacing: 0.01em;
   text-transform: none;
 }
@@ -2308,7 +2308,7 @@ aaa .sl-pdp-top {
 }
 @media (max-width: 699px) {
   .sl-cta {
-    font-size: 18px;
+    font-size: var(--fs-2);
   }
 }
 #shopify-pc__banner .shopify-pc__banner__dialog,
@@ -2321,7 +2321,7 @@ aaa .sl-pdp-top {
   box-shadow: 0 18px 48px -20px rgba(3, 3, 2, 0.32) !important;
   color: #030302 !important;
   font-family: var(--sl-serif) !important;
-  font-size: 16px !important;
+  font-size: var(--fs-1) !important;
   line-height: 1.55 !important;
 }
 #shopify-pc__banner .shopify-pc__banner__dialog {
@@ -2331,7 +2331,7 @@ aaa .sl-pdp-top {
 #shopify-pc__prefs .shopify-pc__prefs__dialog h2 {
   font-family: var(--sl-serif) !important;
   font-weight: 400 !important;
-  font-size: 13px !important;
+  font-size: var(--fs-1) !important;
   letter-spacing: 0.22em !important;
   text-transform: uppercase !important;
   color: #030302 !important;
@@ -2351,7 +2351,7 @@ aaa .sl-pdp-top {
 #shopify-pc__banner .shopify-pc__banner__dialog button,
 #shopify-pc__prefs .shopify-pc__prefs__dialog button {
   font-family: var(--sl-serif) !important;
-  font-size: 16px !important;
+  font-size: var(--fs-1) !important;
   letter-spacing: 0.01em !important;
   min-height: 46px !important;
   padding: 10px 26px !important;
@@ -2568,11 +2568,11 @@ html.sl-solid .sl-hdr {
     transform: translateY(-50%);
   }
   .sl-chain .sl-k {
-    font-size: 19px;
+    font-size: var(--fs-2);
   }
   .sl-chain .sl-v {
     margin: 0;
-    font-size: 15px;
+    font-size: var(--fs-1);
     text-align: right;
   }
 }

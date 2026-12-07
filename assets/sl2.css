@@ -4,15 +4,16 @@
  * Type: two faces only. Cormorant Garamond for titles, names, prices and the menu; EB Garamond for reading, labels and buttons.
  * Ground: ivory #FCFAF5 · stone #F1F0EC · ink #14120F. Glass on photos, ink on ivory.
  * One spacing step between sections: --sl2-sec (128px desktop, 80px mobile).
- * Type scale (ratio 1.25 on a 17px body), five sizes only: --fs-1 13.6 labels and captions, --fs-2 17 body,
- * --fs-3 21.25 names, prices and sub-titles, --fs-4 33.2 section titles, --fs-5 51.9 page titles (26.6 / 33.2 on mobile).
+ * Type scale: ratio 1.25, five consecutive sizes only. Desktop on a 19px body: --fs-1 15.2 labels and notes, --fs-2 19 text,
+ * --fs-3 23.75 names and prices, --fs-4 29.7 section and product titles, --fs-5 37.1 page and hero titles.
+ * Phones on a 17px body: 13.6 / 17 / 21.25 / 26.6 / 33.2.
  * Spacing follows an 8-point grid: every margin, padding and gap is a multiple of 8.
  */
-:root{--fs-1:13.6px;--fs-2:17px;--fs-3:21.25px;--fs-4:33.2px;--fs-5:51.9px;--sl2-sec:128px;--sl2-gut:40px;--sl2-ink:#14120F;--sl2-ivory:#FCFAF5;--sl2-stone:#F1F0EC;--sl2-grey:#6E675D;--sl2-mute:#7A7368;--sl2-text:#2E2A25;
+:root{--fs-1:15.2px;--fs-2:19px;--fs-3:23.75px;--fs-4:29.69px;--fs-5:37.11px;--sl2-sec:128px;--sl2-gut:40px;--sl2-ink:#14120F;--sl2-ivory:#FCFAF5;--sl2-stone:#F1F0EC;--sl2-grey:#6E675D;--sl2-mute:#7A7368;--sl2-text:#2E2A25;
   --sl2-title:"Cormorant Garamond",Garamond,"EB Garamond",serif;--sl2-sc:"Cormorant SC",Garamond,"EB Garamond",serif;--sl2-body:"EB Garamond",Garamond,Baskerville,serif;
   --sl2-glass-bg:rgba(255,255,255,.18);--sl2-glass-bd:rgba(255,255,255,.38)}
 @media (max-width:1023px){:root{--sl2-gut:32px}}
-@media (max-width:699px){:root{--sl2-sec:80px;--sl2-gut:24px;--fs-4:26.6px;--fs-5:33.2px}}
+@media (max-width:699px){:root{--sl2-sec:80px;--sl2-gut:24px;--fs-1:13.6px;--fs-2:17px;--fs-3:21.25px;--fs-4:26.56px;--fs-5:33.2px}}
 .sl2-wrap{padding-left:var(--sl2-gut);padding-right:var(--sl2-gut)}
 :where([class^="sl2-"],[class*=" sl2-"]){font-family:var(--sl2-body)}
 .sl2-caps{font-family:var(--sl2-sc);font-weight:600;font-size:var(--fs-1);letter-spacing:.09em;text-transform:lowercase;color:var(--sl2-ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .3s}
@@ -227,7 +228,7 @@
 .sl2-info-a{max-width:760px;margin:0 auto;padding-top:88px}
 .sl2-info-a h1{font-family:var(--sl2-title)!important;font-size:var(--fs-5)!important;line-height:1.05!important;margin:0 0 32px!important}
 .sl2-info-a h2{font-family:var(--sl2-title)!important;font-size:var(--fs-4)!important;line-height:1.15!important;margin:88px 0 24px!important;scroll-margin-top:120px}
-.sl2-info-a h2 span,.sl2-info-a h3 span{font-family:var(--sl2-sc);font-weight:600;font-size:.62em;letter-spacing:.08em;color:var(--sl2-mute);margin-right:8px;vertical-align:.12em}
+.sl2-info-a h2 span,.sl2-info-a h3 span{font-family:var(--sl2-sc);font-weight:600;font-size:var(--fs-1);letter-spacing:.08em;color:var(--sl2-mute);margin-right:8px;vertical-align:.12em}
 .sl2-info-a h3{font-family:var(--sl2-title)!important;font-weight:500;font-size:var(--fs-3)!important;margin:48px 0 16px!important}
 .sl2-info-a h4{font-family:var(--sl2-sc);font-weight:600;font-size:var(--fs-1);letter-spacing:.09em;text-transform:lowercase;margin:40px 0 8px}
 .sl2-info-a p,.sl2-info-a li{font-size:var(--fs-2);line-height:1.65;color:var(--sl2-text);margin:0 0 16px;max-width:68ch}
@@ -438,3 +439,8 @@ html body #shopify-pc__banner .shopify-pc__banner__btns button,html body #shopif
 .sl2-ft-col h2{font-size:var(--fs-1)!important}
 .sl-pdp .sl2-pdp-sec h2,.sl-pdp .sl-origine .sl-chain .sl-k{font-family:var(--sl2-title)!important;font-weight:400}
 .sl2-pdp-ed{margin:16px 0 0;font-size:var(--fs-1);line-height:1.5;color:var(--sl2-ink)}
+
+/* the original theme's type tokens follow the same five sizes */
+:root{--sl-t-display:var(--fs-5);--sl-t-h1:var(--fs-5);--sl-t-h2:var(--fs-4);--sl-t-h3:var(--fs-3);--sl-t-lead:var(--fs-3);--sl-t-body:var(--fs-2);--sl-t-small:var(--fs-1);--sl-t-caps:var(--fs-1)}
+@media (max-width:1023px){:root{--sl-t-display:var(--fs-5);--sl-t-h1:var(--fs-5);--sl-t-h2:var(--fs-4);--sl-t-h3:var(--fs-3)}}
+@media (max-width:699px){:root{--sl-t-display:var(--fs-5);--sl-t-h1:var(--fs-5);--sl-t-h2:var(--fs-4);--sl-t-h3:var(--fs-3);--sl-t-lead:var(--fs-3);--sl-t-body:var(--fs-2);--sl-t-small:var(--fs-1);--sl-t-caps:var(--fs-1)}}
