@@ -1,18 +1,21 @@
-{%- comment -%} Snowfall over the whole page (version A, the one chosen). Off with prefers-reduced-motion. {%- endcomment -%}
-<canvas id="sl2-snow" aria-hidden="true"></canvas>
+{%- comment -%} Snowfall inside its parent block (used in the footer). Runs only while the block is on screen; off with prefers-reduced-motion. {%- endcomment -%}
+<canvas class="sl2-snow" aria-hidden="true"></canvas>
 <script>
 (function(){
-  var cv=document.getElementById('sl2-snow'); if(!cv||!cv.getContext) return;
+  var cv=document.currentScript&&document.currentScript.previousElementSibling; if(!cv||!cv.getContext) return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){cv.remove();return}
-  var ctx=cv.getContext('2d'),fl=[],W=0,H=0,dpr=1,raf=0,last=0;
+  var box=cv.parentElement,ctx=cv.getContext('2d'),fl=[],W=0,H=0,dpr=1,raf=0,last=0,vis=false;
   function mk(any){var r=Math.random()*2.2+.8;return{x:Math.random()*W,y:any?Math.random()*H:-10,r:r,v:.25+r*.22,s:Math.random()*6.283,w:.4+Math.random()*.8,o:.55+Math.random()*.4}}
-  function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);var n=Math.min(160,Math.round(W*H/11000));while(fl.length<n)fl.push(mk(true));fl.length=n}
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);var n=Math.min(160,Math.round(W*H/11000));while(fl.length<n)fl.push(mk(true));fl.length=n}
   function tick(t){var dt=last?Math.min((t-last)/16.667,4):1;last=t;ctx.clearRect(0,0,W,H);
     for(var i=0;i<fl.length;i++){var f=fl[i];f.s+=.01*f.w*dt;f.y+=f.v*dt;f.x+=Math.sin(f.s)*.35*dt;if(f.y>H+10){fl[i]=mk(false);continue}
-      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.shadowColor='rgba(110,98,82,.45)';ctx.shadowBlur=3;ctx.fillStyle='rgba(255,255,255,'+f.o+')';ctx.fill()}
-    ctx.shadowBlur=0;raf=requestAnimationFrame(tick)}
-  function start(){if(raf)return;last=0;raf=requestAnimationFrame(tick)}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(255,255,255,'+f.o+')';ctx.fill()}
+    raf=requestAnimationFrame(tick)}
+  function start(){if(raf||!vis||document.hidden)return;last=0;raf=requestAnimationFrame(tick)}
   function stop(){cancelAnimationFrame(raf);raf=0}
-  size();start();addEventListener('resize',size);document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
+  size();addEventListener('resize',size);addEventListener('load',size);
+  if('ResizeObserver' in window){new ResizeObserver(size).observe(box)}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?start():stop()}).observe(box)}else{vis=true;start()}
+  document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
 })();
 </script>
