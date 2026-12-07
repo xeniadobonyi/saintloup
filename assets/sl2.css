@@ -451,3 +451,6 @@ html .sl-hdr,html.sl-solid .sl-hdr{box-shadow:none!important}
 .sl2-pdp-form .sl-ship-note{font-size:calc(var(--fs-1) + 1px)}
 /* PDP gallery (B): the photo meets the centre line, thumbnails just to its left */
 @media (min-width:1024px){.sl2-pdp-gal{grid-template-columns:minmax(0,1fr) auto auto}.sl2-pdp-th{grid-column:2}.sl2-pdp-main{grid-column:3;justify-self:end}}
+/* header height: 72px desktop and tablet, 56px phones */
+:root{--sl-hh:72px}
+@media (max-width:699px){:root{--sl-hh:56px}}
