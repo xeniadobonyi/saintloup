@@ -492,3 +492,4 @@ html body :is(.sl,.sl *,[class*="sl2-"],[class*="sl2-"] *,#shopify-pc__banner,#s
 /* express checkout: if Shopify shows its plain button, it reads as a quiet outline */
 .sl-express .shopify-payment-button__button--unbranded{background:none!important;color:var(--sl2-ink)!important;border:1px solid var(--sl2-ink)!important;border-radius:0!important;font-family:var(--sl2-body)!important;font-size:var(--fs-2)!important;letter-spacing:0!important;text-transform:none!important;min-height:48px}
 .sl-express .shopify-payment-button__button--unbranded:hover{background:var(--sl2-stone)!important}
+.sl2-pdp-form .sl-ship-note{color:#4A453E}
