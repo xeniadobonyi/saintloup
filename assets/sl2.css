@@ -448,7 +448,6 @@ html body #shopify-pc__banner .shopify-pc__banner__btns button,html body #shopif
 /* header: no shadows on the bar, the links or the icons */
 html .sl-hdr,html.sl-solid .sl-hdr{box-shadow:none!important}
 .sl-hdr svg,.sl-hdr a,.sl-hdr button,.sl-hdr .sl-logo{filter:none!important;text-shadow:none!important}
-.sl2-pdp-form .sl-ship-note{font-size:calc(var(--fs-1) + 1px)}
 /* PDP gallery (B): the photo meets the centre line, thumbnails just to its left */
 @media (min-width:1024px){.sl2-pdp-gal{grid-template-columns:minmax(0,1fr) auto auto}.sl2-pdp-th{grid-column:2}.sl2-pdp-main{grid-column:3;justify-self:end}}
 /* header height: 72px desktop and tablet, 56px phones */
@@ -486,3 +485,10 @@ html .sl-hdr,html.sl-solid .sl-hdr{box-shadow:none!important}
   .sl2-pdp-story-copy p{max-width:28em}
 }
 @media (max-width:1023px){.sl2-pdp-story{margin-top:var(--sl2-sec)}.sl2-pdp-story-im{padding:0 var(--sl2-gut)}}
+
+/* ---------- Motion: one subtle interaction. Every transition on the site runs at 150ms ease-out; no slow zooms or fades ---------- */
+html body :is(.sl,.sl *,[class*="sl2-"],[class*="sl2-"] *,#shopify-pc__banner,#shopify-pc__banner *){transition-duration:150ms!important;transition-timing-function:ease-out!important;transition-delay:0s!important}
+.sl2-btn:hover span{transform:none}
+/* express checkout: if Shopify shows its plain button, it reads as a quiet outline */
+.sl-express .shopify-payment-button__button--unbranded{background:none!important;color:var(--sl2-ink)!important;border:1px solid var(--sl2-ink)!important;border-radius:0!important;font-family:var(--sl2-body)!important;font-size:var(--fs-2)!important;letter-spacing:0!important;text-transform:none!important;min-height:48px}
+.sl-express .shopify-payment-button__button--unbranded:hover{background:var(--sl2-stone)!important}
