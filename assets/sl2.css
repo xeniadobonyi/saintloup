@@ -467,3 +467,13 @@ html .sl-hdr,html.sl-solid .sl-hdr{box-shadow:none!important}
 .sl-caps,.sl-eyebrow,.sl-sf-steps .sl-loc,.sl-col-year .sl-cd,.sl-cur,.sl-hi-more .sl-c a,.sl-express .shopify-payment-button__button--unbranded,#shopify-pc__prefs .shopify-pc__prefs__dialog h2{letter-spacing:0!important;text-transform:none!important}
 .sl-hdr{letter-spacing:0;text-transform:none}
 .sl-eyebrow,.sl-sf-steps .sl-loc{color:var(--sl2-grey)}
+/* the gap above the cart button never depends on how a description ends */
+.sl2-pdp-desc > :last-child,.sl2-pdp-desc > :last-child > :last-child{margin-bottom:0!important;padding-bottom:0!important}
+/* press logos and press images: no underline under the pictures */
+.sl-hi-more .sl-press-logos a,.sl-press a:has(img),.sl-press-logos a{border-bottom:0!important;padding-bottom:0!important;text-decoration:none!important;box-shadow:none!important}
+/* long descriptions: the page grows instead of the info column scrolling; the gallery stays in view */
+@media (min-width:1024px){
+  .sl2-pdp{height:auto;min-height:var(--pdp-h)}
+  .sl2-pdp-gal{position:sticky;top:var(--sl-hh,72px);height:var(--pdp-h);align-self:start}
+  .sl2-pdp-info{overflow:visible}
+}
