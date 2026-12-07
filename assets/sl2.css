@@ -412,8 +412,9 @@ html body #shopify-pc__prefs .shopify-pc__prefs__overlay{background:rgba(20,18,1
 
 /* PDP photos: a 4:5 portrait frame as tall as the screen, the information takes the rest */
 @media (min-width:1024px){
-  .sl2-pdp{grid-template-columns:auto minmax(0,1fr)}
   .sl2-pdp-gal{height:100%}
-  .sl2-pdp-main{height:100%;aspect-ratio:4/5;max-width:calc(100vw - 568px)}
+  .sl2-pdp-main{height:100%;aspect-ratio:4/5;max-width:100%;justify-self:center}
+  .sl2-pdp-info{align-items:center}
+  .sl2-pdp-in{width:100%}
 }
 @media (max-width:1023px){.sl2-pdp-gal{height:auto}.sl2-pdp-main{aspect-ratio:4/5;width:100%}}
