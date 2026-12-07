@@ -1,0 +1,75 @@
+{%- comment -%}
+  SAINT LOUP cart drawer (option A, minimal): items, sub-total, Christmas note, one black checkout button,
+  express payments, made-in-France line. Re-rendered by sl2.js through the Section Rendering API.
+{%- endcomment -%}
+{%- liquid
+  assign _ship = false
+  assign _handles = section.settings.ship_handles | newline_to_br | replace: '<br />', ',' | split: ','
+  for item in cart.items
+    for h in _handles
+      assign hh = h | strip
+      if hh != blank and item.product.handle == hh
+        assign _ship = true
+      endif
+    endfor
+  endfor
+-%}
+<div class="sl2-cart" data-sl2-cart data-count="{{ cart.item_count }}">
+  <div class="sl2-cart-scrim" data-sl2-cart-close></div>
+  <aside class="sl2-cart-panel" role="dialog" aria-modal="true" aria-labelledby="sl2-cart-t" tabindex="-1">
+    <div class="sl2-cart-h">
+      <h2 id="sl2-cart-t">Panier{% if cart.item_count > 0 %}<span class="sl2-cart-n">{{ cart.item_count }} pièce{% if cart.item_count > 1 %}s{% endif %}</span>{% endif %}</h2>
+      <button type="button" class="sl2-cart-x" data-sl2-cart-close>Fermer</button>
+    </div>
+    {%- if cart.item_count == 0 -%}
+      <div class="sl2-cart-empty">
+        <p>Votre panier est vide.</p>
+        <a class="sl2-cart-cta" href="{{ routes.all_products_collection_url }}"><span>Découvrir la boutique</span><span aria-hidden="true">→</span></a>
+      </div>
+    {%- else -%}
+      <div class="sl2-cart-body">
+        {%- for item in cart.items -%}
+          <div class="sl2-cart-item">
+            <a href="{{ item.url }}" class="sl2-cart-im">
+              {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: alt: item.product.title, loading: 'lazy', widths: '120, 240', sizes: '88px' }}{%- endif -%}
+            </a>
+            <div>
+              <p class="sl2-cart-it"><a href="{{ item.url }}">{{ item.product.title | split: ' (' | first }}</a></p>
+              {%- unless item.product.has_only_default_variant -%}<p class="sl2-cart-im2">{{ item.variant.title }}</p>{%- endunless -%}
+              <div class="sl2-cart-row">
+                <span class="sl2-cart-qty">
+                  <button type="button" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Retirer un exemplaire">−</button>
+                  <span aria-live="polite">{{ item.quantity }}</span>
+                  <button type="button" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Ajouter un exemplaire">+</button>
+                </span>
+                <span class="sl2-cart-pr">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+              </div>
+              <button type="button" class="sl2-cart-rm" data-line="{{ forloop.index }}" data-qty="0">Retirer</button>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="sl2-cart-foot">
+        <p class="sl2-cart-sum"><span>Sous-total</span><b>{{ cart.total_price | money_without_trailing_zeros }}</b></p>
+        <p class="sl2-cart-fine">Taxes incluses. Livraison calculée à l’étape suivante.</p>
+        {%- if _ship and section.settings.ship_note != blank -%}<p class="sl2-cart-ship">{{ section.settings.ship_note }}</p>{%- endif -%}
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="sl2-cart-cta"><span>Paiement</span><span aria-hidden="true">→</span></button>
+        </form>
+        {%- if additional_checkout_buttons -%}<div class="sl2-cart-xp">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+        {%- if section.settings.made_in != blank -%}<p class="sl2-cart-mif">{{ section.settings.made_in }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "SL2 · Panier (tiroir)",
+  "settings": [
+    { "type": "text", "id": "ship_note", "label": "Note de livraison", "default": "Expédition courant décembre. Commandez avant le 18 décembre pour Noël." },
+    { "type": "textarea", "id": "ship_handles", "label": "Produits concernés par la note (handles, un par ligne)", "default": "grand-moucadou-90-carre-de-soie-90-cm\nmoucadou-50-aube-carre-de-soie-50-cm\nmoucadou-50-crepuscule-carre-de-soie-50-cm\nmoucadou-50-nuit-carre-de-soie-50-cm\necharpe-soie-laine" },
+    { "type": "text", "id": "made_in", "label": "Ligne en bas du panier", "default": "100 % fabriqué en France, à partir de cocons de soie français" }
+  ]
+}
+{% endschema %}

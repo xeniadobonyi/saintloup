@@ -64,3 +64,39 @@
     upd();
   });
 })();
+
+/* Cart drawer: opens from the header bag and after "Ajouter au panier"; quantities update in place */
+(function(){
+  var root=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
+  var SEC='sl2-cart-drawer',html=document.documentElement,lastFocus=null;
+  function wrap(){return document.getElementById('shopify-section-'+SEC)}
+  function panel(){return document.querySelector('.sl2-cart-panel')}
+  function open(){lastFocus=document.activeElement;html.classList.add('sl2-cart-open');var p=panel();if(p)setTimeout(function(){p.focus()},20)}
+  function close(){html.classList.remove('sl2-cart-open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function count(n){var a=document.querySelector('.sl-cart');if(!a)return;var c=a.querySelector('.sl-count');
+    if(n>0){if(!c){c=document.createElement('span');c.className='sl-count';c.setAttribute('aria-hidden','true');c.appendChild(document.createElement('span'));a.appendChild(c)}c.firstChild.textContent=n}else if(c){c.remove()}
+    a.setAttribute('aria-label','Panier, '+n+' article'+(n>1?'s':''))}
+  function refresh(){return fetch(root+'?sections='+SEC,{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){
+    var w=wrap();if(!w||!j[SEC])return;var d=new DOMParser().parseFromString(j[SEC],'text/html');var n=d.getElementById('shopify-section-'+SEC);
+    w.innerHTML=n?n.innerHTML:j[SEC];var c=w.querySelector('[data-sl2-cart]');count(c?+c.getAttribute('data-count'):0);
+    try{if(window.Shopify&&Shopify.PaymentButton&&Shopify.PaymentButton.init)Shopify.PaymentButton.init()}catch(e){}})}
+  function busy(on){var c=document.querySelector('[data-sl2-cart]');if(c)c.classList.toggle('is-busy',on)}
+  if(!wrap())return;
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.sl-cart');
+    if(t&&!/\/cart\/?$/.test(location.pathname)){e.preventDefault();open();return}
+    if(e.target.closest('[data-sl2-cart-close]')){close();return}
+    var q=e.target.closest('.sl2-cart [data-line]');
+    if(q){busy(true);fetch(root+'cart/change.js',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({line:+q.getAttribute('data-line'),quantity:+q.getAttribute('data-qty')})})
+      .then(refresh).catch(function(){location.href=root+'cart'}).then(function(){busy(false);var p=panel();if(p)p.focus()})}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&html.classList.contains('sl2-cart-open'))close()});
+  document.addEventListener('submit',function(e){
+    var f=e.target;if(!f||!f.action||f.action.indexOf('/cart/add')<0)return;
+    if(e.submitter&&e.submitter.closest&&e.submitter.closest('.shopify-payment-button'))return;
+    e.preventDefault();var b=f.querySelector('[type=submit]');if(b)b.disabled=true;
+    fetch(root+'cart/add.js',{method:'POST',credentials:'same-origin',headers:{Accept:'application/json'},body:new FormData(f)})
+      .then(function(r){if(!r.ok)throw r;return refresh()}).then(open)
+      .catch(function(){f.submit()}).then(function(){if(b)b.disabled=false});
+  });
+})();
