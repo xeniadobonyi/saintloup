@@ -419,11 +419,11 @@ html body #shopify-pc__prefs .shopify-pc__prefs__overlay{background:rgba(20,18,1
 }
 @media (max-width:1023px){.sl2-pdp-gal{height:auto}.sl2-pdp-main{aspect-ratio:4/5;width:100%}}
 
-/* gallery controls: one glass group centred at the foot of the photo */
-.sl2-pdp-ctl{position:absolute;left:50%;bottom:16px;z-index:2;display:flex;align-items:center;transform:translateX(-50%);border:1px solid rgba(255,255,255,.55);background:rgba(30,26,22,.22);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 32px -16px rgba(20,18,15,.4)}
-.sl2-pdp-ctl .sl2-pdp-arr{position:static;margin:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
-.sl2-pdp-ctl .sl2-pdp-arr:hover{background:rgba(255,255,255,.12)}
-.sl2-pdp-ctl .sl2-pdp-count{position:static;min-width:56px;padding:0 8px;text-align:center;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* gallery controls: count, back, next as separate glass pieces in the bottom-right corner of the photo */
+.sl2-pdp-ctl{position:absolute;right:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:8px}
+.sl2-pdp-ctl .sl2-pdp-arr{position:static;margin:0}
+.sl2-pdp-ctl .sl2-pdp-count{position:static;order:-1;display:flex;align-items:center;height:48px;padding:0 16px}
+
 /* thumbnails sit on the same ivory as the information; only the photo frame is stone */
 .sl2-pdp-gal{background:var(--sl2-ivory)}
 .sl2-pdp-main{background:var(--sl2-stone)}
