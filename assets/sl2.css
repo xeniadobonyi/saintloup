@@ -454,3 +454,8 @@ html .sl-hdr,html.sl-solid .sl-hdr{box-shadow:none!important}
 /* header height: 72px desktop and tablet, 56px phones */
 :root{--sl-hh:72px}
 @media (max-width:699px){:root{--sl-hh:56px}}
+/* clearer pause before the purchase block */
+.sl2-pdp-desc{margin-bottom:56px!important}
+.sl2-pdp-form{margin-top:0}
+@media (min-width:1024px) and (max-height:800px){.sl2-pdp-desc{margin-bottom:48px!important}}
+@media (max-width:1023px){.sl2-pdp-desc{margin-bottom:40px!important}}
