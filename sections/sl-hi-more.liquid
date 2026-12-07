@@ -11,7 +11,7 @@
           {%- endfor -%}
         </div>
       {%- endif -%}
-      <a href="{{ section.settings.press_url | default: '/pages/presse' }}" style="font-size:22px">{{ section.settings.press_link }}</a>
+      <a href="{{ section.settings.press_url | default: '/pages/presse' }}" style="font-size:var(--fs-3)">{{ section.settings.press_link }}</a>
     </div>
   {%- endif -%}
   <h2>{{ section.settings.partners_heading }}</h2>

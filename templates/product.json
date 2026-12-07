@@ -13,7 +13,7 @@
       "type": "sl-product",
       "settings": {
         "lead": "Le premier carré de soie française depuis le siècle dernier.",
-        "show_express": true,
+        "show_express": false,
         "origin_heading": "Origine",
         "show_related": true,
         "related_heading": "Explorez d'autres pistes",
@@ -38,6 +38,8 @@
         "b_1": {
           "type": "info",
           "settings": {
+            "edition": "200 exemplaires numérotés, première édition",
+            "certificate": "Certificat signé",
             "product": "bandou-bandeau-de-soie",
             "lead": "Le premier bandeau de soie française depuis le siècle dernier.",
             "dimensions": "Environ 5.5 cm x 87 cm",
@@ -50,6 +52,8 @@
         "b_2": {
           "type": "info",
           "settings": {
+            "edition": "50 exemplaires numérotés, première réédition",
+            "certificate": "Certificat signé",
             "product": "carre",
             "dimensions": "Environ 70 cm x 70 cm",
             "artist": "Aline Zalko",
@@ -127,6 +131,8 @@
         "story_1": {
           "type": "info",
           "settings": {
+            "edition": "100 exemplaires numérotés",
+            "certificate": "Certificat signé",
             "product": "grand-moucadou-90-carre-de-soie-90-cm",
             "story_title": "Notre route de la soie",
             "story": "<p>Notre route de la soie est celle du Sud brut. Elle ne fait pas le tour du monde mais des Cévennes. Elle zigzague entre les fougères et les châtaigniers, les brebis et les sangliers, les cyclistes et les paysans en tracteur.</p><p>Au crayon, Clément Thoby raconte le Sud brut tel qu’il est. Ce bout de territoire modeste et magique, plein de retenue et d’esprit, où les mûriers nourrissent les vers à soie. Rien n’y est fantasmé mais tout y est merveilleux.</p>",
@@ -137,6 +143,8 @@
         "story_2": {
           "type": "info",
           "settings": {
+            "edition": "80 exemplaires numérotés",
+            "certificate": "Certificat signé",
             "product": "moucadou-50-aube-carre-de-soie-50-cm",
             "story_title": "Les lueurs du Sud brut",
             "story": "<p>Les lueurs du Sud brut portent la magie de la nature. Ces territoires sauvages qui scintillent quand ils s’endorment ou se réveillent, où les cours d’eau chuchotent encore la nuit pendant que le foin fume.</p><p>Les encres de Magali Cazo s’y répandent dans la clarté et dans la brume. Les paysages les plus naturels y expirent des humeurs surnaturelles.</p>",
@@ -146,6 +154,8 @@
         "story_3": {
           "type": "info",
           "settings": {
+            "edition": "80 exemplaires numérotés",
+            "certificate": "Certificat signé",
             "product": "moucadou-50-crepuscule-carre-de-soie-50-cm",
             "story_title": "Les lueurs du Sud brut",
             "story": "<p>Les lueurs du Sud brut portent la magie de la nature. Ces territoires sauvages qui scintillent quand ils s’endorment ou se réveillent, où les cours d’eau chuchotent encore la nuit pendant que le foin fume.</p><p>Les encres de Magali Cazo s’y répandent dans la clarté et dans la brume. Les paysages les plus naturels y expirent des humeurs surnaturelles.</p>",
@@ -155,6 +165,8 @@
         "story_4": {
           "type": "info",
           "settings": {
+            "edition": "80 exemplaires numérotés",
+            "certificate": "Certificat signé",
             "product": "moucadou-50-nuit-carre-de-soie-50-cm",
             "story_title": "Les lueurs du Sud brut",
             "story": "<p>Les lueurs du Sud brut portent la magie de la nature. Ces territoires sauvages qui scintillent quand ils s’endorment ou se réveillent, où les cours d’eau chuchotent encore la nuit pendant que le foin fume.</p><p>Les encres de Magali Cazo s’y répandent dans la clarté et dans la brume. Les paysages les plus naturels y expirent des humeurs surnaturelles.</p>",
