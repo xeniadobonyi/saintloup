@@ -160,9 +160,11 @@
           {%- endfor -%}
         </div>
         {%- if images.size > 1 -%}
-          <button class="sl2-pdp-arr sl2-pdp-arr--prev" type="button" data-sl2-prev aria-label="Photo précédente">{% render 'sl-icon', name: 'arrow-left' %}</button>
-          <button class="sl2-pdp-arr sl2-pdp-arr--next" type="button" data-sl2-next aria-label="Photo suivante">{% render 'sl-icon', name: 'arrow' %}</button>
-          <span class="sl2-pdp-count" data-sl2-count aria-live="polite">1 / {{ images.size }}</span>
+          <div class="sl2-pdp-ctl">
+            <button class="sl2-pdp-arr sl2-pdp-arr--prev" type="button" data-sl2-prev aria-label="Photo précédente">{% render 'sl-icon', name: 'arrow-left' %}</button>
+            <span class="sl2-pdp-count" data-sl2-count aria-live="polite">1 / {{ images.size }}</span>
+            <button class="sl2-pdp-arr sl2-pdp-arr--next" type="button" data-sl2-next aria-label="Photo suivante">{% render 'sl-icon', name: 'arrow' %}</button>
+          </div>
         {%- endif -%}
       </div>
       {%- if images.size > 1 -%}
