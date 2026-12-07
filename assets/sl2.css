@@ -520,3 +520,4 @@ html body :is(.sl,.sl *,[class*="sl2-"],[class*="sl2-"] *,#shopify-pc__banner,#s
   .sl2-pdp-story-im{width:100%;max-width:calc((100svh - var(--sl-hh,72px) - 48px) * .8);justify-self:end}
   .sl2-pdp-story-im img{width:100%;height:auto;max-height:none;aspect-ratio:4/5;object-fit:cover}
 }
+@media (min-width:1024px){.sl2-pdp-story-im{justify-self:center}}
