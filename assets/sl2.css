@@ -448,3 +448,4 @@ html body #shopify-pc__banner .shopify-pc__banner__btns button,html body #shopif
 /* header: no shadows on the bar, the links or the icons */
 html .sl-hdr,html.sl-solid .sl-hdr{box-shadow:none!important}
 .sl-hdr svg,.sl-hdr a,.sl-hdr button,.sl-hdr .sl-logo{filter:none!important;text-shadow:none!important}
+.sl2-pdp-form .sl-ship-note{font-size:calc(var(--fs-1) + 1px)}
