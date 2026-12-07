@@ -499,3 +499,14 @@ html body :is(.sl,.sl *,[class*="sl2-"],[class*="sl2-"] *,#shopify-pc__banner,#s
 .sl2-hero h1{font-size:var(--fs-display)!important;line-height:1.05}
 /* "Les pièces" labels a row of products: one step below the chapter titles */
 .sl2-row-h h2{font-size:var(--fs-3)!important}
+/* ---------- Homepage newsletter: centred type on ivory, one axis ---------- */
+.sl2-signup{padding-top:calc(var(--sl2-sec) * 1.5);padding-bottom:calc(var(--sl2-sec) * 1.5);text-align:center!important}
+.sl2-signup-lede{max-width:18em;margin:0 auto!important;font-family:var(--sl2-title)!important;font-weight:400;font-size:var(--fs-4)!important;line-height:1.25!important;color:var(--sl2-ink)!important;text-wrap:balance}
+.sl2-signup-note{margin:24px auto 0!important;font-family:var(--sl2-body)!important;font-weight:400!important;font-size:var(--fs-1)!important;letter-spacing:0!important;text-transform:none!important;color:var(--sl2-grey)!important}
+.sl2-signup .sl2-field{width:min(400px,100%);max-width:400px!important;margin:40px auto 0!important;border-bottom:1px solid var(--sl2-ink)}
+.sl2-signup .sl2-field input{height:48px;padding:0;text-align:left}
+.sl2-signup .sl2-field input::placeholder{color:var(--sl2-grey)}
+.sl2-signup .sl2-field:focus-within{border-bottom-width:2px}
+.sl2-signup .sl2-field-txt{font-size:var(--fs-2)!important;opacity:1}
+.sl2-signup .sl2-thanks{text-align:center}
+@media (max-width:699px){.sl2-signup .sl2-field{margin-top:32px!important}}
