@@ -1,8 +1,23 @@
-<section class="sl sl2-hero">
+{%- assign _dp = false -%}
+{%- if section.settings.layout == 'diptych' and section.settings.video_fb != blank -%}{%- assign _dp = true -%}{%- endif -%}
+<section class="sl sl2-hero{% if _dp %} sl2-hero--dp{% endif %}">
   {%- assign _pos = section.settings.pos | default: '50% 50%' -%}
   {%- assign _st = 'object-position:' | append: _pos -%}
-  {%- render 'sl-img', image: section.settings.image, fb: section.settings.image_fb, alt: section.settings.alt, loading: 'eager', style: _st -%}
   {%- assign hp = section.settings.product -%}
+  {%- if _dp -%}
+    {%- comment -%} Diptych: a silent film loop on the left, a still photo on the right, 16px of ivory between them. On phones the film fills the first screen and the photo follows below with the product's glass button. {%- endcomment -%}
+    <div class="sl2-hero-h sl2-hero-h--film">
+      <video src="{{ section.settings.video_fb | asset_url }}"{% if section.settings.poster_fb != blank %} poster="{{ section.settings.poster_fb | asset_url }}"{% endif %} autoplay muted loop playsinline preload="auto" aria-label="{{ section.settings.alt | escape }}" style="{{ _st }}"></video>
+    </div>
+    <div class="sl2-hero-h sl2-hero-h--still">
+      {%- assign _pos2 = section.settings.pos2 | default: '50% 50%' -%}
+      {%- assign _st2 = 'object-position:' | append: _pos2 -%}
+      {%- render 'sl-img', image: section.settings.image2, fb: section.settings.image2_fb, alt: section.settings.alt2, loading: 'eager', style: _st2, sizes: '(min-width: 700px) 50vw, 100vw' -%}
+      {%- if hp != blank -%}<div class="sl2-hero-mchip">{%- render 'sl2-chip', product: hp, thumb_fb: section.settings.thumb_fb -%}</div>{%- endif -%}
+    </div>
+  {%- else -%}
+    {%- render 'sl-img', image: section.settings.image, fb: section.settings.image_fb, alt: section.settings.alt, loading: 'eager', style: _st -%}
+  {%- endif -%}
   {%- if hp != blank -%}
     <a class="sl2-piece-a" href="{{ hp.url }}" aria-label="{{ hp.title | split: ' (' | first | escape }}"></a>
   {%- endif -%}
@@ -20,7 +35,7 @@
       <a class="sl2-chip sl2-chip--btn" href="{{ hero_link }}"><span class="sl2-chip-tx"><span class="sl2-chip-n">{{ section.settings.button_label }}</span></span><span class="sl2-chip-go" aria-hidden="true"></span></a>
       {%- if hp != blank -%}<a class="sl2-hero-tl" href="{{ hero_link }}">{{ section.settings.button_label }} →</a>{%- endif -%}
     {%- endif -%}
-    {%- if hp != blank -%}
+    {%- if hp != blank and _dp == false -%}
       {%- render 'sl2-chip', product: hp, thumb_fb: section.settings.thumb_fb -%}
     {%- endif -%}
     </div>
@@ -32,6 +47,13 @@
 {
   "name": "SL2 · Hero paysage",
   "settings": [
+    { "type": "select", "id": "layout", "label": "Mise en page", "options": [{ "value": "single", "label": "Une image plein écran" }, { "value": "diptych", "label": "Diptyque : film + photo" }], "default": "single" },
+    { "type": "text", "id": "video_fb", "label": "Film (fichier du thème, .mp4)", "info": "Diptyque : film muet en boucle, à gauche." },
+    { "type": "text", "id": "poster_fb", "label": "Image d’attente du film (fichier du thème)" },
+    { "type": "image_picker", "id": "image2", "label": "Photo de droite (diptyque)" },
+    { "type": "text", "id": "image2_fb", "label": "Photo de droite par défaut (fichier du thème)" },
+    { "type": "text", "id": "alt2", "label": "Texte alternatif de la photo de droite" },
+    { "type": "text", "id": "pos2", "label": "Cadrage de la photo de droite", "default": "50% 50%" },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "text", "id": "image_fb", "label": "Image par défaut (fichier du thème)", "default": "sl2-gift-land.jpg" },
     { "type": "text", "id": "alt", "label": "Texte alternatif", "default": "Le Pic Saint-Loup et la falaise de l’Hortus, un matin d’hiver" },

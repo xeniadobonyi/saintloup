@@ -7,6 +7,12 @@
       "type": "sl2-hero",
       "settings": {
         "button_link": "/collections/all",
+        "layout": "diptych",
+        "video_fb": "sl2-hero-film.mp4",
+        "poster_fb": "sl2-hero-film-poster.jpg",
+        "image2_fb": "sl2-hero-sky.jpg",
+        "alt2": "Le Moucadou 90 dans le vent, sur un chêne vert, sous le ciel du Sud",
+        "pos2": "60% 45%",
         "image_fb": "sl2-n06.jpg",
         "alt": "Moucadou 90 La route de la soie, ouvert sur les épaules",
         "pos": "52% 36%",
