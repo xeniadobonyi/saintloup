@@ -522,3 +522,6 @@ html body :is(.sl,.sl *,[class*="sl2-"],[class*="sl2-"] *,#shopify-pc__banner,#s
 }
 @media (min-width:1024px){.sl2-pdp-story-im{justify-self:center}}
 @media (min-width:1024px){.sl2-pdp-story-im{max-width:calc((100svh - var(--sl-hh,72px)) * .75 * .8)}}
+/* footer "Le Sud brut": back to its previous size (an intentional display exception) */
+.sl2-ft-line{font-size:40px!important}
+@media (max-width:699px){.sl2-ft-line{font-size:28px!important}}
