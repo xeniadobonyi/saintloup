@@ -515,3 +515,10 @@ html body :is(.sl,.sl *,[class*="sl2-"],[class*="sl2-"] *,#shopify-pc__banner,#s
 .sl2-pdp-form{margin-top:56px!important}
 @media (min-width:1024px) and (max-height:800px){.sl2-pdp-form{margin-top:48px!important}}
 @media (max-width:1023px){.sl2-pdp-form{margin-top:40px!important}}
+/* story photo: always a 4:5 portrait, as tall as the screen allows, sitting next to the text */
+@media (min-width:1024px){
+  .sl2-pdp-story-im{width:100%;max-width:calc((100svh - var(--sl-hh,72px) - 48px) * .8);justify-self:end}
+  .sl2-pdp-story-im img{width:100%;height:auto;max-height:none;aspect-ratio:4/5;object-fit:cover}
+}
+@media (min-width:1024px){.sl2-pdp-story-im{justify-self:center}}
+@media (min-width:1024px){.sl2-pdp-story-im{max-width:calc((100svh - var(--sl-hh,72px)) * .75 * .8)}}
