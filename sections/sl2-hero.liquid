@@ -41,7 +41,6 @@
     </div>
   </div>
 </section>
-{%- if section.settings.snow -%}{%- render 'sl2-snow' -%}{%- endif -%}
 
 {% schema %}
 {
@@ -63,7 +62,7 @@
     { "type": "text", "id": "heading", "label": "Titre", "default": "Le premier fil de soie française depuis le siècle dernier" },
     { "type": "text", "id": "button_label", "label": "Bouton", "default": "À offrir pour Noël" },
     { "type": "text", "id": "button_link", "label": "Lien du bouton", "default": "/collections/all", "info": "Vide : ouvre la Boutique." },
-    { "type": "checkbox", "id": "snow", "label": "Neige sur la page", "info": "À décocher après Noël.", "default": true }
+    { "type": "checkbox", "id": "snow", "label": "Neige (désormais dans le pied de page)", "default": false }
   ],
   "presets": [{ "name": "SL2 · Hero paysage" }]
 }

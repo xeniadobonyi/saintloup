@@ -1,6 +1,7 @@
 <footer class="sl sl2-ft">
   {%- render 'sl-img', image: section.settings.image, fb: section.settings.image_fb, alt: '', class: 'sl2-ft-img' -%}
   <div class="sl2-ft-shade"></div>
+  {%- if section.settings.snow -%}{%- render 'sl2-snow' -%}{%- endif -%}
   <div class="sl2-ft-in sl2-wrap">
     <div class="sl2-ft-c">{%- if section.settings.line != blank -%}<p class="sl2-ft-line">{{ section.settings.line }}</p>{%- endif -%}</div>
     <div class="sl2-ft-bot">
@@ -34,6 +35,7 @@
     { "type": "image_picker", "id": "image", "label": "Image de fond" },
     { "type": "text", "id": "image_fb", "label": "Image par défaut (fichier du thème)", "default": "sl-garrigue.jpg" },
     { "type": "text", "id": "line", "label": "Phrase", "default": "Le Sud brut" },
+    { "type": "checkbox", "id": "snow", "label": "Neige dans le pied de page", "info": "À décocher après Noël.", "default": true },
     { "type": "text", "id": "nl_heading", "label": "Texte newsletter", "default": "Soyez les premiers informés de nos nouvelles pièces :" },
     { "type": "text", "id": "copyright", "label": "Copyright", "default": "SAINT LOUP" },
     { "type": "text", "id": "cookies_url", "label": "Lien « Gérer mes cookies »", "info": "Lien vers la bannière de cookies, si votre application en fournit un." }
