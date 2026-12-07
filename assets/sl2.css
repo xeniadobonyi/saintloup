@@ -443,4 +443,3 @@ html body #shopify-pc__banner .shopify-pc__banner__btns button,html body #shopif
 :root{--sl-t-display:var(--fs-5);--sl-t-h1:var(--fs-5);--sl-t-h2:var(--fs-4);--sl-t-h3:var(--fs-3);--sl-t-lead:var(--fs-3);--sl-t-body:var(--fs-2);--sl-t-small:var(--fs-1);--sl-t-caps:var(--fs-1)}
 @media (max-width:1023px){:root{--sl-t-display:var(--fs-5);--sl-t-h1:var(--fs-5);--sl-t-h2:var(--fs-4);--sl-t-h3:var(--fs-3)}}
 @media (max-width:699px){:root{--sl-t-display:var(--fs-5);--sl-t-h1:var(--fs-5);--sl-t-h2:var(--fs-4);--sl-t-h3:var(--fs-3);--sl-t-lead:var(--fs-3);--sl-t-body:var(--fs-2);--sl-t-small:var(--fs-1);--sl-t-caps:var(--fs-1)}}
-.sl2-pdp-mif:has(+ .sl2-pdp-mif--ed){margin-bottom:8px}

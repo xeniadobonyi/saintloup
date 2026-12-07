@@ -135,6 +135,7 @@
     Edition line ("100 exemplaires numérotés…") shown under Dimensions / Artiste: the sentence is lifted out of the description so it is not said twice
   endcomment
   assign f_edition = info.settings.edition
+  assign f_cert = info.settings.certificate
   if f_edition != blank
     assign _eds = "100 exemplaires numérotés, accompagnés d’un certificat d’authenticité signé.|100 exemplaires numérotés, accompagnés d'un certificat d'authenticité signé.|100 exemplaires numérotés, accompagnés d&rsquo;un certificat d&rsquo;authenticité signé.|100 exemplaires numérotés, fournis avec un certificat d’authenticité signé.|100 exemplaires numérotés, fournis avec un certificat d'authenticité signé." | split: '|'
     for _e in _eds
@@ -195,9 +196,6 @@
         {%- if section.settings.made_in != blank -%}
           <p class="sl2-pdp-mif"><span aria-hidden="true"></span>{{ section.settings.made_in }}</p>
         {%- endif -%}
-        {%- if f_edition != blank -%}
-          <p class="sl2-pdp-mif sl2-pdp-mif--ed">{{ f_edition }}</p>
-        {%- endif -%}
         <div class="sl2-pdp-desc">
           {%- if lead != blank and product.description contains lead -%}<p class="sl2-pdp-lead">{{ lead }}</p>{%- endif -%}
           {{ desc }}
@@ -232,10 +230,12 @@
             <div class="sl-express">{{ form | payment_button }}</div>
           {%- endif -%}
         {%- endform -%}
-        {%- if f_dim != blank or f_artist != blank -%}
+        {%- if f_dim != blank or f_artist != blank or f_edition != blank or f_cert != blank -%}
           <dl class="sl2-pdp-facts">
             {%- if f_dim != blank -%}<dt>Dimensions</dt><dd>{{ f_dim }}</dd>{%- endif -%}
             {%- if f_artist != blank -%}<dt>Artiste</dt><dd>{{ f_artist }}</dd>{%- endif -%}
+            {%- if f_edition != blank -%}<dt>Édition</dt><dd>{{ f_edition }}</dd>{%- endif -%}
+            {%- if f_cert != blank -%}<dt>Authenticité</dt><dd>{{ f_cert }}</dd>{%- endif -%}
           </dl>
         {%- endif -%}
       </div>
@@ -356,7 +356,8 @@
         { "type": "text", "id": "lead", "label": "Accroche (si différente)" },
         { "type": "text", "id": "dimensions", "label": "Dimensions" },
         { "type": "text", "id": "artist", "label": "Artiste" },
-        { "type": "text", "id": "edition", "label": "Édition (sous Dimensions et Artiste)", "info": "Ex. : 100 exemplaires numérotés, fournis avec un certificat d’authenticité signé." },
+        { "type": "text", "id": "edition", "label": "Édition", "info": "Ex. : 100 exemplaires numérotés" },
+        { "type": "text", "id": "certificate", "label": "Authenticité", "info": "Ex. : Certificat signé" },
         { "type": "text", "id": "story_title", "label": "Récit · titre" },
         { "type": "richtext", "id": "story", "label": "Récit · texte" },
         { "type": "range", "id": "story_image", "label": "Récit · photo du produit n°", "min": 1, "max": 12, "step": 1, "default": 4 },
