@@ -140,76 +140,132 @@
     {%- if t != blank -%}{{ part }}</p>{%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
-<div class="sl sl-pdp">
-  <section class="sl-wrap sl-pdp-top">
-    <div class="sl-gal" data-sl-gallery>
-      <div class="sl-thumbs" role="tablist" aria-label="Choisir une photo">
-        {%- for m in images -%}
-          <button type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Photo {{ forloop.index }}{% if m.alt != blank %} : {{ m.alt | escape }}{% endif %}"
-            data-src="{{ m.preview_image | image_url: width: 1800 }}" data-srcset="{{ m.preview_image | image_url: width: 900 }} 900w, {{ m.preview_image | image_url: width: 1400 }} 1400w, {{ m.preview_image | image_url: width: 1800 }} 1800w" data-alt="{{ m.alt | default: product.title | escape }}">
-            {{- m.preview_image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', decoding: 'async', widths: '80, 160', sizes: '72px' -}}
-          </button>
-        {%- endfor -%}
-      </div>
-      <div class="sl-stage">
-        {%- assign first = images.first -%}
-        {%- if first -%}
-          {%- assign first_alt = first.alt | default: product.title -%}
-          {{- first.preview_image | image_url: width: 1800 | image_tag: alt: first_alt, loading: 'eager', fetchpriority: 'high', decoding: 'async', widths: '900, 1400, 1800', sizes: '(min-width: 1024px) 50vw, 100vw' -}}
-        {%- endif -%}
+<div class="sl sl-pdp sl2-pdp-page">
+  {%- comment -%} One screen: gallery on the left (vertical thumbnails, white glass arrows, counter), everything needed to buy on the right {%- endcomment -%}
+  <section class="sl2-pdp">
+    <div class="sl2-pdp-gal" data-sl2-gal>
+      <div class="sl2-pdp-main">
+        <div class="sl2-pdp-track" tabindex="0" role="region" aria-label="Photos du produit" data-sl2-track>
+          {%- for m in images -%}
+            {%- assign m_alt = m.alt | default: product.title -%}
+            {%- assign ar = m.preview_image.aspect_ratio | default: 1 -%}
+            {%- assign pk = false -%}
+            {%- if ar > 0.94 and ar < 1.06 -%}{%- assign pk = true -%}{%- endif -%}
+            {%- capture m_class -%}{% if pk %}is-pk{% endif %}{%- endcapture -%}
+            {%- if forloop.first -%}
+              {{- m.preview_image | image_url: width: 1800 | image_tag: alt: m_alt, class: m_class, loading: 'eager', fetchpriority: 'high', decoding: 'async', widths: '900, 1400, 1800, 2400', sizes: '(min-width: 1024px) 46vw, 100vw' -}}
+            {%- else -%}
+              {{- m.preview_image | image_url: width: 1800 | image_tag: alt: m_alt, class: m_class, loading: 'lazy', decoding: 'async', widths: '900, 1400, 1800, 2400', sizes: '(min-width: 1024px) 46vw, 100vw' -}}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
         {%- if images.size > 1 -%}
-          <div class="sl-ctl">
-            <span class="sl-count sl-glass" data-sl-count>1 / {{ images.size }}</span>
-            <button class="sl-arrow sl-glass" type="button" data-sl-prev aria-label="Photo précédente">{% render 'sl-icon', name: 'arrow-left' %}</button>
-            <button class="sl-arrow sl-glass" type="button" data-sl-next aria-label="Photo suivante">{% render 'sl-icon', name: 'arrow' %}</button>
-          </div>
+          <button class="sl2-pdp-arr sl2-pdp-arr--prev" type="button" data-sl2-prev aria-label="Photo précédente">{% render 'sl-icon', name: 'arrow-left' %}</button>
+          <button class="sl2-pdp-arr sl2-pdp-arr--next" type="button" data-sl2-next aria-label="Photo suivante">{% render 'sl-icon', name: 'arrow' %}</button>
+          <span class="sl2-pdp-count" data-sl2-count aria-live="polite">1 / {{ images.size }}</span>
         {%- endif -%}
       </div>
-    </div>
-
-    <div class="sl-buy">
-      <h1>{{ product.title }}</h1>
-      <p class="sl-price">{{ current_variant.price | money_without_trailing_zeros }}</p>
-      {%- if lead != blank and product.description contains lead -%}<p class="sl-first">{{ lead }}</p>{%- endif -%}
-      <div class="sl-desc">{{ desc }}</div>
-      {%- form 'product', product, class: 'sl-buy-form' -%}
-        {%- if product.variants.size == 1 -%}
-          <input type="hidden" name="id" value="{{ current_variant.id }}">
-        {%- else -%}
-          <label class="sl-sr" for="sl-variant-{{ section.id }}">Option</label>
-          <select id="sl-variant-{{ section.id }}" name="id" class="sl-variant">
-            {%- for v in product.variants -%}
-              <option value="{{ v.id }}"{% if v == current_variant %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }} · {{ v.price | money_without_trailing_zeros }}</option>
-            {%- endfor -%}
-          </select>
-        {%- endif -%}
-        <button class="sl-cta" type="submit"{% unless current_variant.available %} disabled{% endunless %}>
-          {%- if current_variant.available -%}<span>Ajouter au panier</span>{% render 'sl-icon', name: 'arrow' %}{%- else -%}<span>Épuisé</span>{%- endif -%}
-        </button>
-        {%- liquid
-          assign _ship = false
-          for sp in section.settings.ship_products
-            if sp.id == product.id
-              assign _ship = true
-              break
-            endif
-          endfor
-        -%}
-        {%- if _ship and section.settings.ship_note != blank -%}
-          <p class="sl-ship-note">{{ section.settings.ship_note }}</p>
-        {%- endif -%}
-        {%- if section.settings.show_express and current_variant.available -%}
-          <div class="sl-express">{{ form | payment_button }}</div>
-        {%- endif -%}
-      {%- endform -%}
-      {%- if f_dim != blank or f_artist != blank -%}
-        <dl class="sl-facts">
-          {%- if f_dim != blank -%}<div><dt>Dimensions</dt><dd>{{ f_dim }}</dd></div>{%- endif -%}
-          {%- if f_artist != blank -%}<div><dt>Artiste</dt><dd>{{ f_artist }}</dd></div>{%- endif -%}
-        </dl>
+      {%- if images.size > 1 -%}
+        <div class="sl2-pdp-th" aria-label="Choisir une photo">
+          {%- for m in images -%}
+            <button type="button" aria-label="Photo {{ forloop.index }}{% if m.alt != blank %} : {{ m.alt | escape }}{% endif %}"{% if forloop.first %} aria-current="true"{% endif %}>
+              {{- m.preview_image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', decoding: 'async', widths: '80, 160', sizes: '56px' -}}
+            </button>
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
+
+    <div class="sl2-pdp-info">
+      <div class="sl2-pdp-in">
+        <h1 class="sl2-pdp-ttl">{{ product.title }}</h1>
+        <p class="sl2-pdp-pr">{{ current_variant.price | money_without_trailing_zeros }}</p>
+        {%- if section.settings.made_in != blank -%}
+          <p class="sl2-pdp-mif"><span aria-hidden="true"></span>{{ section.settings.made_in }}</p>
+        {%- endif -%}
+        <div class="sl2-pdp-desc">
+          {%- if lead != blank and product.description contains lead -%}<p class="sl2-pdp-lead">{{ lead }}</p>{%- endif -%}
+          {{ desc }}
+        </div>
+        {%- form 'product', product, class: 'sl2-pdp-form' -%}
+          {%- if product.variants.size == 1 -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+          {%- else -%}
+            <label class="sl-sr" for="sl-variant-{{ section.id }}">Option</label>
+            <select id="sl-variant-{{ section.id }}" name="id" class="sl-variant sl2-pdp-variant">
+              {%- for v in product.variants -%}
+                <option value="{{ v.id }}"{% if v == current_variant %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }} · {{ v.price | money_without_trailing_zeros }}</option>
+              {%- endfor -%}
+            </select>
+          {%- endif -%}
+          <button class="sl2-pdp-cta" type="submit"{% unless current_variant.available %} disabled{% endunless %}>
+            {%- if current_variant.available -%}<span>Ajouter au panier</span>{% render 'sl-icon', name: 'arrow' %}{%- else -%}<span>Épuisé</span>{%- endif -%}
+          </button>
+          {%- liquid
+            assign _ship = false
+            for sp in section.settings.ship_products
+              if sp.id == product.id
+                assign _ship = true
+                break
+              endif
+            endfor
+          -%}
+          {%- if _ship and section.settings.ship_note != blank -%}
+            <p class="sl-ship-note">{{ section.settings.ship_note }}</p>
+          {%- endif -%}
+          {%- if section.settings.show_express and current_variant.available -%}
+            <div class="sl-express">{{ form | payment_button }}</div>
+          {%- endif -%}
+        {%- endform -%}
+        {%- if f_dim != blank or f_artist != blank -%}
+          <dl class="sl2-pdp-facts">
+            {%- if f_dim != blank -%}<dt>Dimensions</dt><dd>{{ f_dim }}</dd>{%- endif -%}
+            {%- if f_artist != blank -%}<dt>Artiste</dt><dd>{{ f_artist }}</dd>{%- endif -%}
+          </dl>
+        {%- endif -%}
+      </div>
+    </div>
   </section>
+
+  {%- comment -%} Second screen: the story, photo left and text right, full viewport height {%- endcomment -%}
+  {%- if f_story_title != blank -%}
+    {%- assign idx = info.settings.story_image | default: 4 | minus: 1 -%}
+    {%- liquid
+      comment
+        Story photo: an image picked in the editor, else the theme file, else the product photo whose file name contains "-sud" (e.g. Moucadou-50-Aube-sud.jpg), else the default theme file, else product photo n°
+      endcomment
+      assign sud_img = nil
+      for m in images
+        assign _src = m.preview_image.src | downcase
+        if _src contains '-sud.' or _src contains '_sud.' or _src contains '-sud-' or _src contains '-sud_'
+          assign sud_img = m
+          break
+        endif
+      endfor
+    -%}
+    <section class="sl2-pdp-story">
+      <div class="sl2-pdp-story-im">
+        {%- if info and info.settings.story_image_override != blank -%}
+          {%- render 'sl-img', image: info.settings.story_image_override, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
+        {%- elsif info and info.settings.story_image_file != blank -%}
+          {%- render 'sl-img', fb: info.settings.story_image_file, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
+        {%- elsif sud_img -%}
+          {%- assign sud_alt = sud_img.alt | default: product.title -%}
+          {{- sud_img.preview_image | image_url: width: 1600 | image_tag: alt: sud_alt, loading: 'lazy', decoding: 'async', widths: '600, 1000, 1600, 2200', sizes: '(min-width: 1024px) 50vw, 100vw' -}}
+        {%- elsif info and info.settings.story_image_fb != blank -%}
+          {%- render 'sl-img', fb: info.settings.story_image_fb, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
+        {%- elsif images[idx] -%}
+          {%- assign story_img = images[idx] -%}
+          {%- assign story_alt = story_img.alt | default: product.title -%}
+          {{- story_img.preview_image | image_url: width: 1600 | image_tag: alt: story_alt, loading: 'lazy', decoding: 'async', widths: '600, 1000, 1600, 2200', sizes: '(min-width: 1024px) 50vw, 100vw' -}}
+        {%- endif -%}
+      </div>
+      <div class="sl2-pdp-story-copy">
+        <h2>{{ f_story_title }}</h2>
+        {{ f_story }}
+      </div>
+    </section>
+  {%- endif -%}
 
   {%- comment -%} Origin chain: steps assigned to this product replace the general chain (blocks with no product). {%- endcomment -%}
   {%- assign all_steps = section.blocks | where: 'type', 'origin' -%}
@@ -219,7 +275,7 @@
   {%- if own_count > 0 -%}{%- assign chain_n = own_count -%}{%- else -%}{%- assign chain_n = gen_count -%}{%- endif -%}
   {%- assign steps = all_steps -%}
   {%- if steps.size > 0 -%}
-    <section class="sl-wrap sl-origine">
+    <section class="sl-wrap sl-origine sl2-pdp-sec">
       <h2>{{ section.settings.origin_heading }}</h2>
       <ol class="sl-chain" style="--chain-n: {{ chain_n }}">
         {%- for block in steps -%}
@@ -234,46 +290,9 @@
     </section>
   {%- endif -%}
 
-  {%- if f_story_title != blank -%}
-    {%- assign idx = info.settings.story_image | default: 4 | minus: 1 -%}
-    <section class="sl-wrap sl-legend">
-      {%- liquid
-        comment
-          Story photo: an image picked in the editor, else the product photo whose file name contains "-sud" (e.g. Moucadou-50-Aube-sud.jpg), else the theme file, else product photo n°
-        endcomment
-        assign sud_img = nil
-        for m in images
-          assign _src = m.preview_image.src | downcase
-          if _src contains '-sud.' or _src contains '_sud.' or _src contains '-sud-' or _src contains '-sud_'
-            assign sud_img = m
-            break
-          endif
-        endfor
-      -%}
-      {%- if info and info.settings.story_image_override != blank -%}
-        {%- render 'sl-img', image: info.settings.story_image_override, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
-      {%- elsif info and info.settings.story_image_file != blank -%}
-        {%- render 'sl-img', fb: info.settings.story_image_file, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
-      {%- elsif sud_img -%}
-        {%- assign sud_alt = sud_img.alt | default: product.title -%}
-        {{- sud_img.preview_image | image_url: width: 1600 | image_tag: alt: sud_alt, loading: 'lazy', decoding: 'async', widths: '600, 1000, 1600', sizes: '(min-width: 1024px) 50vw, 100vw' -}}
-      {%- elsif info and info.settings.story_image_fb != blank -%}
-        {%- render 'sl-img', fb: info.settings.story_image_fb, alt: product.title, sizes: '(min-width: 1024px) 50vw, 100vw' -%}
-      {%- elsif images[idx] -%}
-        {%- assign story_img = images[idx] -%}
-        {%- assign story_alt = story_img.alt | default: product.title -%}
-        {{- story_img.preview_image | image_url: width: 1600 | image_tag: alt: story_alt, loading: 'lazy', decoding: 'async', widths: '600, 1000, 1600', sizes: '(min-width: 1024px) 50vw, 100vw' -}}
-      {%- endif -%}
-      <div class="sl-copy">
-        <h2>{{ f_story_title }}</h2>
-        {{ f_story }}
-      </div>
-    </section>
-  {%- endif -%}
-
   {%- if section.settings.show_related -%}
     {%- assign rel_max = section.settings.related_count | default: 4 -%}
-    <section class="sl-wrap sl-related sl-related--v2">
+    <section class="sl-wrap sl-related sl-related--v2 sl2-pdp-sec">
       <h2>{{ section.settings.related_heading }}</h2>
       <div class="sl2-rel">
         {%- assign shown = 0 -%}
@@ -302,6 +321,7 @@
   "settings": [
     { "type": "inline_richtext", "id": "ship_note", "label": "Message d’expédition (sous le bouton Ajouter au panier)", "info": "Mettez la date en gras pour la faire ressortir.", "default": "Expédition courant décembre. Commandez avant le <strong>18 décembre</strong> pour Noël." },
     { "type": "product_list", "id": "ship_products", "label": "Produits concernés", "limit": 20 },
+    { "type": "text", "id": "made_in", "label": "Ligne sous le prix", "default": "100 % fabriqué en France, à partir de cocons de soie français" },
     { "type": "text", "id": "lead", "label": "Accroche (première phrase de la description, mise en avant)", "default": "Le premier carré de soie française depuis le siècle dernier." },
     { "type": "checkbox", "id": "show_express", "label": "Paiement express (Apple Pay, Shop Pay…)", "default": true },
     { "type": "text", "id": "origin_heading", "label": "Origine · titre", "default": "Origine" },
