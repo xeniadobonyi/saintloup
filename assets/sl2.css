@@ -477,3 +477,12 @@ html .sl-hdr,html.sl-solid .sl-hdr{box-shadow:none!important}
   .sl2-pdp-gal{position:sticky;top:var(--sl-hh,72px);height:var(--pdp-h);align-self:start}
   .sl2-pdp-info{overflow:visible}
 }
+/* story (option 1, larger): framed 4:5 photo across half the content width, text in a calm column, more air around */
+@media (min-width:1024px){
+  .sl2-pdp-story{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;height:auto;min-height:0;margin-top:calc(var(--sl2-sec) * 1.5);padding:0 var(--sl2-gut)}
+  .sl2-pdp-story-im{grid-column:1/span 6;height:auto;background:none}
+  .sl2-pdp-story-im img{height:auto;aspect-ratio:4/5;max-height:calc(100svh - var(--sl-hh,72px) - 48px);object-fit:cover}
+  .sl2-pdp-story-copy{grid-column:8/span 4;padding:0}
+  .sl2-pdp-story-copy p{max-width:28em}
+}
+@media (max-width:1023px){.sl2-pdp-story{margin-top:var(--sl2-sec)}.sl2-pdp-story-im{padding:0 var(--sl2-gut)}}
