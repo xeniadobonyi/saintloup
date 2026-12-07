@@ -459,3 +459,11 @@ html .sl-hdr,html.sl-solid .sl-hdr{box-shadow:none!important}
 .sl2-pdp-form{margin-top:0}
 @media (min-width:1024px) and (max-height:800px){.sl2-pdp-desc{margin-bottom:48px!important}}
 @media (max-width:1023px){.sl2-pdp-desc{margin-bottom:40px!important}}
+
+/* ---------- Savoir-faire, Inspiration, Histoire, Presse: same two typefaces, no spaced capitals ---------- */
+:root{--sl-serif:var(--sl2-body)}
+.sl{font-family:var(--sl2-body)}
+.sl h1,.sl h2,.sl h3,.sl-chapter .sl-yr,.sl-sf-steps .sl-num,.sl-hi-intro .sl-big,.sl-hi-close p,.sl-page-intro .sl-lede,.sl-sf-steps .sl-hd h2,.sl-sf-steps .sl-hd h3{font-family:var(--sl2-title)!important;font-weight:400!important;letter-spacing:0!important}
+.sl-caps,.sl-eyebrow,.sl-sf-steps .sl-loc,.sl-col-year .sl-cd,.sl-cur,.sl-hi-more .sl-c a,.sl-express .shopify-payment-button__button--unbranded,#shopify-pc__prefs .shopify-pc__prefs__dialog h2{letter-spacing:0!important;text-transform:none!important}
+.sl-hdr{letter-spacing:0;text-transform:none}
+.sl-eyebrow,.sl-sf-steps .sl-loc{color:var(--sl2-grey)}

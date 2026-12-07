@@ -102,8 +102,8 @@ body {
 @media (max-width: 699px) {
   :root {
     --sl-hh: 64px;
-    --sl-gut-l: max(20px, env(safe-area-inset-left, 0px));
-    --sl-gut-r: max(20px, env(safe-area-inset-right, 0px));
+    --sl-gut-l: max(24px, env(safe-area-inset-left, 0px));
+    --sl-gut-r: max(24px, env(safe-area-inset-right, 0px));
   }
 }
 body::before {
@@ -130,7 +130,7 @@ html.sl-solid body::before {
   text-transform: uppercase;
   text-decoration: none;
   border-bottom: 1px solid currentColor;
-  padding-bottom: 4px;
+  padding-bottom: 8px;
   display: inline-block;
   transition: border-color 0.4s ease;
 }
@@ -155,8 +155,8 @@ a:hover > .sl-caps {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 16px;
-  padding-left: calc(var(--sl-gut-l) - 10px);
-  padding-right: calc(var(--sl-gut-r) - 10px);
+  padding-left: calc(var(--sl-gut-l) - 8px);
+  padding-right: calc(var(--sl-gut-r) - 8px);
   color: #fff;
   font-size: var(--fs-1);
   letter-spacing: 0.18em;
@@ -189,13 +189,13 @@ html.sl-solid .sl-hdr svg {
 }
 .sl-nav {
   display: flex;
-  gap: 4px 36px;
-  padding-left: 10px;
+  gap: 8px 40px;
+  padding-left: 8px;
 }
 .sl-drawer nav a,
 .sl-nav a {
   text-decoration: none;
-  padding: 12px 0;
+  padding: 16px 0;
 }
 .sl-nav a:hover {
   opacity: 0.65;
@@ -247,7 +247,7 @@ html.sl-solid .sl-logo {
   font: inherit;
   letter-spacing: 0.18em;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 16px;
 }
 @media (max-width: 1023px) {
   .sl-cur,
@@ -269,7 +269,7 @@ html.sl-solid .sl-logo {
   z-index: 60;
   background: var(--sl-bg);
   color: var(--sl-ink);
-  padding: calc(env(safe-area-inset-top, 0) + 12px) var(--sl-gut-r) calc(env(safe-area-inset-bottom, 0) + 32px) var(--sl-gut-l);
+  padding: calc(env(safe-area-inset-top, 0) + 16px) var(--sl-gut-r) calc(env(safe-area-inset-bottom, 0) + 32px) var(--sl-gut-l);
 }
 .sl-drawer[hidden] {
   display: none;
@@ -281,13 +281,13 @@ html.sl-solid .sl-logo {
   height: calc(var(--sl-hh) - 12px);
 }
 .sl-drawer nav {
-  gap: 6px;
+  gap: 8px;
   margin-top: 48px;
 }
 .sl-drawer nav a {
   font-size: var(--fs-5);
   line-height: 1.3;
-  padding: 6px 0;
+  padding: 8px 0;
 }
 .sl-drawer-foot {
   margin-top: auto;
@@ -343,9 +343,9 @@ html.sl-solid .sl-logo {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   min-height: 48px;
-  padding: 0 22px;
+  padding: 0 24px;
   color: #fff;
   text-decoration: none;
   background: rgba(255, 255, 255, 0.18);
@@ -381,7 +381,7 @@ html.sl-solid .sl-logo {
   .sl-chip {
     top: calc(100svh - 72px);
     min-height: 44px;
-    padding: 0 18px;
+    padding: 0 16px;
   }
 }
 .sl-intro {
@@ -409,7 +409,7 @@ html.sl-solid .sl-logo {
   color: var(--sl-text);
 }
 .sl-intro .sl-note {
-  margin: 40px 0 12px;
+  margin: 40px 0 16px;
   font-size: var(--fs-1);
   color: var(--sl-soft);
 }
@@ -425,7 +425,7 @@ html.sl-solid .sl-logo {
 @media (max-width: 699px) {
   .sl-intro {
     padding-block: 88px 88px;
-    gap: 28px;
+    gap: 32px;
   }
   .sl-intro h1 {
     font-size: var(--fs-5);
@@ -476,7 +476,7 @@ html.sl-solid .sl-logo {
   border: 0;
   width: 44px;
   height: 42px;
-  margin-right: 4px;
+  margin-right: 8px;
   cursor: pointer;
   color: var(--sl-ink);
   display: flex;
@@ -484,7 +484,7 @@ html.sl-solid .sl-logo {
   justify-content: center;
 }
 .sl-thanks {
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   font-size: var(--fs-1);
   font-style: italic;
 }
@@ -497,7 +497,7 @@ html.sl-solid .sl-logo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
   text-decoration: none;
   text-align: center;
 }
@@ -513,7 +513,7 @@ html.sl-solid .sl-logo {
 }
 .sl-product .sl-meta {
   display: flex;
-  gap: 4px;
+  gap: 8px;
 }
 .sl-claim p,
 .sl-product .sl-name {
@@ -524,14 +524,14 @@ html.sl-solid .sl-logo {
   font-size: var(--fs-2);
 }
 .sl-product .sl-ed {
-  margin-top: 4px;
+  margin-top: 8px;
   font-size: var(--fs-1);
   letter-spacing: 0.06em;
   color: var(--sl-text);
 }
 @media (max-width: 1023px) {
   .sl-products {
-    gap: 64px 20px;
+    gap: 64px 24px;
   }
   .sl-product .sl-name {
     font-size: var(--fs-2);
@@ -544,7 +544,7 @@ html.sl-solid .sl-logo {
     padding-bottom: 120px;
   }
   .sl-product {
-    gap: 18px;
+    gap: 16px;
   }
   .sl-product .sl-name {
     font-size: var(--fs-3);
@@ -556,7 +556,7 @@ html.sl-solid .sl-logo {
 .sl-claim img {
   width: 60px;
   height: auto;
-  margin: 0 auto 28px;
+  margin: 0 auto 32px;
 }
 .sl-claim p {
   margin: 0;
@@ -568,7 +568,7 @@ html.sl-solid .sl-logo {
   }
   .sl-claim img {
     width: 48px;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
   .sl-claim p {
     font-size: var(--fs-3);
@@ -587,7 +587,7 @@ html.sl-solid .sl-logo {
   min-width: 0;
 }
 .sl-story .sl-copy p {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
 }
 .sl-story .sl-copy p:last-of-type {
   margin-bottom: 48px;
@@ -615,17 +615,17 @@ html.sl-solid .sl-logo {
   .sl-story {
     grid-template-columns: 1fr;
     gap: 48px;
-    padding-bottom: 140px;
+    padding-bottom: 144px;
   }
   .sl-story .sl-copy {
     max-width: 600px;
   }
   .sl-story h2 {
     font-size: var(--fs-4);
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
   .sl-story.sl-tight {
-    padding-bottom: 100px;
+    padding-bottom: 104px;
   }
 }
 @media (max-width: 699px) {
@@ -639,7 +639,7 @@ html.sl-solid .sl-logo {
     font-size: var(--fs-4);
   }
   .sl-story .sl-copy p:last-of-type {
-    margin-bottom: 36px;
+    margin-bottom: 40px;
   }
 }
 .sl-process .sl-more {
@@ -665,7 +665,7 @@ html.sl-solid .sl-logo {
 .sl-steps .sl-t {
   display: flex;
   align-items: baseline;
-  gap: 14px;
+  gap: 16px;
 }
 .sl-steps .sl-n {
   font-size: var(--fs-1);
@@ -675,14 +675,14 @@ html.sl-solid .sl-logo {
   font-size: var(--fs-3);
 }
 .sl-steps p {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font-size: var(--fs-1);
   line-height: 1.55;
   color: var(--sl-text);
 }
 @media (max-width: 1023px) {
   .sl-steps {
-    gap: 48px 20px;
+    gap: 48px 24px;
   }
   .sl-process {
     padding-bottom: 200px;
@@ -701,10 +701,10 @@ html.sl-solid .sl-logo {
   }
   .sl-process h2 {
     font-size: var(--fs-4);
-    margin-bottom: 36px;
+    margin-bottom: 40px;
   }
   .sl-steps figcaption {
-    margin-top: 18px;
+    margin-top: 16px;
   }
   .sl-steps .sl-h {
     font-size: var(--fs-2);
@@ -761,9 +761,9 @@ html.sl-solid .sl-logo {
   bottom: 24px;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   min-height: 46px;
-  padding: 0 20px;
+  padding: 0 24px;
   color: var(--sl-ink);
   text-decoration: none;
   background: rgba(252, 250, 245, 0.62);
@@ -866,7 +866,7 @@ html.sl-solid .sl-logo {
 .sl-foot nav a {
   color: #fff;
   text-decoration: none;
-  padding: 6px 0;
+  padding: 8px 0;
 }
 .sl-foot nav a:hover {
   color: #e6e1d6;
@@ -875,7 +875,7 @@ html.sl-solid .sl-logo {
   flex: 0 1 320px;
 }
 .sl-foot .sl-nl p {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: var(--fs-1);
 }
 .sl-foot .sl-field {
@@ -905,7 +905,7 @@ html.sl-solid .sl-logo {
     flex-direction: column-reverse;
     align-items: stretch;
     gap: 32px;
-    padding-top: 36px;
+    padding-top: 40px;
   }
   .sl-foot .sl-nl {
     flex: none;
@@ -927,13 +927,13 @@ html.sl-solid .sl-logo {
 .sl-gal {
   display: grid;
   grid-template-columns: 72px auto;
-  gap: 20px;
+  gap: 24px;
   min-width: 0;
 }
 .sl-thumbs {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   height: 0;
   min-height: 100%;
   overflow-y: auto;
@@ -946,7 +946,7 @@ html.sl-solid .sl-logo {
   align-items: stretch;
 }
 .sl-thumbs button {
-  padding: 0 0 4px;
+  padding: 0 0 8px;
   border: 0;
   border-bottom: 1px solid transparent;
   background: 0 0;
@@ -994,7 +994,7 @@ html.sl-solid .sl-logo {
   min-width: 56px;
   text-align: center;
   font-size: var(--fs-1);
-  padding: 11px 14px;
+  padding: 8px 16px;
   font-variant-numeric: tabular-nums;
 }
 .sl-stage .sl-arrow {
@@ -1019,11 +1019,11 @@ html.sl-solid .sl-logo {
   line-height: 1.05;
 }
 .sl-buy .sl-price {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   font-size: var(--fs-2);
 }
 .sl-buy .sl-first {
-  margin: 36px 0 0;
+  margin: 40px 0 0;
   font-size: var(--fs-2);
   line-height: 1.4;
 }
@@ -1033,7 +1033,7 @@ html.sl-solid .sl-logo {
   color: var(--sl-text);
 }
 .sl-cta {
-  margin-top: 36px;
+  margin-top: 40px;
   width: 100%;
   min-height: 56px;
   border: 0;
@@ -1056,7 +1056,7 @@ html.sl-solid .sl-logo {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 0;
+  padding: 16px 0;
   border-bottom: 1px solid #d9d4c9;
 }
 .sl-facts dt {
@@ -1092,7 +1092,7 @@ html.sl-solid .sl-logo {
   border-top: 1px solid #d9d4c9;
 }
 .sl-chain li {
-  padding: 28px 16px 0 0;
+  padding: 32px 16px 0 0;
 }
 .sl-chain li::before {
   content: "";
@@ -1136,17 +1136,17 @@ html.sl-solid .sl-logo {
 .sl-legend h2 {
   font-size: var(--fs-5);
   line-height: 1.15;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 .sl-legend p,
 .sl-sf-intro p {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   color: var(--sl-text);
 }
 .sl-related {
   max-width: 1120px;
   margin: 0 auto;
-  padding-block: 220px;
+  padding-block: 224px;
 }
 .sl-related .sl-grid {
   display: grid;
@@ -1198,7 +1198,7 @@ html.sl-solid .sl-logo {
   .sl-legend {
     grid-template-columns: 1fr;
     gap: 56px;
-    padding-block: 140px 0;
+    padding-block: 144px 0;
   }
   .sl-legend img {
     max-width: 520px;
@@ -1233,13 +1233,13 @@ html.sl-solid .sl-logo {
   }
   .sl-buy .sl-first {
     font-size: var(--fs-2);
-    margin-top: 28px;
+    margin-top: 32px;
   }
   .sl-buy .sl-body {
     font-size: var(--fs-1);
   }
   .sl-cta {
-    margin-top: 28px;
+    margin-top: 32px;
     min-height: 54px;
   }
   .sl-origine {
@@ -1253,7 +1253,7 @@ html.sl-solid .sl-logo {
   }
   .sl-chain {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 36px 0;
+    gap: 40px 0;
     border-top: 0;
   }
   .sl-chain li {
@@ -1279,7 +1279,7 @@ html.sl-solid .sl-logo {
     gap: 16px;
   }
   .sl-related .sl-product {
-    gap: 14px;
+    gap: 16px;
   }
   .sl-related .sl-product .sl-name {
     font-size: var(--fs-2);
@@ -1297,7 +1297,7 @@ html.sl-solid .sl-logo {
   font-style: italic;
 }
 .sl-eyebrow {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
   font-size: var(--fs-1);
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1322,7 +1322,7 @@ html.sl-solid .sl-logo {
   line-height: 1.05;
 }
 .sl-sf-intro p {
-  margin: 36px 0 0;
+  margin: 40px 0 0;
   max-width: 520px;
   font-size: var(--fs-2);
 }
@@ -1342,7 +1342,7 @@ html.sl-solid .sl-logo {
   padding-block: 160px 200px;
   display: flex;
   flex-direction: column;
-  gap: 140px;
+  gap: 144px;
 }
 .sl-sf-steps li {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -1366,7 +1366,7 @@ html.sl-solid .sl-logo {
 .sl-sf-steps .sl-hd {
   display: flex;
   align-items: baseline;
-  gap: 20px;
+  gap: 24px;
 }
 .sl-sf-steps .sl-num {
   font-size: var(--fs-5);
@@ -1377,11 +1377,11 @@ html.sl-solid .sl-logo {
   line-height: 1.15;
 }
 .sl-sf-steps p {
-  margin: 28px 0 0;
+  margin: 32px 0 0;
   color: var(--sl-text);
 }
 .sl-sf-steps .sl-loc {
-  padding-top: 14px;
+  padding-top: 16px;
   border-top: 1px solid #d9d4c9;
   font-size: var(--fs-1);
   letter-spacing: 0.16em;
@@ -1444,13 +1444,13 @@ html.sl-solid .sl-logo {
     font-size: var(--fs-5);
   }
   .sl-sf-steps .sl-hd {
-    gap: 14px;
+    gap: 16px;
   }
   .sl-sf-steps h2 {
     font-size: var(--fs-3);
   }
   .sl-sf-steps p {
-    margin-top: 18px;
+    margin-top: 16px;
   }
 }
 .sl-hi-hero {
@@ -1488,7 +1488,7 @@ html.sl-solid .sl-logo {
 .sl-hi-intro {
   max-width: 760px;
   margin: 0 auto;
-  padding-block: 160px 180px;
+  padding-block: 160px 184px;
   text-align: center;
 }
 .sl-hi-intro .sl-big {
@@ -1529,7 +1529,7 @@ html.sl-solid .sl-logo {
 }
 .sl-chapter p,
 .sl-hi-more .sl-c p {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   color: var(--sl-text);
 }
 .sl-chapter img {
@@ -1581,7 +1581,7 @@ html.sl-solid .sl-logo {
   gap: 32px 56px;
 }
 .sl-hi-more .sl-c .sl-note {
-  margin: 48px 0 12px;
+  margin: 48px 0 16px;
   font-size: var(--fs-2);
   color: var(--sl-text);
 }
@@ -1636,17 +1636,17 @@ html.sl-solid .sl-logo {
   .sl-chapter {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding-block: 28px 88px;
+    padding-block: 32px 88px;
   }
   .sl-chapter .sl-yr {
     font-size: var(--fs-5);
   }
   .sl-chapter h2 {
     font-size: var(--fs-4);
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
   .sl-chapter img {
-    margin-top: 36px;
+    margin-top: 40px;
   }
   .sl-hi-close {
     padding-block: 16px 120px;
@@ -1686,7 +1686,7 @@ html.sl-solid .sl-logo {
 .sl-in-orig {
   max-width: 1240px;
   margin: 0 auto;
-  padding-block: 140px 0;
+  padding-block: 144px 0;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 96px;
 }
@@ -1708,7 +1708,7 @@ html.sl-solid .sl-logo {
 }
 .sl-in-looks p,
 .sl-in-orig p {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   color: var(--sl-text);
 }
 .sl-in-looks {
@@ -1729,12 +1729,12 @@ html.sl-solid .sl-logo {
   object-fit: cover;
 }
 .sl-in-looks h2 {
-  margin: 28px 0 16px;
+  margin: 32px 0 16px;
   font-size: var(--fs-4);
   line-height: 1.15;
 }
 .sl-in-looks p {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   font-size: var(--fs-2);
 }
 @media (max-width: 1023px) {
@@ -1759,7 +1759,7 @@ html.sl-solid .sl-logo {
   }
   .sl-in-orig h2 {
     font-size: var(--fs-5);
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
   .sl-in-looks {
     gap: 64px;
@@ -1767,14 +1767,14 @@ html.sl-solid .sl-logo {
   }
   .sl-in-looks h2 {
     font-size: var(--fs-3);
-    margin: 20px 0 12px;
+    margin: 24px 0 16px;
   }
 }
 .sl-page-intro {
   max-width: 820px;
   margin: 0 auto;
   text-align: center;
-  padding-block: 140px 0;
+  padding-block: 144px 0;
 }
 .sl-page-intro h1 {
   font-size: var(--fs-5);
@@ -1811,7 +1811,7 @@ html.sl-solid .sl-logo {
   grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
   gap: 48px;
   border-top: 1px solid var(--sl-ink);
-  padding-top: 36px;
+  padding-top: 40px;
 }
 .sl-col-year h2 {
   font-size: var(--fs-5);
@@ -1828,8 +1828,8 @@ html.sl-solid .sl-logo {
 }
 .sl-col-year a {
   grid-template-columns: 150px minmax(0, 1fr) 20px;
-  gap: 36px;
-  padding: 28px 0;
+  gap: 40px;
+  padding: 32px 0;
   text-decoration: none;
 }
 .sl-col-year li:first-child a {
@@ -1887,7 +1887,7 @@ html.sl-solid .sl-logo {
   }
   .sl-col-year a {
     grid-template-columns: 130px minmax(0, 1fr) 20px;
-    gap: 28px;
+    gap: 32px;
   }
   .sl-col-year .sl-cl img {
     max-width: 120px;
@@ -1896,9 +1896,9 @@ html.sl-solid .sl-logo {
 @media (max-width: 699px) {
   .sl-col-year a {
     grid-template-columns: 88px minmax(0, 1fr);
-    gap: 18px;
+    gap: 16px;
     align-items: start;
-    padding: 22px 0;
+    padding: 24px 0;
   }
   .sl-col-year .sl-cl {
     height: 22px;
@@ -1966,7 +1966,7 @@ html.sl-solid .sl-logo {
 .sl-bo-more .sl-eyebrow {
   font-weight: 400;
   border-top: 1px solid #d9d4c9;
-  padding-top: 28px;
+  padding-top: 32px;
   margin-bottom: 40px;
 }
 .sl-bo-cards {
@@ -1988,7 +1988,7 @@ html.sl-solid .sl-logo {
     opacity 0.5s ease;
 }
 .sl-bo-cards .sl-t {
-  margin-top: 22px;
+  margin-top: 24px;
   font-size: var(--fs-3);
   line-height: 1.25;
   align-self: start;
@@ -1996,7 +1996,7 @@ html.sl-solid .sl-logo {
   transition: background-size 0.45s ease;
 }
 .sl-bo-cards .sl-s {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: var(--fs-1);
   color: var(--sl-soft);
 }
@@ -2009,7 +2009,7 @@ html.sl-solid .sl-logo {
     height: 72svh;
   }
   .sl-bo-more {
-    padding-block: 112px 140px;
+    padding-block: 112px 144px;
   }
   .sl-bo-cards {
     gap: 24px;
@@ -2051,7 +2051,7 @@ html.sl-solid .sl-logo {
   padding-bottom: 200px;
 }
 .sl-wear {
-  padding-bottom: 158px;
+  padding-bottom: 160px;
 }
 @media (max-width: 1023px) {
   .sl-claim,
@@ -2061,7 +2061,7 @@ html.sl-solid .sl-logo {
     padding-bottom: 160px;
   }
   .sl-wear {
-    padding-bottom: 119px;
+    padding-bottom: 120px;
   }
 }
 @media (max-width: 699px) {
@@ -2072,7 +2072,7 @@ html.sl-solid .sl-logo {
     padding-bottom: 112px;
   }
   .sl-wear {
-    padding-bottom: 71px;
+    padding-bottom: 72px;
   }
 }
 .sl-shop {
@@ -2105,7 +2105,7 @@ html.sl-solid .sl-logo {
   padding-block: 0 200px;
 }
 .sl-shop-nl .sl-note {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   font-size: var(--fs-1);
   color: var(--sl-soft);
 }
@@ -2127,7 +2127,7 @@ html.sl-solid .sl-logo {
   }
   .sl-page-intro .sl-lede {
     font-size: var(--fs-2);
-    margin-top: 20px;
+    margin-top: 24px;
   }
   .sl-shop {
     padding-top: 56px;
@@ -2194,7 +2194,7 @@ html.sl-solid .sl-cart .sl-count span {
   width: 100%;
 }
 .sl-express {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 .sl-express .shopify-payment-button__button {
   min-height: 54px;
@@ -2211,7 +2211,7 @@ html.sl-solid .sl-cart .sl-count span {
   text-transform: uppercase;
 }
 .sl-express .shopify-payment-button__more-options {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: var(--fs-1);
   color: var(--sl-soft);
   text-decoration: underline;
@@ -2223,9 +2223,9 @@ html.sl-solid .sl-cart .sl-count span {
 }
 .sl-variant {
   width: 100%;
-  margin-top: 28px;
+  margin-top: 32px;
   min-height: 48px;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 1px solid var(--sl-line);
   border-radius: 2px;
   background: #fff;
@@ -2290,7 +2290,7 @@ aaa .sl-pdp-top {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
   font-size: var(--fs-2);
   letter-spacing: 0.01em;
   text-transform: none;
@@ -2325,7 +2325,7 @@ aaa .sl-pdp-top {
   line-height: 1.55 !important;
 }
 #shopify-pc__banner .shopify-pc__banner__dialog {
-  padding: 28px 32px !important;
+  padding: 32px 32px !important;
 }
 #shopify-pc__banner .shopify-pc__banner__dialog h2,
 #shopify-pc__prefs .shopify-pc__prefs__dialog h2 {
@@ -2335,7 +2335,7 @@ aaa .sl-pdp-top {
   letter-spacing: 0.22em !important;
   text-transform: uppercase !important;
   color: #030302 !important;
-  margin: 0 0 10px !important;
+  margin: 0 0 8px !important;
 }
 #shopify-pc__banner .shopify-pc__banner__dialog p,
 #shopify-pc__prefs .shopify-pc__prefs__dialog p {
@@ -2354,7 +2354,7 @@ aaa .sl-pdp-top {
   font-size: var(--fs-1) !important;
   letter-spacing: 0.01em !important;
   min-height: 46px !important;
-  padding: 10px 26px !important;
+  padding: 8px 24px !important;
   border-radius: 2px !important;
   transition:
     background-color 0.35s ease,
@@ -2413,7 +2413,7 @@ aaa .sl-pdp-top {
 }
 @media (max-width: 699px) {
   #shopify-pc__banner .shopify-pc__banner__dialog {
-    padding: 22px 20px !important;
+    padding: 24px 24px !important;
   }
 }
 @media (min-width: 750px) {
@@ -2428,7 +2428,7 @@ aaa .sl-pdp-top {
     transform: none !important;
     flex-direction: column !important;
     align-items: stretch !important;
-    gap: 20px !important;
+    gap: 24px !important;
   }
   #shopify-pc__banner .shopify-pc__banner__dialog > div,
   #shopify-pc__banner .shopify-pc__banner__wrapper {
@@ -2441,7 +2441,7 @@ aaa .sl-pdp-top {
     flex-wrap: wrap !important;
     justify-content: flex-start !important;
     align-items: center !important;
-    gap: 12px !important;
+    gap: 16px !important;
     margin: 0 !important;
     width: 100% !important;
   }
@@ -2543,7 +2543,7 @@ html.sl-solid .sl-hdr {
     gap: 0;
     border-top: 0;
     position: relative;
-    padding-left: 26px;
+    padding-left: 24px;
   }
   .sl-chain::before {
     content: "";
@@ -2560,7 +2560,7 @@ html.sl-solid .sl-hdr {
     justify-content: space-between;
     align-items: baseline;
     gap: 16px;
-    padding: 11px 0;
+    padding: 8px 0;
   }
   .sl-chain li::before {
     left: -26px;
@@ -2581,8 +2581,8 @@ html.sl-solid .sl-hdr {
   flex-wrap: wrap;
   justify-content: center;
   align-items: baseline;
-  column-gap: 12px;
-  row-gap: 4px;
+  column-gap: 16px;
+  row-gap: 8px;
 }
 .sl-product .sl-ed {
   flex-basis: 100%;
@@ -2597,17 +2597,17 @@ html.sl-solid .sl-hdr {
   }
 }
 .sl-in-looks.sl-in-looks h2 {
-  margin: 28px 0 16px;
+  margin: 32px 0 16px;
 }
 @media (max-width: 699px) {
   .sl-in-looks.sl-in-looks h2 {
-    margin: 20px 0 12px;
+    margin: 24px 0 16px;
   }
 }
 .sl-press-logos {
   display: flex;
   flex-wrap: wrap;
-  margin: 4px 0 32px;
+  margin: 8px 0 32px;
 }
 .sl-press-logos a {
   display: flex;
@@ -2625,7 +2625,7 @@ html.sl-solid .sl-hdr {
 }
 @media (max-width: 699px) {
   .sl-press-logos {
-    gap: 22px 32px;
+    gap: 24px 32px;
     margin-bottom: 24px;
   }
   .sl-press-logos a {
@@ -2651,7 +2651,7 @@ html.sl-solid .sl-hdr {
 }
 @media (max-width: 699px) {
   .sl-press-logos {
-    gap: 24px 28px;
+    gap: 24px 32px;
   }
   .sl-press-logos a {
     height: 24px;
@@ -2663,7 +2663,7 @@ html.sl-solid .sl-hdr {
 .sl-press-logos {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 620px;
-  gap: 30px 48px;
+  gap: 32px 48px;
 }
 .sl-press-logos img {
   max-height: 26px;
@@ -2671,7 +2671,7 @@ html.sl-solid .sl-hdr {
 }
 @media (max-width: 699px) {
   .sl-press-logos {
-    gap: 24px 28px;
+    gap: 24px 32px;
   }
   .sl-press-logos img {
     max-height: 20px;
@@ -2696,7 +2696,7 @@ html.sl-solid .sl-hdr {
 @media (max-width: 699px) {
   .sl-looks {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     margin-inline: calc(var(--sl-gut-l) * -1) calc(var(--sl-gut-r) * -1);
@@ -2735,7 +2735,7 @@ html.sl-solid .sl-hdr {
     display: flex;
     justify-content: center;
     gap: 8px;
-    margin-top: 20px;
+    margin-top: 24px;
   }
   .sl-wear-dots span {
     width: 24px;
@@ -2793,12 +2793,12 @@ html.sl-solid .sl-hdr {
 /* Primary button */
 .sl-cta{min-height:56px!important;border-radius:2px!important;letter-spacing:.01em!important;text-transform:none!important}
 /* Caps link (Découvrir, Notre histoire…) */
-.sl-caps{letter-spacing:.22em!important;padding-bottom:4px!important;border-bottom-width:1px!important;transition:border-color var(--sl-t-ease)!important}
+.sl-caps{letter-spacing:.22em!important;padding-bottom:8px!important;border-bottom-width:1px!important;transition:border-color var(--sl-t-ease)!important}
 /* Text links: underline appears on hover */
 .sl-nav a,.sl-foot nav a,.sl-bo-cards .sl-t,.sl-drawer nav a{text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:6px!important;text-decoration-color:transparent!important;transition:text-decoration-color var(--sl-t-ease)!important;opacity:1!important;background:none!important}
 .sl-nav a:hover,.sl-foot nav a:hover,.sl-bo-cards a:hover .sl-t,.sl-drawer nav a:hover,.sl-nav a[aria-current="page"]{text-decoration-color:currentColor!important}
 /* Histoire "dans la presse" link becomes a caps link */
-.sl-hi-more .sl-c a{font-size:var(--sl-t-caps)!important;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;transition:border-color var(--sl-t-ease)}
+.sl-hi-more .sl-c a{font-size:var(--sl-t-caps)!important;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:8px;transition:border-color var(--sl-t-ease)}
 .sl-hi-more .sl-c a:hover{border-bottom-color:#C9C1B3}
 
 /* Wordmark (snippets/sl-wordmark.liquid): EB Garamond outlined to vector, hand-spaced.
