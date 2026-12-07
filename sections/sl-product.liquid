@@ -136,8 +136,8 @@
   endcomment
   assign f_edition = info.settings.edition
   assign f_cert = info.settings.certificate
-  if f_edition != blank
-    assign _eds = "100 exemplaires numérotés, accompagnés d’un certificat d’authenticité signé.|100 exemplaires numérotés, accompagnés d'un certificat d'authenticité signé.|100 exemplaires numérotés, accompagnés d&rsquo;un certificat d&rsquo;authenticité signé.|100 exemplaires numérotés, fournis avec un certificat d’authenticité signé.|100 exemplaires numérotés, fournis avec un certificat d'authenticité signé." | split: '|'
+  if f_edition != blank or f_cert != blank
+    assign _eds = "80 exemplaires numérotés, accompagnés d’un certificat d’authenticité signé.|80 exemplaires numérotés, accompagnés d'un certificat d'authenticité signé.|80 exemplaires numérotés, accompagnés d&rsquo;un certificat d&rsquo;authenticité signé.|80 exemplaires numérotés, accompagnés d&#39;un certificat d&#39;authenticité signé.|80 exemplaires numérotés, fournis avec un certificat d’authenticité signé.|80 exemplaires numérotés, fournis avec un certificat d'authenticité signé.|80 exemplaires numérotés, fournis avec un certificat d&rsquo;authenticité signé.|80 exemplaires numérotés, fournis avec un certificat d&#39;authenticité signé.|100 exemplaires numérotés, accompagnés d’un certificat d’authenticité signé.|100 exemplaires numérotés, accompagnés d'un certificat d'authenticité signé.|100 exemplaires numérotés, accompagnés d&rsquo;un certificat d&rsquo;authenticité signé.|100 exemplaires numérotés, accompagnés d&#39;un certificat d&#39;authenticité signé.|100 exemplaires numérotés, fournis avec un certificat d’authenticité signé.|100 exemplaires numérotés, fournis avec un certificat d'authenticité signé.|100 exemplaires numérotés, fournis avec un certificat d&rsquo;authenticité signé.|100 exemplaires numérotés, fournis avec un certificat d&#39;authenticité signé." | split: '|'
     for _e in _eds
       assign desc = desc | remove: _e
     endfor

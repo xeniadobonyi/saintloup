@@ -38,6 +38,8 @@
         "b_1": {
           "type": "info",
           "settings": {
+            "edition": "200 exemplaires numérotés, première édition",
+            "certificate": "Certificat signé",
             "product": "bandou-bandeau-de-soie",
             "lead": "Le premier bandeau de soie française depuis le siècle dernier.",
             "dimensions": "Environ 5.5 cm x 87 cm",
@@ -50,6 +52,8 @@
         "b_2": {
           "type": "info",
           "settings": {
+            "edition": "50 exemplaires numérotés, première réédition",
+            "certificate": "Certificat signé",
             "product": "carre",
             "dimensions": "Environ 70 cm x 70 cm",
             "artist": "Aline Zalko",
@@ -139,6 +143,8 @@
         "story_2": {
           "type": "info",
           "settings": {
+            "edition": "80 exemplaires numérotés",
+            "certificate": "Certificat signé",
             "product": "moucadou-50-aube-carre-de-soie-50-cm",
             "story_title": "Les lueurs du Sud brut",
             "story": "<p>Les lueurs du Sud brut portent la magie de la nature. Ces territoires sauvages qui scintillent quand ils s’endorment ou se réveillent, où les cours d’eau chuchotent encore la nuit pendant que le foin fume.</p><p>Les encres de Magali Cazo s’y répandent dans la clarté et dans la brume. Les paysages les plus naturels y expirent des humeurs surnaturelles.</p>",
@@ -148,6 +154,8 @@
         "story_3": {
           "type": "info",
           "settings": {
+            "edition": "80 exemplaires numérotés",
+            "certificate": "Certificat signé",
             "product": "moucadou-50-crepuscule-carre-de-soie-50-cm",
             "story_title": "Les lueurs du Sud brut",
             "story": "<p>Les lueurs du Sud brut portent la magie de la nature. Ces territoires sauvages qui scintillent quand ils s’endorment ou se réveillent, où les cours d’eau chuchotent encore la nuit pendant que le foin fume.</p><p>Les encres de Magali Cazo s’y répandent dans la clarté et dans la brume. Les paysages les plus naturels y expirent des humeurs surnaturelles.</p>",
@@ -157,6 +165,8 @@
         "story_4": {
           "type": "info",
           "settings": {
+            "edition": "80 exemplaires numérotés",
+            "certificate": "Certificat signé",
             "product": "moucadou-50-nuit-carre-de-soie-50-cm",
             "story_title": "Les lueurs du Sud brut",
             "story": "<p>Les lueurs du Sud brut portent la magie de la nature. Ces territoires sauvages qui scintillent quand ils s’endorment ou se réveillent, où les cours d’eau chuchotent encore la nuit pendant que le foin fume.</p><p>Les encres de Magali Cazo s’y répandent dans la clarté et dans la brume. Les paysages les plus naturels y expirent des humeurs surnaturelles.</p>",
