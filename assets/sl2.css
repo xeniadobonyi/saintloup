@@ -23,7 +23,8 @@
 .sl2-btn:hover{background:#3A352E}.sl2-btn:hover span{transform:translateX(4px)}
 
 /* header: glass over the hero, lowercase small-caps links */
-.sl-hdr .sl-nav a{font-family:var(--sl2-sc)!important;font-weight:600;text-transform:lowercase!important;letter-spacing:.09em!important;font-size:var(--fs-1)!important}
+.sl-hdr .sl-nav a{display:inline-block;font-family:var(--sl2-title)!important;font-weight:500;text-transform:none!important;letter-spacing:.01em!important;font-size:var(--fs-2)!important}
+.sl-hdr .sl-nav a::first-letter{text-transform:uppercase}
 @media (min-width:1100px){.sl-hdr .sl-nav{display:flex!important}.sl-hdr .sl-burger{display:none!important}}
 
 /* snow */
@@ -53,7 +54,8 @@
 /* ---------- Les pièces (Galerie) ---------- */
 .sl2-row{position:relative;padding-top:96px}
 .sl2-row-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:32px}
-.sl2-row-h h2{font-family:var(--sl2-sc)!important;font-weight:600;font-size:var(--fs-1)!important;letter-spacing:.12em!important;text-transform:lowercase}
+.sl2-row-h h2{font-family:var(--sl2-title)!important;font-weight:400;font-size:var(--fs-4)!important;line-height:1.1;letter-spacing:0!important;text-transform:none}
+.sl2-row-h h2::first-letter{text-transform:uppercase}
 .sl2-row-nav{display:flex;align-items:center;gap:8px}
 .sl2-row-nav .sl2-caps{margin-right:24px}
 .sl2-rn{width:44px;height:44px;border-radius:50%;border:1px solid #D9D4C9;background:transparent;cursor:pointer;position:relative}
@@ -363,8 +365,8 @@ html body #shopify-pc__prefs .shopify-pc__prefs__overlay{background:rgba(20,18,1
 .sl2-pdp-in{max-width:464px}
 .sl2-pdp-ttl{margin:0 0 8px;font-family:var(--sl2-title);font-weight:400;font-size:var(--fs-4);line-height:1.1;letter-spacing:0;text-wrap:balance;color:var(--sl2-ink)}
 .sl2-pdp-pr{margin:0 0 16px;font-family:var(--sl2-title);font-size:var(--fs-3);line-height:1.2;color:var(--sl2-ink)}
-.sl2-pdp-mif{display:flex;align-items:center;gap:8px;margin:0 0 24px;font-family:var(--sl2-sc);font-weight:600;font-size:var(--fs-1);line-height:1.4;letter-spacing:.09em;text-transform:lowercase;color:var(--sl2-ink)}
-.sl2-pdp-mif span{flex:none;width:7px;height:7px;border-radius:50%;background:var(--sl2-ink)}
+.sl2-pdp-mif{display:table;margin:0 0 24px;padding:8px 16px;background:var(--sl2-stone);font-family:var(--sl2-body);font-size:var(--fs-1);line-height:1.5;color:var(--sl2-ink)}
+.sl2-pdp-mif span{display:none}
 .sl2-pdp-desc{margin:0 0 24px;font-size:var(--fs-2);line-height:1.55;color:var(--sl2-text)}
 .sl2-pdp-desc p{margin:0 0 8px}
 .sl2-pdp-desc p:last-child{margin-bottom:0}
@@ -407,3 +409,11 @@ html body #shopify-pc__prefs .shopify-pc__prefs__overlay{background:rgba(20,18,1
   .sl2-pdp-story-copy{padding:48px var(--sl2-gut) 0}
 }
 @media (max-width:699px){.sl2-pdp-th{gap:8px}.sl2-pdp-arr--prev{left:8px}.sl2-pdp-arr--next{right:8px}.sl2-pdp-count{right:8px;bottom:8px}}
+
+/* PDP photos: a 4:5 portrait frame as tall as the screen, the information takes the rest */
+@media (min-width:1024px){
+  .sl2-pdp{grid-template-columns:auto minmax(0,1fr)}
+  .sl2-pdp-gal{height:100%}
+  .sl2-pdp-main{height:100%;aspect-ratio:4/5;max-width:calc(100vw - 568px)}
+}
+@media (max-width:1023px){.sl2-pdp-gal{height:auto}.sl2-pdp-main{aspect-ratio:4/5;width:100%}}
