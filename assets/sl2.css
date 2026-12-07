@@ -533,3 +533,34 @@ html body :is(.sl,.sl *,[class*="sl2-"],[class*="sl2-"] *,#shopify-pc__banner,#s
   .sl2-pdp-story-copy{grid-column:2;justify-self:center;padding:0;width:min(464px,calc(100% - 2 * clamp(32px,6vw,112px)))}
   .sl2-pdp-story-copy p{max-width:none}
 }
+/* story (A): photo and text as one group, 96px apart, centred on the page with equal margins */
+@media (min-width:1024px){
+  .sl2-pdp-story{display:flex;justify-content:center;align-items:center;gap:96px;padding:0 var(--sl2-gut)}
+  .sl2-pdp-story-im{flex:none;width:min(calc((100svh - var(--sl-hh,72px)) * .75 * .8),calc(50vw - 128px));max-width:none}
+  .sl2-pdp-story-copy{flex:0 1 464px;width:auto;padding:0}
+}
+
+/* ---------- Homepage hero, diptych: film left, still right, 16px of ivory between; the whole hero links to the piece ---------- */
+.sl2-hero--dp{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--sl2-ivory)}
+.sl2-hero--dp::after{display:none}
+.sl2-hero-h{position:relative;overflow:hidden;min-height:0}
+.sl2-hero-h > video,.sl2-hero-h > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.sl2-hero-h::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,15,.5),rgba(20,18,15,0) 55%),linear-gradient(to bottom,rgba(20,18,15,.25),rgba(20,18,15,0) 22%);pointer-events:none}
+.sl2-hero--dp .sl2-piece-a{z-index:2}
+.sl2-hero--dp .sl2-hero-tx{z-index:3}
+.sl2-hero--dp h1{max-width:calc(50vw - var(--sl2-gut) - 48px)}
+.sl2-hero--dp .sl2-hero-row.has-product .sl2-chip--btn{display:inline-flex}
+.sl2-hero--dp .sl2-hero-row.has-product .sl2-hero-tl{display:none}
+.sl2-hero-mchip{display:none}
+@media (max-width:699px){
+  .sl2-hero--dp{display:block;height:auto;min-height:0;overflow:visible}
+  .sl2-hero--dp .sl2-hero-h--film{height:100svh;min-height:560px}
+  .sl2-hero--dp .sl2-hero-h--still{margin-top:16px;aspect-ratio:4/5}
+  .sl2-hero--dp .sl2-piece-a{height:100svh;bottom:auto}
+  .sl2-hero--dp .sl2-hero-tx{top:calc(100svh - 40px);bottom:auto;transform:translateY(-100%)}
+  .sl2-hero--dp h1{max-width:13em}
+  .sl2-hero-mchip{display:block;position:absolute;z-index:3;left:var(--sl2-gut);right:var(--sl2-gut);bottom:24px}
+  .sl2-hero-mchip .sl2-chip{display:flex;width:100%}
+  .sl2-hero-mchip .sl2-chip-go{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){.sl2-hero--dp video{display:none}.sl2-hero-h--film{background:center/cover no-repeat}}
