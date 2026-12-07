@@ -131,6 +131,16 @@
     assign desc = desc | remove_first: lead | replace_first: '<p><br>', '<p>' | remove: '<p> </p>' | remove: '<p></p>'
   endif
   assign images = product.media | where: 'media_type', 'image'
+  comment
+    Edition line ("100 exemplaires numérotés…") shown under Dimensions / Artiste: the sentence is lifted out of the description so it is not said twice
+  endcomment
+  assign f_edition = info.settings.edition
+  if f_edition != blank
+    assign _eds = "100 exemplaires numérotés, accompagnés d’un certificat d’authenticité signé.|100 exemplaires numérotés, accompagnés d'un certificat d'authenticité signé.|100 exemplaires numérotés, accompagnés d&rsquo;un certificat d&rsquo;authenticité signé.|100 exemplaires numérotés, fournis avec un certificat d’authenticité signé.|100 exemplaires numérotés, fournis avec un certificat d'authenticité signé." | split: '|'
+    for _e in _eds
+      assign desc = desc | remove: _e
+    endfor
+  endif
 -%}
 {%- comment -%} drop paragraphs left empty once the lead sentence is lifted out {%- endcomment -%}
 {%- assign parts = desc | split: '</p>' -%}
@@ -225,6 +235,7 @@
             {%- if f_artist != blank -%}<dt>Artiste</dt><dd>{{ f_artist }}</dd>{%- endif -%}
           </dl>
         {%- endif -%}
+        {%- if f_edition != blank -%}<p class="sl2-pdp-ed">{{ f_edition }}</p>{%- endif -%}
       </div>
     </div>
   </section>
@@ -343,6 +354,7 @@
         { "type": "text", "id": "lead", "label": "Accroche (si différente)" },
         { "type": "text", "id": "dimensions", "label": "Dimensions" },
         { "type": "text", "id": "artist", "label": "Artiste" },
+        { "type": "text", "id": "edition", "label": "Édition (sous Dimensions et Artiste)", "info": "Ex. : 100 exemplaires numérotés, fournis avec un certificat d’authenticité signé." },
         { "type": "text", "id": "story_title", "label": "Récit · titre" },
         { "type": "richtext", "id": "story", "label": "Récit · texte" },
         { "type": "range", "id": "story_image", "label": "Récit · photo du produit n°", "min": 1, "max": 12, "step": 1, "default": 4 },

@@ -1,7 +1,7 @@
 /*
  * SAINT LOUP v2 — the "Noël" homepage, Collections, footer and information pages.
  * Loaded after saint-loup.css. Every rule is scoped to an sl2- class.
- * Type: Cormorant Garamond (titles), Cormorant SC (labels, lowercase small caps), EB Garamond (reading).
+ * Type: two faces only. Cormorant Garamond for titles, names, prices and the menu; EB Garamond for reading, labels and buttons.
  * Ground: ivory #FCFAF5 · stone #F1F0EC · ink #14120F. Glass on photos, ink on ivory.
  * One spacing step between sections: --sl2-sec (128px desktop, 80px mobile).
  * Type scale (ratio 1.25 on a 17px body), five sizes only: --fs-1 13.6 labels and captions, --fs-2 17 body,
@@ -429,3 +429,12 @@ html body #shopify-pc__prefs .shopify-pc__prefs__overlay{background:rgba(20,18,1
 .sl2-pdp-main{background:var(--sl2-stone)}
 /* facts labels: plain reading type, no small caps */
 .sl2-pdp-facts dt{font-family:var(--sl2-body);font-weight:400;letter-spacing:0;text-transform:none;color:var(--sl2-grey)}
+
+/* ---------- Two typefaces only: Cormorant Garamond for titles, names, prices and the menu; EB Garamond for everything else.
+   The spaced lowercase small caps (Cormorant SC) are retired: labels, buttons and captions read in plain EB Garamond. ---------- */
+:root{--sl2-sc:var(--sl2-body)}
+.sl2-caps,.sl2-btn,.sl2-sold,.sl2-field-txt,.sl2-signup-note,.sl2-sf-n,.sl2-ft-col h2,.sl2-plp-f button,.sl2-info-a h2 span,.sl2-info-a h3 span,.sl2-info-a h4,.sl2-info-toc a,.sl2-hero-tl,.sl2-pdp-cta,.sl2-pdp-facts dt,
+html body #shopify-pc__banner .shopify-pc__banner__btns button,html body #shopify-pc__prefs .shopify-pc__prefs__dialog button{font-family:var(--sl2-body)!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important}
+.sl2-ft-col h2{font-size:var(--fs-1)!important}
+.sl-pdp .sl2-pdp-sec h2,.sl-pdp .sl-origine .sl-chain .sl-k{font-family:var(--sl2-title)!important;font-weight:400}
+.sl2-pdp-ed{margin:16px 0 0;font-size:var(--fs-1);line-height:1.5;color:var(--sl2-ink)}
