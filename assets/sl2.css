@@ -525,3 +525,11 @@ html body :is(.sl,.sl *,[class*="sl2-"],[class*="sl2-"] *,#shopify-pc__banner,#s
 /* footer "Le Sud brut": back to its previous size (an intentional display exception) */
 .sl2-ft-line{font-size:40px!important}
 @media (max-width:699px){.sl2-ft-line{font-size:28px!important}}
+/* story aligned to the first screen's lines: photo meets the centre line (like the gallery),
+   text starts on the same left edge as the product information above */
+@media (min-width:1024px){
+  .sl2-pdp-story{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:0;padding:0}
+  .sl2-pdp-story-im{grid-column:1;justify-self:end}
+  .sl2-pdp-story-copy{grid-column:2;justify-self:center;padding:0;width:min(464px,calc(100% - 2 * clamp(32px,6vw,112px)))}
+  .sl2-pdp-story-copy p{max-width:none}
+}
