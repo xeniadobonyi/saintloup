@@ -427,3 +427,5 @@ html body #shopify-pc__prefs .shopify-pc__prefs__overlay{background:rgba(20,18,1
 /* thumbnails sit on the same ivory as the information; only the photo frame is stone */
 .sl2-pdp-gal{background:var(--sl2-ivory)}
 .sl2-pdp-main{background:var(--sl2-stone)}
+/* facts labels: plain reading type, no small caps */
+.sl2-pdp-facts dt{font-family:var(--sl2-body);font-weight:400;letter-spacing:0;text-transform:none;color:var(--sl2-grey)}
