@@ -195,6 +195,9 @@
         {%- if section.settings.made_in != blank -%}
           <p class="sl2-pdp-mif"><span aria-hidden="true"></span>{{ section.settings.made_in }}</p>
         {%- endif -%}
+        {%- if f_edition != blank -%}
+          <p class="sl2-pdp-mif sl2-pdp-mif--ed">{{ f_edition }}</p>
+        {%- endif -%}
         <div class="sl2-pdp-desc">
           {%- if lead != blank and product.description contains lead -%}<p class="sl2-pdp-lead">{{ lead }}</p>{%- endif -%}
           {{ desc }}
@@ -235,7 +238,6 @@
             {%- if f_artist != blank -%}<dt>Artiste</dt><dd>{{ f_artist }}</dd>{%- endif -%}
           </dl>
         {%- endif -%}
-        {%- if f_edition != blank -%}<p class="sl2-pdp-ed">{{ f_edition }}</p>{%- endif -%}
       </div>
     </div>
   </section>

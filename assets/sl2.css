@@ -438,9 +438,9 @@ html body #shopify-pc__prefs .shopify-pc__prefs__overlay{background:rgba(20,18,1
 html body #shopify-pc__banner .shopify-pc__banner__btns button,html body #shopify-pc__prefs .shopify-pc__prefs__dialog button{font-family:var(--sl2-body)!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important}
 .sl2-ft-col h2{font-size:var(--fs-1)!important}
 .sl-pdp .sl2-pdp-sec h2,.sl-pdp .sl-origine .sl-chain .sl-k{font-family:var(--sl2-title)!important;font-weight:400}
-.sl2-pdp-ed{margin:16px 0 0;font-size:var(--fs-1);line-height:1.5;color:var(--sl2-ink)}
 
 /* the original theme's type tokens follow the same five sizes */
 :root{--sl-t-display:var(--fs-5);--sl-t-h1:var(--fs-5);--sl-t-h2:var(--fs-4);--sl-t-h3:var(--fs-3);--sl-t-lead:var(--fs-3);--sl-t-body:var(--fs-2);--sl-t-small:var(--fs-1);--sl-t-caps:var(--fs-1)}
 @media (max-width:1023px){:root{--sl-t-display:var(--fs-5);--sl-t-h1:var(--fs-5);--sl-t-h2:var(--fs-4);--sl-t-h3:var(--fs-3)}}
 @media (max-width:699px){:root{--sl-t-display:var(--fs-5);--sl-t-h1:var(--fs-5);--sl-t-h2:var(--fs-4);--sl-t-h3:var(--fs-3);--sl-t-lead:var(--fs-3);--sl-t-body:var(--fs-2);--sl-t-small:var(--fs-1);--sl-t-caps:var(--fs-1)}}
+.sl2-pdp-mif:has(+ .sl2-pdp-mif--ed){margin-bottom:8px}
