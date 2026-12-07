@@ -228,7 +228,7 @@
           {%- if _ship and section.settings.ship_note != blank -%}
             <p class="sl-ship-note">{{ section.settings.ship_note }}</p>
           {%- endif -%}
-          {%- if section.settings.show_express and current_variant.available -%}
+          {%- if current_variant.available -%}
             <div class="sl-express">{{ form | payment_button }}</div>
           {%- endif -%}
         {%- endform -%}
@@ -340,7 +340,7 @@
     { "type": "product_list", "id": "ship_products", "label": "Produits concernés", "limit": 20 },
     { "type": "text", "id": "made_in", "label": "Ligne sous le prix", "default": "100 % fabriqué en France, à partir de cocons de soie français" },
     { "type": "text", "id": "lead", "label": "Accroche (première phrase de la description, mise en avant)", "default": "Le premier carré de soie française depuis le siècle dernier." },
-    { "type": "checkbox", "id": "show_express", "label": "Paiement express (Apple Pay, Shop Pay…)", "default": true },
+    { "type": "checkbox", "id": "show_express", "label": "Paiement express (toujours affiché)", "default": true },
     { "type": "text", "id": "origin_heading", "label": "Origine · titre", "default": "Origine" },
     { "type": "checkbox", "id": "show_related", "label": "Afficher les autres pièces", "default": true },
     { "type": "text", "id": "related_heading", "label": "Autres pièces · titre", "default": "Explorez d'autres pistes" },
