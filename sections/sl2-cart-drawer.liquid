@@ -3,13 +3,24 @@
   express payments, made-in-France line. Re-rendered by sl2.js through the Section Rendering API.
 {%- endcomment -%}
 {%- liquid
-  assign _ship = false
-  assign _handles = section.settings.ship_handles | newline_to_br | replace: '<br />', ',' | split: ','
+  comment
+    Delivery lines: each group's text shows once if any piece of that group is in the cart
+  endcomment
+  assign _a = false
+  assign _b = false
+  assign _ha = section.settings.ship_handles_a | newline_to_br | replace: '<br />', ',' | split: ','
+  assign _hb = section.settings.ship_handles | newline_to_br | replace: '<br />', ',' | split: ','
   for item in cart.items
-    for h in _handles
+    for h in _ha
       assign hh = h | strip
       if hh != blank and item.product.handle == hh
-        assign _ship = true
+        assign _a = true
+      endif
+    endfor
+    for h in _hb
+      assign hh = h | strip
+      if hh != blank and item.product.handle == hh
+        assign _b = true
       endif
     endfor
   endfor
@@ -52,7 +63,8 @@
       <div class="sl2-cart-foot">
         <p class="sl2-cart-sum"><span>Sous-total</span><b>{{ cart.total_price | money_without_trailing_zeros }}</b></p>
         <p class="sl2-cart-fine">Taxes incluses. Livraison calculée à l’étape suivante.</p>
-        {%- if _ship and section.settings.ship_note != blank -%}<p class="sl2-cart-ship">{{ section.settings.ship_note }}</p>{%- endif -%}
+        {%- if _a and section.settings.ship_note_a != blank -%}<p class="sl2-cart-ship">{{ section.settings.ship_note_a }}</p>{%- endif -%}
+        {%- if _b and section.settings.ship_note != blank -%}<p class="sl2-cart-ship">{{ section.settings.ship_note }}</p>{%- endif -%}
         <form action="{{ routes.cart_url }}" method="post">
           <button type="submit" name="checkout" class="sl2-cart-cta"><span>Paiement</span><span aria-hidden="true">→</span></button>
         </form>
@@ -67,8 +79,10 @@
 {
   "name": "SL2 · Panier (tiroir)",
   "settings": [
-    { "type": "text", "id": "ship_note", "label": "Note de livraison", "default": "Expédition courant décembre. Commandez avant le 18 décembre pour Noël." },
-    { "type": "textarea", "id": "ship_handles", "label": "Produits concernés par la note (handles, un par ligne)", "default": "grand-moucadou-90-carre-de-soie-90-cm\nmoucadou-50-aube-carre-de-soie-50-cm\nmoucadou-50-crepuscule-carre-de-soie-50-cm\nmoucadou-50-nuit-carre-de-soie-50-cm\necharpe-soie-laine" },
+    { "type": "text", "id": "ship_note_a", "label": "Livraison, groupe 1", "default": "Expédition en décembre ou janvier. Nous ne pouvons pas garantir une livraison avant Noël." },
+    { "type": "textarea", "id": "ship_handles_a", "label": "Produits du groupe 1 (handles, un par ligne)", "default": "grand-moucadou-90-carre-de-soie-90-cm\nmoucadou-50-aube-carre-de-soie-50-cm\nmoucadou-50-crepuscule-carre-de-soie-50-cm\nmoucadou-50-nuit-carre-de-soie-50-cm" },
+    { "type": "text", "id": "ship_note", "label": "Livraison, groupe 2", "default": "Expédition courant décembre. Commandez avant le 18 décembre pour Noël." },
+    { "type": "textarea", "id": "ship_handles", "label": "Produits du groupe 2 (handles, un par ligne)", "default": "echarpe-soie-laine\nbandou-bandeau-de-soie\ncarre" },
     { "type": "text", "id": "made_in", "label": "Ligne en bas du panier", "default": "100 % fabriqué en France, à partir de cocons de soie français" }
   ]
 }

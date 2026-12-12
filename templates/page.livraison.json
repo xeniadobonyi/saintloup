@@ -1,4 +1,13 @@
 {
-  "sections": { "main": { "type": "sl2-page", "settings": {} } },
-  "order": ["main"]
+  "sections": {
+    "main": {
+      "type": "sl2-page",
+      "settings": {
+        "content": "<p>Nous expédions les commandes par Colissimo ou Chronopost dans les jours qui suivent la commande. Comptez ensuite 2 à 3 jours ouvrés pour une livraison en France métropolitaine. Les frais et délais de livraison sont indiqués avant la validation de votre commande.</p><p><strong>Concernant Noël 2026</strong></p><ul><li>Pour le Bandou, le Moucadou 70 et le Fichou, commandez avant le 18 décembre pour avoir le temps de glisser les pièces sous le sapin.</li><li>Pour le Moucadou 90 et le Moucadou 50, nous ne pouvons pas garantir une expédition avant Noël en raison d’une épreuve traversée par notre imprimeur dans la Loire.</li></ul>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
 }

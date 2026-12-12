@@ -2,13 +2,15 @@
 <section class="sl sl2-info">
   <article class="sl2-info-a sl2-wrap">
     <h1>{{ page.title }}</h1>
-    {{ page.content }}
+    {%- if section.settings.content != blank -%}{{ section.settings.content }}{%- else -%}{{ page.content }}{%- endif -%}
   </article>
 </section>
 
 {% schema %}
 {
   "name": "SL2 · Page",
-  "settings": []
+  "settings": [
+    { "type": "richtext", "id": "content", "label": "Texte de la page", "info": "Laisser vide pour afficher le texte de la page saisi dans Shopify (Boutique en ligne > Pages)." }
+  ]
 }
 {% endschema %}
