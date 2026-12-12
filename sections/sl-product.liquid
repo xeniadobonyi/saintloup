@@ -195,8 +195,9 @@
       <div class="sl2-pdp-in">
         <h1 class="sl2-pdp-ttl">{{ product.title }}</h1>
         <p class="sl2-pdp-pr">{{ current_variant.price | money_without_trailing_zeros }}</p>
-        {%- if section.settings.made_in != blank -%}
-          <p class="sl2-pdp-mif"><span aria-hidden="true"></span>{{ section.settings.made_in }}</p>
+        {%- comment -%} Grey box under the price: this piece's delivery promise (set per product in its "Infos & récit" block) {%- endcomment -%}
+        {%- if info and info.settings.delivery != blank -%}
+          <p class="sl2-pdp-mif">{{ info.settings.delivery }}</p>
         {%- endif -%}
         <div class="sl2-pdp-desc">
           {%- if lead != blank and product.description contains lead -%}<p class="sl2-pdp-lead">{{ lead }}</p>{%- endif -%}
@@ -225,9 +226,7 @@
               endif
             endfor
           -%}
-          {%- if _ship and section.settings.ship_note != blank -%}
-            <p class="sl-ship-note">{{ section.settings.ship_note }}</p>
-          {%- endif -%}
+          {%- comment -%} The delivery line now lives in the grey box under the price {%- endcomment -%}
           {%- if current_variant.available -%}
             <div class="sl-express">{{ form | payment_button }}</div>
           {%- endif -%}
@@ -358,6 +357,7 @@
         { "type": "text", "id": "lead", "label": "Accroche (si différente)" },
         { "type": "text", "id": "dimensions", "label": "Dimensions" },
         { "type": "text", "id": "artist", "label": "Artiste" },
+        { "type": "text", "id": "delivery", "label": "Livraison (encadré gris sous le prix)", "info": "Ex. : Expédition courant décembre. Commandez avant le 18 décembre pour Noël." },
         { "type": "text", "id": "edition", "label": "Édition", "info": "Ex. : 100 exemplaires numérotés" },
         { "type": "text", "id": "certificate", "label": "Authenticité", "info": "Ex. : Certificat signé" },
         { "type": "text", "id": "story_title", "label": "Récit · titre" },
