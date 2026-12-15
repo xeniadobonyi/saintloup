@@ -608,3 +608,6 @@ html.sl2-cart-open .sl2-cart-panel{transform:none}
 .sl2-cart.is-busy .sl2-cart-panel{cursor:progress}
 .sl2-cart.is-busy .sl2-cart-body,.sl2-cart.is-busy .sl2-cart-foot{opacity:.6}
 @media (prefers-reduced-motion:reduce){.sl2-cart-panel,.sl2-cart-scrim{transition:none}}
+/* hero diptych: the two pictures touch, no ivory gap */
+.sl2-hero--dp{gap:0}
+@media (max-width:699px){.sl2-hero--dp .sl2-hero-h--still{margin-top:0}}
