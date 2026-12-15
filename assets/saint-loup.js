@@ -2,14 +2,20 @@
 (function () {
   var root = document.documentElement;
 
-  /* Header: transparent over the homepage hero, glass once the hero has scrolled away */
-  var hero = document.getElementById('sl-hero');
+  /* Header colour follows what is under it: white and transparent over dark photos and films
+     (sections marked data-hdr-tone="dark"), ink on ivory glass everywhere else */
   var hdr = document.getElementById('sl-hdr');
-  if (hero && hdr) {
+  var darks = [].slice.call(document.querySelectorAll('[data-hdr-tone="dark"]'));
+  if (hdr && darks.length) {
     var ticking = false;
     var update = function () {
       ticking = false;
-      root.classList.toggle('sl-solid', hero.getBoundingClientRect().bottom <= hdr.offsetHeight + 32);
+      var y = hdr.offsetHeight / 2, over = false;
+      for (var i = 0; i < darks.length; i++) {
+        var r = darks[i].getBoundingClientRect();
+        if (r.top <= y && r.bottom >= y) { over = true; break; }
+      }
+      root.classList.toggle('sl-solid', !over);
     };
     var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', onScroll, { passive: true });

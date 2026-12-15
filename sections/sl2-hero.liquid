@@ -1,6 +1,6 @@
 {%- assign _dp = false -%}
 {%- if section.settings.layout == 'diptych' and section.settings.video_fb != blank -%}{%- assign _dp = true -%}{%- endif -%}
-<section class="sl sl2-hero{% if _dp %} sl2-hero--dp{% endif %}">
+<section class="sl sl2-hero{% if _dp %} sl2-hero--dp{% endif %}" data-hdr-tone="dark">
   {%- assign _pos = section.settings.pos | default: '50% 50%' -%}
   {%- assign _st = 'object-position:' | append: _pos -%}
   {%- assign hp = section.settings.product -%}
