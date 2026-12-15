@@ -109,3 +109,12 @@
   new IntersectionObserver(function(es){ctaIn=es[0].isIntersecting;set()}).observe(cta);
   if(ft)new IntersectionObserver(function(es){ftIn=es[0].isIntersecting;set()}).observe(ft);
 })();
+/* Boutique on phones: dots follow the photo being shown */
+(function(){
+  document.querySelectorAll('.sl2-card-tr').forEach(function(tr){
+    var d=tr.parentNode.querySelector('.sl2-card-dots');if(!d)return;
+    var n=tr.querySelectorAll('img').length,dots=d.querySelectorAll('i');
+    for(var k=n;k<dots.length;k++)dots[k].remove();dots=d.querySelectorAll('i');
+    tr.addEventListener('scroll',function(){var i=Math.round(tr.scrollLeft/tr.clientWidth);dots.forEach(function(x,k){x.classList.toggle('on',k===i)})},{passive:true});
+  });
+})();
