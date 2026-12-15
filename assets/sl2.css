@@ -640,3 +640,8 @@ html.sl2-cart-open .sl2-cart-panel{transform:none}
 
 /* Hero with two photos: phones show only the first one */
 @media (max-width:699px){.sl2-hero--ph .sl2-hero-h--still{display:none}}
+/* Touch screens: no hover effects on product cards, so one tap opens the product (iOS waited for a second tap) */
+@media (hover:none),(pointer:coarse){
+  .sl2-card:hover .sl2-alt,.sl2-dp-o:hover .sl2-alt,.sl-product:hover .sl-swap .sl-alt{opacity:0!important}
+  .sl2-dp-o:hover .sl2-dp-im img,.sl-product:hover img,.sl-bo-cards a:hover img{transform:none!important;opacity:1!important}
+}

@@ -17,7 +17,7 @@
     var pa=sec.querySelector('.sl2-piece-a');
     function go2(i){Array.prototype.forEach.call(bg,function(b,k){b.classList.toggle('on',k===i)});Array.prototype.forEach.call(ch,function(x){var on=+x.dataset.i+off===i;x.classList.toggle('on',on);if(on&&pa)pa.href=x.getAttribute('href')});if(pa&&off&&i===0)pa.href=pa.dataset.default}
     go=go2;
-    Array.prototype.forEach.call(ch,function(x){var i=+x.dataset.i+off;x.addEventListener('mouseenter',function(){user=true;go(i)});x.addEventListener('focus',function(){user=true;go(i)})});
+    Array.prototype.forEach.call(ch,function(x){var i=+x.dataset.i+off;if(matchMedia('(hover: hover)').matches)x.addEventListener('mouseenter',function(){user=true;go(i)});x.addEventListener('focus',function(){user=true;go(i)})});
     var row=sec.querySelector('.sl2-chips');if(row&&off){row.addEventListener('mouseleave',function(){go(0)});row.addEventListener('focusout',function(e){if(!row.contains(e.relatedTarget))go(0)})}
     if(!matchMedia('(hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&bg.length>1){var cur=0;setInterval(function(){if(user)return;var r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;cur=(cur+1)%bg.length;go(cur)},3500)}
   });
