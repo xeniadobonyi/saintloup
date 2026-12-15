@@ -203,7 +203,7 @@
           {%- if lead != blank and product.description contains lead -%}<p class="sl2-pdp-lead">{{ lead }}</p>{%- endif -%}
           {{ desc }}
         </div>
-        {%- form 'product', product, class: 'sl2-pdp-form' -%}
+        {%- form 'product', product, class: 'sl2-pdp-form', id: 'sl2-pdp-form' -%}
           {%- if product.variants.size == 1 -%}
             <input type="hidden" name="id" value="{{ current_variant.id }}">
           {%- else -%}
@@ -231,6 +231,13 @@
             <div class="sl-express">{{ form | payment_button }}</div>
           {%- endif -%}
         {%- endform -%}
+        {%- if current_variant.available -%}
+          {%- comment -%} Phones: the add-to-cart button follows at the bottom of the screen while the main one is out of view {%- endcomment -%}
+          <div class="sl2-pdp-sticky" aria-hidden="true">
+            <span class="sl2-pdp-sticky-tx"><span class="sl2-pdp-sticky-n">{{ product.title | split: ' (' | first }}</span><span class="sl2-pdp-sticky-p">{{ current_variant.price | money_without_trailing_zeros }}</span></span>
+            <button type="submit" form="sl2-pdp-form" class="sl2-pdp-sticky-b" tabindex="-1">Ajouter au panier</button>
+          </div>
+        {%- endif -%}
         {%- if f_dim != blank or f_artist != blank or f_edition != blank or f_cert != blank -%}
           <dl class="sl2-pdp-facts">
             {%- if f_dim != blank -%}<dt>Dimensions</dt><dd>{{ f_dim }}</dd>{%- endif -%}

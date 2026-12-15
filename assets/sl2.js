@@ -100,3 +100,12 @@
       .catch(function(){f.submit()}).then(function(){if(b)b.disabled=false});
   });
 })();
+/* PDP on phones: show the sticky add-to-cart bar only while the main button and the footer are both out of view */
+(function(){
+  var bar=document.querySelector('.sl2-pdp-sticky'),cta=document.querySelector('.sl2-pdp-cta'),ft=document.querySelector('.sl2-ft,footer');
+  if(!bar||!cta||!('IntersectionObserver' in window))return;
+  var ctaIn=true,ftIn=false;
+  function set(){var on=!ctaIn&&!ftIn;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');var b=bar.querySelector('button');if(b)b.tabIndex=on?0:-1}
+  new IntersectionObserver(function(es){ctaIn=es[0].isIntersecting;set()}).observe(cta);
+  if(ft)new IntersectionObserver(function(es){ftIn=es[0].isIntersecting;set()}).observe(ft);
+})();
