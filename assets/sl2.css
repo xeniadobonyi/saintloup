@@ -611,3 +611,5 @@ html.sl2-cart-open .sl2-cart-panel{transform:none}
 /* hero diptych: the two pictures touch, no ivory gap */
 .sl2-hero--dp{gap:0}
 @media (max-width:699px){.sl2-hero--dp .sl2-hero-h--still{margin-top:0}}
+/* the logo is always visible, white over dark content, ink elsewhere */
+.sl-hdr .sl-logo{opacity:1!important}
