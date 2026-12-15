@@ -10,7 +10,7 @@
     endif
   endfor
 -%}
-<section class="sl sl2-piece{% if swap %} sl2-swap{% endif %}" style="--pos:{{ section.settings.pos | default: '50% 50%' }}">
+<section class="sl sl2-piece{% if swap %} sl2-swap{% endif %}" data-hdr-tone="dark" style="--pos:{{ section.settings.pos | default: '50% 50%' }}">
   {%- if swap -%}
     {%- comment -%} Default photo first; each chip's own photo fades in while that chip is hovered. {%- endcomment -%}
     {%- render 'sl-img', image: section.settings.image, fb: section.settings.image_fb, alt: section.settings.alt, class: 'sl2-bg on', style: 'object-position:var(--pos)' -%}

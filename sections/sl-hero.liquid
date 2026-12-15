@@ -1,4 +1,4 @@
-<section class="sl sl-hero" id="sl-hero">
+<section class="sl sl-hero" id="sl-hero" data-hdr-tone="dark">
   {%- render 'sl-img', image: section.settings.image, fb: section.settings.image_fb, alt: section.settings.alt, loading: 'eager' -%}
   {%- assign p = section.settings.product -%}
   {%- if p != blank -%}<a class="sl-hero-link" href="{{ p.url }}" aria-label="{{ p.title | escape }}" tabindex="-1"></a>{%- endif -%}
