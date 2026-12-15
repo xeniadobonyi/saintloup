@@ -630,3 +630,5 @@ html.sl2-cart-open .sl2-cart-panel{transform:none}
 /* prices: quiet, in the text face */
 .sl2-pdp-pr{font-family:var(--sl2-body)!important;font-size:var(--fs-1)!important;letter-spacing:.06em}
 .sl2-card-p,.sl2-chip-p{letter-spacing:.04em}
+/* the hero starts exactly under the header (the theme never sets --header-height, so the 88px fallback was off by 16px, 32px on phones) */
+.sl2-hero{margin-top:calc(-1 * var(--sl-hh,72px))!important}
