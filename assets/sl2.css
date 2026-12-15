@@ -636,3 +636,4 @@ html.sl2-cart-open .sl2-cart-panel{transform:none}
 .sl2-hero .sl2-chip--btn{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);text-shadow:0 1px 8px rgba(20,18,15,.35)}
 .sl2-hero .sl2-chip--btn .sl2-chip-n,.sl2-hero .sl2-chip--btn .sl2-chip-go{color:#fff!important}
 .sl2-hero .sl2-chip--btn:hover{background:rgba(255,255,255,.28)!important;border-color:rgba(255,255,255,.75)!important}
+.sl2-hero .sl2-chip--btn{min-height:56px;padding:0 32px!important;align-items:center}
