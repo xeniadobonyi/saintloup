@@ -613,3 +613,22 @@ html.sl2-cart-open .sl2-cart-panel{transform:none}
 @media (max-width:699px){.sl2-hero--dp .sl2-hero-h--still{margin-top:0}}
 /* the logo is always visible, white over dark content, ink elsewhere */
 .sl-hdr .sl-logo{opacity:1!important}
+
+/* ---------- Typography · direction 1 "Couture classique" ----------
+   Titles: Cormorant Garamond Light, a touch tighter. Text: EB Garamond with more air.
+   What you click (menu, buttons): small spaced capitals in EB Garamond, short words only. Labels stay in plain text. */
+:root{--sl2-ui-size:13px;--sl2-ui-ls:.16em}
+@media (max-width:699px){:root{--sl2-ui-size:12px}}
+.sl2-hero h1,.sl2-row-h h2,.sl2-card-n,.sl2-signup-lede,.sl2-cap-t,.sl2-sb-h,.sl2-sf-h,.sl2-sf-t,.sl2-rs h3,.sl2-plp-h h1,.sl2-dp-n,
+.sl2-info-a h1,.sl2-info-a h2,.sl2-info-a h3,.sl2-pdp-ttl,.sl2-pdp-story-copy h2,.sl-pdp .sl2-pdp-sec h2,.sl-pdp .sl-origine .sl-chain .sl-k,
+.sl h1,.sl h2,.sl h3,.sl2-cart-h h2,.sl2-cart-it,.sl2-ft-line,.sl2-chip-n{font-weight:300!important;letter-spacing:-.01em!important}
+.sl2-pdp-desc,.sl2-pdp-story-copy p,.sl2-info-a p,.sl2-info-a li{line-height:1.75!important;color:#3A352E}
+/* what you click */
+.sl-hdr .sl-nav a,.sl-hdr .sl-cur,.sl2-pdp-cta,.sl2-cart-cta,.sl2-hero .sl2-chip--btn,.sl2-hero .sl2-chip--btn .sl2-chip-n,.sl2-row-h a,.sl2-btn,.sl2-field-txt,.sl2-signup .sl2-field-txt,.sl2-cart-x{
+  font-family:var(--sl2-body)!important;font-weight:400!important;font-size:var(--sl2-ui-size)!important;letter-spacing:var(--sl2-ui-ls)!important;text-transform:uppercase!important}
+.sl-hdr .sl-nav a::first-letter{text-transform:uppercase}
+/* prices: quiet, in the text face */
+.sl2-pdp-pr{font-family:var(--sl2-body)!important;font-size:var(--fs-1)!important;letter-spacing:.06em}
+.sl2-card-p,.sl2-chip-p{letter-spacing:.04em}
+/* the hero starts exactly under the header (the theme never sets --header-height, so the 88px fallback was off by 16px, 32px on phones) */
+.sl2-hero{margin-top:calc(-1 * var(--sl-hh,72px))!important}
