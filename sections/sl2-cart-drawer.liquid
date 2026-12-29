@@ -1,5 +1,5 @@
 {%- comment -%}
-  SAINT LOUP cart drawer (option A, minimal): items, sub-total, Christmas note, one black checkout button,
+  SAINT LOUP cart drawer (option A, minimal): items, sub-total, delivery note, one black checkout button,
   express payments, made-in-France line. Re-rendered by sl2.js through the Section Rendering API.
 {%- endcomment -%}
 {%- liquid
@@ -79,9 +79,9 @@
 {
   "name": "SL2 · Panier (tiroir)",
   "settings": [
-    { "type": "text", "id": "ship_note_a", "label": "Livraison, groupe 1", "default": "Expédition en décembre ou janvier. Nous ne pouvons pas garantir une livraison avant Noël." },
+    { "type": "text", "id": "ship_note_a", "label": "Livraison, groupe 1", "default": "Expédition en janvier." },
     { "type": "textarea", "id": "ship_handles_a", "label": "Produits du groupe 1 (handles, un par ligne)", "default": "grand-moucadou-90-carre-de-soie-90-cm\nmoucadou-50-aube-carre-de-soie-50-cm\nmoucadou-50-crepuscule-carre-de-soie-50-cm\nmoucadou-50-nuit-carre-de-soie-50-cm" },
-    { "type": "text", "id": "ship_note", "label": "Livraison, groupe 2", "default": "Expédition courant décembre. Commandez avant le 18 décembre pour Noël." },
+    { "type": "text", "id": "ship_note", "label": "Livraison, groupe 2" },
     { "type": "textarea", "id": "ship_handles", "label": "Produits du groupe 2 (handles, un par ligne)", "default": "echarpe-soie-laine\nbandou-bandeau-de-soie\ncarre" },
     { "type": "text", "id": "made_in", "label": "Ligne en bas du panier", "default": "100 % fabriqué en France, à partir de cocons de soie français" }
   ]

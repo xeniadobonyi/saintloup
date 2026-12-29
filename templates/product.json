@@ -17,7 +17,7 @@
         "origin_heading": "Origine",
         "show_related": true,
         "related_heading": "Explorez d'autres pistes",
-        "ship_note": "Expédition courant décembre. Commandez avant le <strong>18 décembre</strong> pour Noël.",
+        "ship_note": "",
         "ship_products": [
           "echarpe-soie-laine",
           "moucadou-50-aube-carre-de-soie-50-cm",
@@ -38,7 +38,7 @@
         "b_1": {
           "type": "info",
           "settings": {
-            "delivery": "Expédition courant décembre. Commandez avant le 18 décembre pour Noël.",
+            "delivery": "",
             "edition": "200 exemplaires numérotés, première édition",
             "certificate": "Certificat signé",
             "product": "bandou-bandeau-de-soie",
@@ -53,7 +53,7 @@
         "b_2": {
           "type": "info",
           "settings": {
-            "delivery": "Expédition courant décembre. Commandez avant le 18 décembre pour Noël.",
+            "delivery": "",
             "edition": "50 exemplaires numérotés, première réédition",
             "certificate": "Certificat signé",
             "product": "carre",
@@ -133,7 +133,7 @@
         "story_1": {
           "type": "info",
           "settings": {
-            "delivery": "Expédition en décembre ou janvier. Nous ne pouvons pas garantir une livraison avant Noël.",
+            "delivery": "Expédition en janvier.",
             "edition": "100 exemplaires numérotés",
             "certificate": "Certificat signé",
             "product": "grand-moucadou-90-carre-de-soie-90-cm",
@@ -146,7 +146,7 @@
         "story_2": {
           "type": "info",
           "settings": {
-            "delivery": "Expédition en décembre ou janvier. Nous ne pouvons pas garantir une livraison avant Noël.",
+            "delivery": "Expédition en janvier.",
             "edition": "80 exemplaires numérotés",
             "certificate": "Certificat signé",
             "product": "moucadou-50-aube-carre-de-soie-50-cm",
@@ -158,7 +158,7 @@
         "story_3": {
           "type": "info",
           "settings": {
-            "delivery": "Expédition en décembre ou janvier. Nous ne pouvons pas garantir une livraison avant Noël.",
+            "delivery": "Expédition en janvier.",
             "edition": "80 exemplaires numérotés",
             "certificate": "Certificat signé",
             "product": "moucadou-50-crepuscule-carre-de-soie-50-cm",
@@ -170,7 +170,7 @@
         "story_4": {
           "type": "info",
           "settings": {
-            "delivery": "Expédition en décembre ou janvier. Nous ne pouvons pas garantir une livraison avant Noël.",
+            "delivery": "Expédition en janvier.",
             "edition": "80 exemplaires numérotés",
             "certificate": "Certificat signé",
             "product": "moucadou-50-nuit-carre-de-soie-50-cm",
@@ -182,7 +182,7 @@
         "story_5": {
           "type": "info",
           "settings": {
-            "delivery": "Expédition courant décembre. Commandez avant le 18 décembre pour Noël.",
+            "delivery": "",
             "product": "echarpe-soie-laine",
             "story_title": "La soie et la laine des Cévennes",
             "story": "<p>La soie est un patrimoine presque millénaire en Cévennes. Elle s’y est vite mariée avec la laine des moutons cévenols. En résulte un fil en mélange intime à l’image du territoire : d’une délicatesse infinie mais qui assume ses imperfections, aussi doux que rustique.</p><p>Ce fil avait disparu lorsque le savoir-faire de la soie s’est éteint, nous l’avons fait renaître. Le Fichou est une écharpe triangulaire qui peut se nouer de mille façons pour prendre soin de vous.</p>",
