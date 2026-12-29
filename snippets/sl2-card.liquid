@@ -1,6 +1,6 @@
 {%- comment -%}
   SAINT LOUP v2 product card (homepage row, Collections grid).
-  Params: product, name, price, url, image, fb, alt_image, alt_fb, edition, sold (bool), cat, sizes
+  Params: product, swipe (bool: on phones, swipe through the product's photos), name, price, url, image, fb, alt_image, alt_fb, edition, sold (bool), cat, sizes
   The fallback fields (name, price, url, fb…) show the card in preview before a product is picked or published.
 {%- endcomment -%}
 {%- liquid
@@ -36,6 +36,7 @@
         assign _worn = _imgs[1]
       endif
     -%}
+    <span class="sl2-card-tr">
     {%- if image != blank -%}
       {%- render 'sl-img', image: image, alt: _name, sizes: _sz -%}
     {%- elsif product.featured_media -%}
@@ -50,6 +51,18 @@
     {%- elsif alt_fb != blank -%}
       {%- render 'sl-img', fb: alt_fb, alt: '', class: 'sl2-alt', sizes: _sz -%}
     {%- endif -%}
+    {%- comment -%} Phones: the product's other photos follow, to swipe through (hidden on computers) {%- endcomment -%}
+    {%- assign _n = 2 -%}
+    {%- if swipe and product != blank -%}
+      {%- for m in _imgs offset: 1 limit: 6 -%}
+        {%- if m.id != _worn.id -%}
+          {%- assign _n = _n | plus: 1 -%}
+          {{- m.preview_image | image_url: width: 1200 | image_tag: alt: '', class: 'sl2-sw', loading: 'lazy', widths: '400, 600, 800', sizes: '90vw' -}}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    </span>
+    {%- if swipe -%}<span class="sl2-card-dots" aria-hidden="true">{%- for i in (1.._n) -%}<i{% if forloop.first %} class="on"{% endif %}></i>{%- endfor -%}</span>{%- endif -%}
   </span>
   <span class="sl2-card-tx"><span class="sl2-card-n">{{ _name }}</span><span class="sl2-card-p">{{ _price }}</span>{%- if edition != blank -%}<span class="sl2-card-e">{{ edition }}</span>{%- endif -%}</span>
 </a>

@@ -192,10 +192,6 @@
         "d5"
       ]
     },
-    "cutoff": {
-      "type": "sl2-cutoff",
-      "settings": {}
-    },
     "reassure": {
       "type": "sl2-reassure",
       "blocks": {
@@ -212,8 +208,8 @@
           "type": "item",
           "settings": {
             "icon_fb": "sl2-ic-gift.png",
-            "title": "Livraison avant Noël",
-            "text": "Commandez avant le 18 décembre."
+            "title": "Éditions numérotées",
+            "text": "Chaque pièce est numérotée et accompagnée d’un certificat signé."
           }
         },
         "r3": {
@@ -245,7 +241,6 @@
     "plp",
     "signup",
     "dps",
-    "cutoff",
     "reassure"
   ]
 }

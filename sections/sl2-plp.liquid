@@ -7,7 +7,7 @@
   <div class="sl2-plp-g sl2-wrap">
     {%- for block in section.blocks -%}
       <div {{ block.shopify_attributes }} class="sl2-plp-i" data-cat="{{ block.settings.cat | handleize }}">
-        {%- render 'sl2-card', product: block.settings.product, name: block.settings.name, price: block.settings.price, url: block.settings.url, image: block.settings.image, fb: block.settings.image_fb, alt_image: block.settings.alt_image, alt_fb: block.settings.alt_fb, edition: block.settings.edition, sold: block.settings.sold, sizes: '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw' -%}
+        {%- render 'sl2-card', swipe: true, product: block.settings.product, name: block.settings.name, price: block.settings.price, url: block.settings.url, image: block.settings.image, fb: block.settings.image_fb, alt_image: block.settings.alt_image, alt_fb: block.settings.alt_fb, edition: block.settings.edition, sold: block.settings.sold, sizes: '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw' -%}
       </div>
     {%- endfor -%}
   </div>
